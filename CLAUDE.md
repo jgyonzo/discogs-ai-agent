@@ -2,7 +2,85 @@
 Repo identity: the GitHub origin is `jgyonzo/discogs-ai-agent`
 (renamed from `discogs-analytics-agent` on 2026-07-05).
 
-**No feature is currently in flight.** Most recently merged:
+**Feature in flight: 029-user-context-tenancy-seam** (implemented
+2026-11-29 on branch `claude/collection-agent-roadmap-boujgu`, NOT yet
+merged, no PR opened; tasks T001–T034 complete, owner-only T035 live
+validation open — quickstart checklist) — roadmap item **D1** of
+`docs/collection_agent_distribution_roadmap.md` (the plan to distribute
+the collection agent to ~10 trusted users: Google login + owner
+approval, per-user Discogs OAuth, per-user LLM metering + caps, a new
+React SPA/PWA component; D1–D10, owner decisions 2026-11-23). D1 is
+deliberately invisible: the tenancy seam every later item attaches to,
+with zero observable change for the owner. `collection-agent` only, zero
+new deps, ONE new Settings field (`COLLECTION_AGENT_USERS_DIR`, default
+`data/users`, unused until a second user is served), 166 new tests
+(639→805), ZERO pre-existing test files modified, ZERO edits under
+`scan/`, `web/`, `snapshot/`, `tools/`.
+(1) **One app instance per user context** (research R1): NEW `tenancy/`
+package — `UserContext` owns one user's effective settings, Discogs
+credential, store, LLM handle and, once activated, their own app built
+by the UNCHANGED `create_web_app`; per-run scan state already lives in
+that app's closure, so chat busy / scan supersede / sync occupancy are
+per user by construction. `ContextRegistry` (lock-guarded, `local()` /
+`get()` / `dispose()`) owns the shared rate budget + lazy LLM client and
+ships NO production user directory ⇒ outside tests `get()` always raises
+`UnknownUser` (FR-008 by absence; D3 adds an authenticating dispatcher).
+(2) **Effective settings view** (R2): `Settings` could not be split (the
+suite builds it with per-user fields), so `tenancy/context.py::
+effective_settings` — the ONE composition point — overrides
+`PER_USER_FIELDS` (token, username, snapshot path, journal dir, scan
+folder, retention) via `model_copy`; FAIL-CLOSED: another user's view
+carries NO token and NO username, so a client built from it without the
+user's own credential raises at construction instead of acting as the
+owner. Local user's view IS the deployment object; data stays at today's
+paths (no migration). (3) **Credential strategy** (R4): `DiscogsClient(…,
+auth: httpx.Auth)`; `PersonalTokenAuth` built in `discogs/client.py` so
+the secrets audit passes unmodified (still 3 `get_secret_value` sites);
+no credential ⇒ `DiscogsAuthError` at construction. D5's OAuth 1.0a
+signer = one more `httpx.Auth`. (4) **Shared rate budget** (R5):
+`RateBudget` (limit/remaining/consecutive-429/active backoffs + lock,
+never held while sleeping) extracted from `RateLimitGovernor`; governors
+stay per client (own notify/sleep), the registry hands ONE budget to
+every client of every user — a header on any response paces all, a 429
+holds everyone back for its backoff; no budget ⇒ private budget =
+pre-029 behavior. Burst bound documented (≤1 unpaced request per waiting
+thread). No prioritization/queue (D5). (5) **Token optional in
+`Settings`**, gated in `cli.main()` with the byte-identical message;
+(6) **scope** (R6): only `serve`/`scan` is composed through
+`registry.local()` — one-shot terminal commands untouched.
+(7) **Characterization-first**: three test files pinned pre-029 behavior
+BEFORE any source change (token-less exit/message per subcommand, wire
+headers + single-thread sleep sequences, `serve` startup gate order/
+messages/banner via late-bound patch points) and pass unmodified after;
+a scripted full cycle is BYTE-EQUAL between direct `create_web_app` and
+`registry.local().web_app()` (responses, journal, patched snapshot).
+(8) **Guards** (`test_tenancy_guards.py`, each shown red on a seeded
+violation): CLI references `registry.local`/`close` only and configures
+no directory; no route input matches a user-selector pattern; the set of
+files READING a per-user field is pinned; per-user fields are overridden
+only in `effective_settings`; one `DiscogsClient(` site in `tenancy/`
+with `auth=` + `budget=`; `scan/`/`web/`/`snapshot/`/`tools/`/`discogs/`
+never import `tenancy`. Two-user suites (harness
+`tests/fixtures/tenancy.py`): data, session, write-gate, occupancy and
+failure isolation incl. deliberately COLLIDING session/scan ids.
+Pre-existing finding recorded, NOT fixed (behavior pinned as-is):
+`RateLimitGovernor.after_response` runs on the 429 response itself and
+resets the consecutive-429 counter, so back-to-back 429s never escalate
+past the 2 s base delay. Open before D5: verify empirically whether
+Discogs limits per IP, per token or per app under OAuth (2026-11-29 web
+check inconclusive — docs say per IP; two-credential / two-IP header
+test described in the session). Artifacts:
+`specs/029-user-context-tenancy-seam/` (spec + clarifications, plan,
+research R1–R13, data-model, quickstart + owner checklist, tasks
+T001–T035, contracts: `user-context.md` NEW;
+`amendment-017-discogs-consumption-5.md` — credential strategy + shared
+budget, zero new endpoints; `amendment-scope-per-user.md` — 028
+web-ui-api delta 1, 022 scan-api delta 5, 022 scan-journal delta 1, 017
+snapshot-schema delta 2: "per process" ⇒ "per user context", payloads
+unchanged). The informal "029 candidate" (`date_added` recency, below)
+takes a later number.
+
+Prior feature (most recently merged):
 **028-collection-web-ui** (PR #18 — live validation CLOSED pre-merge,
 owner-validated: SC-001/SC-002 (2026-07-12/13), SC-005/SC-006 +
 busy/expiry/reload (2026-11-20), SC-003 incl. addendum 4's live-write

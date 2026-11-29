@@ -70,8 +70,9 @@ the context.
 
 Constructor collaborators, all injectable: deployment settings, an LLM client
 factory (called lazily, once), a user directory (default: none — every `get`
-raises `UnknownUser`), an LLM handle factory (default: identity), and the
-Discogs-client and sync-function factories tests already inject today.
+raises `UnknownUser`), an LLM handle factory (default: identity), the rate
+budget (default: a new one), and the Discogs-client and sync-function
+factories tests already inject today.
 
 ### RateBudget
 
