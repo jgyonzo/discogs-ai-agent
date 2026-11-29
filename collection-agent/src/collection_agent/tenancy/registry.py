@@ -52,11 +52,14 @@ class ContextRegistry:
         run_sync_fn: Callable[..., Any] | None = None,
         notify: Callable[[str], None] | None = None,
         clock: Callable[[], datetime] | None = None,
+        budget: RateBudget | None = None,
     ):
         """`llm_client_factory` is called lazily, once. `llm_handle_factory`
         maps (user_id, client) to that user's LLM handle — default: the
         client itself. `notify` receives the LOCAL context's pacing notices
-        (the serving console); other contexts report to nobody."""
+        (the serving console); other contexts report to nobody. `budget`:
+        the process-wide rate budget every context shares (default: a new
+        one; injectable for tests)."""
         self._settings = settings
         self._llm_client_factory = llm_client_factory
         self._directory = directory
@@ -65,7 +68,7 @@ class ContextRegistry:
         self._run_sync_fn = run_sync_fn
         self._notify = notify
         self._clock = clock
-        self.budget = RateBudget()
+        self.budget = budget if budget is not None else RateBudget()
         self._lock = threading.Lock()
         self._llm_lock = threading.Lock()
         self._llm_client: Any = None
