@@ -93,12 +93,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         settings = load_settings()
     except ValidationError as exc:
-        missing = ", ".join(str(e["loc"][0]) for e in exc.errors())
-        console.print(
-            f"[red]configuration error:[/red] missing/invalid env: {missing}. "
-            "Set them in the repo-root .env (see collection-agent/README.md)."
+        return _config_env_error(
+            ", ".join(str(e["loc"][0]) for e in exc.errors())
         )
-        return EXIT_CONFIG
+    # 029: the token is optional in Settings (deployment settings load
+    # without a credential) but every command here acts as the implicit
+    # local user, who needs it — same message and exit code as before.
+    if settings.discogs_user_token is None:
+        return _config_env_error("DISCOGS_USER_TOKEN")
 
     command = args.command or "chat"
     try:
@@ -123,6 +125,14 @@ def main(argv: list[str] | None = None) -> int:
     except KeyboardInterrupt:
         console.print("\n[dim]bye[/dim]")
         return EXIT_OK
+
+
+def _config_env_error(missing: str) -> int:
+    console.print(
+        f"[red]configuration error:[/red] missing/invalid env: {missing}. "
+        "Set them in the repo-root .env (see collection-agent/README.md)."
+    )
+    return EXIT_CONFIG
 
 
 # --- sync -----------------------------------------------------------------
