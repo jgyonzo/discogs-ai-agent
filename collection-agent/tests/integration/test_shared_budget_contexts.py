@@ -200,11 +200,13 @@ def test_sequential_interleaving_never_sends_unpaced_once_the_budget_is_low(
 
 
 def test_concurrent_contexts_respect_the_shared_floor(settings, tmp_path):
-    """SC-007 under real concurrency. Once the wire has reported a budget
-    at/below the floor, a thread may release at most ONE more unpaced
-    request (the documented burst bound: it had already passed its pacing
-    check); every request after that is preceded by a pacing sleep."""
+    """SC-007 under real concurrency. Eight clients (four per user) warm
+    up, then the wire starts reporting a budget at the floor. From then on
+    a thread may release at most ONE more unpaced request (the documented
+    burst bound: no response had told it yet); every request after that is
+    preceded by a pacing sleep."""
     h = Harness(settings, tmp_path)
+    warmup, after = 10, 30
     slept = threading.local()
     low = threading.Event()
     unpaced_after_low: dict[int, int] = {}
@@ -228,34 +230,45 @@ def test_concurrent_contexts_respect_the_shared_floor(settings, tmp_path):
     clients = [h.context(ALICE).new_discogs_client() for _ in range(4)] + [
         h.context(BOB).new_discogs_client() for _ in range(4)
     ]
-    start = threading.Barrier(len(clients))
-    errors: list[BaseException] = []
 
-    def worker(client: DiscogsClient, index: int) -> None:
+    def go_low() -> None:  # runs once, when every thread finished warming up
+        with h.wire.lock:
+            h.wire.remaining = FLOOR
+        low.set()
+
+    start = threading.Barrier(len(clients))
+    warmed = threading.Barrier(len(clients), action=go_low)
+    errors: list[BaseException] = []
+    idents: list[int] = []
+
+    def worker(client: DiscogsClient) -> None:
         try:
-            start.wait()
-            for i in range(40):
-                if index == 0 and i == 10:
-                    with h.wire.lock:
-                        h.wire.remaining = FLOOR
-                    low.set()
+            idents.append(threading.get_ident())
+            start.wait(timeout=30)
+            for _ in range(warmup):
+                client.get_folders("x")
+            warmed.wait(timeout=30)
+            for _ in range(after):
                 client.get_folders("x")
         except BaseException as exc:  # noqa: BLE001 — surfaced below
             errors.append(exc)
 
-    threads = [
-        threading.Thread(target=worker, args=(client, n))
-        for n, client in enumerate(clients)
-    ]
+    threads = [threading.Thread(target=worker, args=(client,)) for client in clients]
     for t in threads:
         t.start()
     for t in threads:
-        t.join(timeout=30)
+        t.join(timeout=60)
 
     assert not any(t.is_alive() for t in threads), "deadlock"
     assert errors == []
-    assert all(count <= 1 for count in unpaced_after_low.values()), unpaced_after_low
-    assert sum(paced_after_low.values()) >= len(clients) * 20
+    assert len(idents) == len(clients)
+    for ident in idents:
+        unpaced = unpaced_after_low.get(ident, 0)
+        paced = paced_after_low.get(ident, 0)
+        assert unpaced <= 1, (unpaced, paced)
+        assert unpaced + paced == after
+    # nothing paced during the warm-up: the budget was comfortable then
+    assert len(h.sleeps) == sum(paced_after_low.values())
     assert {user for user, _ in h.sleeps} == {ALICE, BOB}
 
 
