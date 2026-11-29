@@ -586,84 +586,66 @@ def _cmd_serve(settings: Settings, host: str | None, port: int | None) -> int:
         )
         return EXIT_CONFIG
 
-    from collection_agent.discogs.client import DiscogsAuthError, DiscogsClient
-    from collection_agent.scan.journal import ScanJournal
-    from collection_agent.scan.session import ScanSession
-    from collection_agent.web.agent_factory import build_web_agent
-    from collection_agent.web.chat import WebChat
-    from collection_agent.web.server import create_web_app
-    from collection_agent.web.syncrun import SyncRunner
+    from collection_agent.discogs.client import DiscogsAuthError
+    from collection_agent.tenancy.context import UserActivationError
+    from collection_agent.tenancy.registry import ContextRegistry
 
     bind_host = host if host is not None else settings.scan_host
     bind_port = port if port is not None else settings.scan_port
 
-    client = DiscogsClient(
-        settings, notify=lambda m: console.print(f"[yellow]{m}[/yellow]")
+    # 029: the serving runtime is composed through the implicit local
+    # user's context (contracts/user-context.md). Same gates, same order,
+    # same messages as before: activation IS the old startup validation
+    # (identity -> username -> live folder check), and the LLM client is
+    # still built lazily, after the Discogs checks.
+    registry = ContextRegistry(
+        settings,
+        llm_client_factory=lambda: _build_llm_client(settings),
+        notify=lambda m: console.print(f"[yellow]{m}[/yellow]"),
     )
     try:
-        identity = client.get_identity()
-    except DiscogsAuthError as exc:
-        console.print(f"[red]{exc}[/red]")
-        client.close()
-        return EXIT_CONFIG
-    username = identity.get("username") or settings.discogs_username
-    if not username:
-        console.print("[red]could not resolve the Discogs username[/red]")
-        client.close()
-        return EXIT_CONFIG
+        ctx = registry.local()
+        try:
+            ctx.activate()
+        except DiscogsAuthError as exc:
+            console.print(f"[red]{exc}[/red]")
+            return EXIT_CONFIG
+        except UserActivationError as exc:
+            if exc.code == "scan_folder_missing":
+                # never trust the snapshot for writes: the target folder was
+                # validated live
+                console.print(
+                    f"[red]configuration error:[/red] collection folder id "
+                    f"{settings.scan_target_folder_id} does not exist on "
+                    f"Discogs (folders: "
+                    f"{', '.join(f'{i}={n}' for i, n in sorted(exc.folders.items()))}). "
+                    "Set COLLECTION_AGENT_SCAN_FOLDER_ID to one of them."
+                )
+            else:
+                console.print("[red]could not resolve the Discogs username[/red]")
+            return EXIT_CONFIG
 
-    # never trust the snapshot for writes: validate the target folder live
-    folders = {f["id"]: f["name"] for f in client.get_folders(username)}
-    folder_id = settings.scan_target_folder_id
-    if folder_id not in folders:
+        app = ctx.web_app()
+        folder_id = settings.scan_target_folder_id
+
         console.print(
-            f"[red]configuration error:[/red] collection folder id "
-            f"{folder_id} does not exist on Discogs (folders: "
-            f"{', '.join(f'{i}={n}' for i, n in sorted(folders.items()))}). "
-            "Set COLLECTION_AGENT_SCAN_FOLDER_ID to one of them."
+            f"[bold]Collection page[/bold] — Scan · Chat · Collection. Adds go "
+            f"to folder '{ctx.folders[folder_id]}' ({folder_id}) of "
+            f"[bold]{ctx.username}[/bold]."
         )
-        client.close()
-        return EXIT_CONFIG
+        console.print("Open on your phone (same Wi-Fi):")
+        for url in _lan_urls(bind_port):
+            console.print(f"  [bold green]{url}[/bold green]")
+        console.print(
+            f"[dim]session journal: {ctx.scan_session.journal.path} · "
+            "Ctrl-C to stop[/dim]"
+        )
 
-    store = SnapshotStore(settings.snapshot_path)
-    session = ScanSession(
-        ScanJournal(settings.scan_journal_dir, ScanSession.new_session_id())
-    )
-    llm_client = _build_llm_client(settings)
-    sync_runner = SyncRunner(settings, store)
-    agent = build_web_agent(
-        settings, store, llm_client, sync_starter=sync_runner.start
-    )
-    web_chat = WebChat(agent, settings, store)
-    app = create_web_app(
-        settings=settings,
-        llm_client=llm_client,
-        discogs_client=client,
-        store=store,
-        scan_session=session,
-        username=username,
-        web_chat=web_chat,
-        sync_runner=sync_runner,
-    )
+        import uvicorn
 
-    console.print(
-        f"[bold]Collection page[/bold] — Scan · Chat · Collection. Adds go "
-        f"to folder '{folders[folder_id]}' ({folder_id}) of "
-        f"[bold]{username}[/bold]."
-    )
-    console.print("Open on your phone (same Wi-Fi):")
-    for url in _lan_urls(bind_port):
-        console.print(f"  [bold green]{url}[/bold green]")
-    console.print(
-        f"[dim]session journal: {session.journal.path} · Ctrl-C to stop[/dim]"
-    )
-
-    import uvicorn
-
-    try:
         uvicorn.run(app, host=bind_host, port=bind_port, log_level="warning")
     finally:
-        client.close()
+        registry.close()
     return EXIT_OK
 
 
