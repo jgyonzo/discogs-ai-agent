@@ -4,6 +4,12 @@ Every model id, path, threshold, and identity string the runtime uses comes
 from here — sourced from the environment / repo-root `.env` via
 pydantic-settings. The Discogs token is a secret: it must never be logged,
 echoed, or persisted to the snapshot.
+
+Per-user fields (029): a handful of fields below belong to ONE user rather
+than to the deployment — `tenancy.context.PER_USER_FIELDS` is the
+authoritative list. As loaded from the environment they describe the
+implicit local user; a user context for anyone else carries an effective
+copy with those fields overridden (contracts/user-context.md §4).
 """
 
 from __future__ import annotations
@@ -28,8 +34,13 @@ class Settings(BaseSettings):
     )
 
     # --- Discogs ---
-    discogs_user_token: SecretStr = Field(
-        validation_alias=AliasChoices("DISCOGS_USER_TOKEN", "DISCOGS_TOKEN")
+    # The implicit local user's credential (029): optional HERE so the
+    # deployment settings load without one (contexts for other users carry
+    # their own credential strategy) — the CLI still requires it for every
+    # command and exits with the configuration code when it is absent.
+    discogs_user_token: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("DISCOGS_USER_TOKEN", "DISCOGS_TOKEN"),
     )
     discogs_username: str | None = Field(default=None, alias="DISCOGS_USERNAME")
     user_agent: str = Field(
@@ -86,6 +97,17 @@ class Settings(BaseSettings):
     # --- Snapshot ---
     snapshot_path: Path = Field(
         default=_COMPONENT_ROOT / "data" / "snapshot.json", alias="SNAPSHOT_PATH"
+    )
+
+    # --- User contexts (029) ---
+    # Root of the per-user data directories (<users_dir>/<user_id>/…) for
+    # every user OTHER than the implicit local one, whose files stay at the
+    # paths above. Defaults under <component>/data/ so the gitignore rule,
+    # the image build-context exclusion and the 027 bind mount cover it
+    # (guard-tested). Unused until a feature serves a second user.
+    users_dir: Path = Field(
+        default=_COMPONENT_ROOT / "data" / "users",
+        alias="COLLECTION_AGENT_USERS_DIR",
     )
 
     # --- Phone record scan (022) ---

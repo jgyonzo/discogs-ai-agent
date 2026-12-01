@@ -48,6 +48,7 @@ Read from the repo-root `.env` (gitignored — never commit secrets):
 | `COLLECTION_AGENT_EVAL_RESULTS_DIR` | no | `collection-agent/data/eval/runs` | Eval run results location (023) |
 | `COLLECTION_AGENT_SCAN_RETAIN_PHOTOS` | no | `false` | Opt-in: keep uploaded scan photos for the eval dataset (023) |
 | `COLLECTION_AGENT_SCAN_RETENTION_DIR` | no | `collection-agent/data/eval/scan-photos` | Where retained scan photos land (023) |
+| `COLLECTION_AGENT_USERS_DIR` | no | `collection-agent/data/users` | Root of per-user data directories for users other than you (029) — reserved, unused today |
 | `LANGSMITH_TRACING` | no | off | Enable LangSmith tracing (021) — absent ⇒ strict no-op |
 | `LANGSMITH_API_KEY` | no | — | LangSmith key; if unset while tracing is on, chat continues untraced (one notice, never an error) |
 | `LANGSMITH_ENDPOINT` | no | SDK default | LangSmith endpoint override |
@@ -171,6 +172,25 @@ The same no-auth trusted-LAN posture as 022 applies to the whole page —
 now including folder moves (owner decision 2026-07-12); do not expose it
 beyond the LAN. Secrets never reach the browser. Contract:
 `specs/028-collection-web-ui/contracts/web-ui-api.md`.
+
+### User contexts (029)
+
+Nothing changes in how you run the tool. Under the hood, `serve` now builds
+its page through a **user context**: one object that owns everything
+belonging to one user — Discogs credential, snapshot, scan session, chat,
+sync status. You are the *implicit local user*: your context is built from
+`.env` and your files stay exactly where they were
+(`data/snapshot.json`, `data/scan-sessions/`).
+
+The seam exists so later features can serve other people from the same
+process, each with their own Discogs account and their own data under
+`data/users/<user_id>/` (same file formats). Today no command, endpoint or
+request can select another user, so that directory is never created. All
+Discogs traffic of the serving process paces against one shared budget,
+because Discogs limits requests per source IP.
+
+Design and guarantees: `specs/029-user-context-tenancy-seam/`
+(`contracts/user-context.md`).
 
 ### Record scan (022)
 

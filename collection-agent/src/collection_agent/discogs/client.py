@@ -1,8 +1,12 @@
 """Thin Discogs API client (contracts/discogs-consumption.md).
 
-- Auth: `Authorization: Discogs token=<token>` header ONLY (never query
-  string — it leaks into logs). The token never appears in logs, exceptions,
-  or the snapshot.
+- Auth: an `Authorization` header ONLY (never query string — it leaks into
+  logs), produced by the client's credential strategy — an `httpx.Auth`
+  (029, amendment-017-discogs-consumption-5 §1). One strategy ships: the
+  personal access token, `Discogs token=<token>`, built HERE from the
+  settings token when no strategy is injected. A client with no credential
+  at all fails at construction; it never sends an unauthenticated request.
+  No credential ever appears in logs, exceptions, or the snapshot.
 - Every request carries the settings-sourced User-Agent.
 - Every request passes through the RateLimitGovernor (pacing + 429 backoff).
 - Failure policy (§4): 401 → DiscogsAuthError (no retry); 404 → None where
@@ -19,7 +23,7 @@ from typing import Any
 
 import httpx
 
-from collection_agent.discogs.ratelimit import RateLimitGovernor
+from collection_agent.discogs.ratelimit import RateBudget, RateLimitGovernor
 from collection_agent.settings import Settings
 
 MAX_5XX_RETRIES = 3
@@ -38,6 +42,21 @@ class DiscogsServerError(DiscogsError):
     pass
 
 
+class PersonalTokenAuth(httpx.Auth):
+    """The personal-access-token credential strategy: the same
+    `Authorization: Discogs token=<token>` header on every request."""
+
+    def __init__(self, token: str):
+        self._header = f"Discogs token={token}"
+
+    def auth_flow(self, request: httpx.Request):
+        request.headers["Authorization"] = self._header
+        yield request
+
+    def __repr__(self) -> str:  # never reveal the token
+        return "PersonalTokenAuth(***)"
+
+
 class DiscogsClient:
     def __init__(
         self,
@@ -45,19 +64,32 @@ class DiscogsClient:
         governor: RateLimitGovernor | None = None,
         notify: Callable[[str], None] | None = None,
         transport: httpx.BaseTransport | None = None,
+        auth: httpx.Auth | None = None,
+        budget: RateBudget | None = None,
     ):
+        """`auth`: this client's credential strategy; None = the personal
+        token from `settings`. `budget`: a shared rate budget for the
+        governor this client creates (ignored when `governor` is given);
+        None = a private budget, the pre-029 behavior."""
         self._settings = settings
         self.governor = governor or RateLimitGovernor(
-            floor=settings.rate_limit_floor, notify=notify
+            floor=settings.rate_limit_floor, notify=notify, budget=budget
         )
-        token = settings.discogs_user_token.get_secret_value()
+        if auth is None:
+            if settings.discogs_user_token is None:
+                raise DiscogsAuthError(
+                    "No Discogs credential is configured for this client."
+                )
+            auth = PersonalTokenAuth(
+                settings.discogs_user_token.get_secret_value()
+            )
         self._http = httpx.Client(
             base_url=settings.discogs_base_url,
             headers={
-                "Authorization": f"Discogs token={token}",
                 "User-Agent": settings.user_agent,
                 "Accept": "application/vnd.discogs.v2.discogs+json",
             },
+            auth=auth,
             timeout=30.0,
             transport=transport,
         )

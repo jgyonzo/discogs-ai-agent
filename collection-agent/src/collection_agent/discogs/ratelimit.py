@@ -16,17 +16,57 @@ Policy:
   surfacing a "throttled, continuing…" notice — never a failure.
 
 `sleep_fn`/`rand_fn` are injectable so tests never actually sleep.
+
+Shared budget (029, amendment-017-discogs-consumption-5 §4): the numbers
+above live in a `RateBudget`. A governor built without one owns a private
+budget — the pre-029 behavior. The serving runtime hands ONE budget to
+every client of every user, because the allowance is per source IP:
+- a header reported on any client's response paces all of them;
+- a 429 received by one client holds every client back for the remainder
+  of that backoff (shared deadline, removed by the thread that set it);
+- state is guarded by the budget's lock, which is NEVER held while
+  sleeping;
+- notices still go to the `notify` of the client whose request waits.
 """
 
 from __future__ import annotations
 
 import random
+import threading
 import time
 from collections.abc import Callable, Mapping
 
 BACKOFF_BASE_S = 2.0
 BACKOFF_CAP_S = 60.0
 WINDOW_S = 60.0
+
+
+class RateBudget:
+    """The last-known rate allowance, shareable between governors.
+
+    Holds state only; every decision lives in `RateLimitGovernor`.
+    `clock_fn` is injectable so tests can script the backoff window.
+    """
+
+    def __init__(self, clock_fn: Callable[[], float] = time.monotonic):
+        self._lock = threading.Lock()
+        self._clock = clock_fn
+        self._limit: int | None = None
+        self._remaining: int | None = None
+        self._consecutive_429 = 0
+        # backoffs in progress: owner token -> deadline. Each owner removes
+        # only its own entry, so overlapping 429s never cancel each other.
+        self._backoffs: dict[object, float] = {}
+
+    @property
+    def limit(self) -> int | None:
+        with self._lock:
+            return self._limit
+
+    @property
+    def remaining(self) -> int | None:
+        with self._lock:
+            return self._remaining
 
 
 class RateLimitGovernor:
@@ -36,38 +76,50 @@ class RateLimitGovernor:
         notify: Callable[[str], None] | None = None,
         sleep_fn: Callable[[float], None] = time.sleep,
         rand_fn: Callable[[], float] = random.random,
+        budget: RateBudget | None = None,
     ):
         self.floor = max(0, floor)
         self._notify = notify or (lambda _msg: None)
         self._sleep = sleep_fn
         self._rand = rand_fn
-        self._limit: int | None = None
-        self._remaining: int | None = None
-        self._consecutive_429 = 0
+        self.budget = budget if budget is not None else RateBudget()
 
     # -- observability -----------------------------------------------------
     @property
     def limit(self) -> int | None:
-        return self._limit
+        return self.budget.limit
 
     @property
     def remaining(self) -> int | None:
-        return self._remaining
+        return self.budget.remaining
 
     # -- lifecycle hooks ----------------------------------------------------
     def before_request(self) -> None:
-        """Pace when the known remaining budget is at/below the floor."""
-        if self._remaining is None or self._limit is None:
+        """Wait out a backoff another client is serving, then pace when the
+        known remaining budget is at/below the floor."""
+        budget = self.budget
+        with budget._lock:
+            deadlines = budget._backoffs.values()
+            wait = (max(deadlines) - budget._clock()) if deadlines else 0.0
+        if wait > 0:
+            self._notify(
+                f"Discogs is throttling this connection; waiting {wait:.1f}s…"
+            )
+            self._sleep(wait)
+
+        with budget._lock:
+            limit, remaining = budget._limit, budget._remaining
+        if remaining is None or limit is None:
             return  # no signal yet — first request
-        if self._remaining > self.floor:
+        if remaining > self.floor:
             return
         # The window is a 60 s moving average: one request's budget frees up
         # roughly every WINDOW_S / limit seconds. Sleep enough slots to climb
         # back above the floor (bounded — this is pacing, not backoff).
-        slots = (self.floor - self._remaining) + 1
-        delay = min((WINDOW_S / max(self._limit, 1)) * slots, 10.0)
+        slots = (self.floor - remaining) + 1
+        delay = min((WINDOW_S / max(limit, 1)) * slots, 10.0)
         self._notify(
-            f"rate limit budget low ({self._remaining}/{self._limit}); "
+            f"rate limit budget low ({remaining}/{limit}); "
             f"pacing {delay:.1f}s…"
         )
         self._sleep(delay)
@@ -76,21 +128,35 @@ class RateLimitGovernor:
         """Ingest X-Discogs-Ratelimit* headers (case-insensitive mapping)."""
         limit = _int_header(headers, "X-Discogs-Ratelimit")
         remaining = _int_header(headers, "X-Discogs-Ratelimit-Remaining")
-        if limit is not None:
-            self._limit = limit
-        if remaining is not None:
-            self._remaining = remaining
-        self._consecutive_429 = 0
+        budget = self.budget
+        with budget._lock:
+            if limit is not None:
+                budget._limit = limit
+            if remaining is not None:
+                budget._remaining = remaining
+            budget._consecutive_429 = 0
 
     def on_429(self) -> float:
-        """Exponential backoff with jitter; returns the delay actually slept."""
-        self._consecutive_429 += 1
-        delay = min(
-            BACKOFF_BASE_S * (2 ** (self._consecutive_429 - 1)), BACKOFF_CAP_S
-        )
-        delay = delay * (0.5 + self._rand() / 2)  # jitter in [0.5x, 1.0x]
+        """Exponential backoff with jitter; returns the delay actually slept.
+        The backoff is published on the budget so other clients wait it out
+        too; this thread clears it when its own sleep returns (so a sleep
+        that does not advance the clock never makes it wait twice)."""
+        budget = self.budget
+        token = object()
+        with budget._lock:
+            budget._consecutive_429 += 1
+            delay = min(
+                BACKOFF_BASE_S * (2 ** (budget._consecutive_429 - 1)),
+                BACKOFF_CAP_S,
+            )
+            delay = delay * (0.5 + self._rand() / 2)  # jitter in [0.5x, 1.0x]
+            budget._backoffs[token] = budget._clock() + delay
         self._notify(f"throttled by Discogs (429), continuing in {delay:.1f}s…")
-        self._sleep(delay)
+        try:
+            self._sleep(delay)
+        finally:
+            with budget._lock:
+                budget._backoffs.pop(token, None)
         return delay
 
 
