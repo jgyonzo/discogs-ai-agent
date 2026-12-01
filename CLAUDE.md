@@ -2,10 +2,20 @@
 Repo identity: the GitHub origin is `jgyonzo/discogs-ai-agent`
 (renamed from `discogs-analytics-agent` on 2026-07-05).
 
-**Feature in flight: 029-user-context-tenancy-seam** (implemented
-2026-11-29 on branch `claude/collection-agent-roadmap-boujgu`, NOT yet
-merged, no PR opened; tasks T001–T034 complete, owner-only T035 live
-validation open — quickstart checklist) — roadmap item **D1** of
+**No feature is currently in flight.** Most recently merged:
+**029-user-context-tenancy-seam** (PR #19 — live validation CLOSED
+pre-merge, owner-validated 2026-12-01 on the owner's laptop: suite 805,
+round-trip chat folder move (Butterfingers → viaje → Uncategorized,
+both plans confirmed, snapshot patched in place and still `complete`),
+page sync 402/402 `complete` with search + chat answering mid-sync and
+409 on a second trigger, post-sync folder assignments identical to the
+pre-test snapshot, container `status` parity, and the phone
+scan-and-add over the LAN (release 35955010 via barcode → free-text
+rung, session `20261201-023351Z`, confirmed on Discogs by a live read);
+`data/` gained only session journals, never `data/users/`; the live
+token gate was covered offline only (would require editing `.env`);
+tasks T001–T035 ALL complete incl. owner-only T035; the same PR also
+carries the distribution roadmap doc) — roadmap item **D1** of
 `docs/collection_agent_distribution_roadmap.md` (the plan to distribute
 the collection agent to ~10 trusted users: Google login + owner
 approval, per-user Discogs OAuth, per-user LLM metering + caps, a new
@@ -63,10 +73,17 @@ with `auth=` + `budget=`; `scan/`/`web/`/`snapshot/`/`tools/`/`discogs/`
 never import `tenancy`. Two-user suites (harness
 `tests/fixtures/tenancy.py`): data, session, write-gate, occupancy and
 failure isolation incl. deliberately COLLIDING session/scan ids.
-Pre-existing finding recorded, NOT fixed (behavior pinned as-is):
+Pre-existing findings recorded, NOT fixed: (a) behavior pinned as-is —
 `RateLimitGovernor.after_response` runs on the 429 response itself and
 resets the consecutive-429 counter, so back-to-back 429s never escalate
-past the 2 s base delay. Open before D5: verify empirically whether
+past the 2 s base delay; (b) found during live validation —
+`POST /api/skip` with a `scan_id` the server never issued returns 200
+and journals a fabricated `no_match`/`photo` line
+(`scan/server.py::skip` falls back to an empty `_CycleContext`;
+unchanged since 022/026; only a malformed client triggers it; one such
+line sits in session `20261201-022143Z`, left in place — append-only).
+Follow-up candidates: escalate the 429 backoff; refuse unknown skip ids
+(409) and journal nothing. Open before D5: verify empirically whether
 Discogs limits per IP, per token or per app under OAuth (2026-11-29 web
 check inconclusive — docs say per IP; two-credential / two-IP header
 test described in the session). Artifacts:
@@ -80,7 +97,7 @@ snapshot-schema delta 2: "per process" ⇒ "per user context", payloads
 unchanged). The informal "029 candidate" (`date_added` recency, below)
 takes a later number.
 
-Prior feature (most recently merged):
+Prior feature:
 **028-collection-web-ui** (PR #18 — live validation CLOSED pre-merge,
 owner-validated: SC-001/SC-002 (2026-07-12/13), SC-005/SC-006 +
 busy/expiry/reload (2026-11-20), SC-003 incl. addendum 4's live-write
