@@ -44,11 +44,16 @@ Record the date and any observation next to each item.
 - [X] **SC-002 (a)** — Before starting, save a listing of the data directory:
       `find collection-agent/data -maxdepth 2 | sort > /tmp/before.txt`.
       *2026-12-01: listing saved (eval/ excluded); snapshot backed up.*
-- [ ] **SC-002 (b)** — `serve`; from the phone: scan one record and add it.
+- [X] **SC-002 (b)** — `serve`; from the phone: scan one record and add it.
       The add reaches Discogs, the journal line appears under
       `data/scan-sessions/`, the snapshot is marked stale.
-      *Open — owner, from the phone (real add; retention is on in `.env`, so
-      the photo must be a real phone photo).*
+      *2026-12-01, owner's phone over the LAN, session `20261201-023351Z`:
+      photo identified (barcode rung tried, free-text rung found it) and added
+      — release 35955010 "Milo J – La Vida Era Más Corta", instance
+      2210295540; confirmed on Discogs by a live read (folder 1); journal
+      line `added` written; snapshot `stale`; live-writes marker bumped;
+      photo retained as `data/eval/scan-photos/20261201-023351Z/20261201-023351Z-1.jpg`;
+      still no `data/users/`.*
 - [X] **SC-002 (c)** — In the Chat tab: ask a question, then ask for a folder
       move, confirm the plan. The move executes; the snapshot is patched in
       place.
@@ -68,8 +73,8 @@ Record the date and any observation next to each item.
 - [X] **SC-002 (e)** — `find collection-agent/data -maxdepth 2 | sort >
       /tmp/after.txt; diff /tmp/before.txt /tmp/after.txt` shows only the new
       session journal — no `users/` directory, nothing moved or renamed.
-      *2026-12-01: only the two new session journals of the two `serve` runs;
-      no `users/`.*
+      *2026-12-01: only the new session journals (three `serve` runs, incl.
+      the phone session); no `users/`.*
 - [X] **SC-002 (f)** — Console output during (b)–(d) looks like a pre-feature
       session: same banner, pacing notices only where they appeared before.
       *2026-12-01 (c)–(d): same banner; no pacing or throttling notice on the
