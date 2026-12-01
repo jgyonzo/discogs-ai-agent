@@ -37,29 +37,65 @@ first writes, and no entry point serves one yet.
 
 Record the date and any observation next to each item.
 
-- [ ] **SC-001** — `pytest` passes. `git diff --stat main -- collection-agent/tests`
+- [X] **SC-001** — `pytest` passes. `git diff --stat main -- collection-agent/tests`
       lists only added files (no pre-existing test file modified), or each
       modified file is justified in `tasks.md`.
-- [ ] **SC-002 (a)** — Before starting, save a listing of the data directory:
+      *2026-12-01 (owner's laptop, macOS, Python 3.12): 805 passed.*
+- [X] **SC-002 (a)** — Before starting, save a listing of the data directory:
       `find collection-agent/data -maxdepth 2 | sort > /tmp/before.txt`.
+      *2026-12-01: listing saved (eval/ excluded); snapshot backed up.*
 - [ ] **SC-002 (b)** — `serve`; from the phone: scan one record and add it.
       The add reaches Discogs, the journal line appears under
       `data/scan-sessions/`, the snapshot is marked stale.
-- [ ] **SC-002 (c)** — In the Chat tab: ask a question, then ask for a folder
+      *Open — owner, from the phone (real add; retention is on in `.env`, so
+      the photo must be a real phone photo).*
+- [X] **SC-002 (c)** — In the Chat tab: ask a question, then ask for a folder
       move, confirm the plan. The move executes; the snapshot is patched in
       place.
-- [ ] **SC-002 (d)** — In the Collection tab: Sync. Progress shows; the result
+      *2026-12-01, driven over the page's HTTP API on 127.0.0.1: question
+      answered from the live snapshot (402 records, median value); plan
+      "Bomb The Bass – Butterfingers → viaje" (1 move, existing folder)
+      confirmed → `ok`, snapshot patched in place, still `complete`; re-confirm
+      refused `no_pending_plan`; moved back to Uncategorized the same way.*
+- [X] **SC-002 (d)** — In the Collection tab: Sync. Progress shows; the result
       is `complete`. While it runs, a scan on the Scan tab still works.
-- [ ] **SC-002 (e)** — `find collection-agent/data -maxdepth 2 | sort >
+      *2026-12-01, via `POST /api/sync`: 202, second trigger 409
+      `sync_already_running`; progress polled (enrichment n/402); a manual
+      search and a chat turn both answered mid-sync; result `complete`
+      402/402, no warnings, ~59 requests/min, no 429s. Post-sync folder
+      assignments identical to the pre-test snapshot (the round-trip move
+      left the collection as it was).*
+- [X] **SC-002 (e)** — `find collection-agent/data -maxdepth 2 | sort >
       /tmp/after.txt; diff /tmp/before.txt /tmp/after.txt` shows only the new
       session journal — no `users/` directory, nothing moved or renamed.
-- [ ] **SC-002 (f)** — Console output during (b)–(d) looks like a pre-feature
+      *2026-12-01: only the two new session journals of the two `serve` runs;
+      no `users/`.*
+- [X] **SC-002 (f)** — Console output during (b)–(d) looks like a pre-feature
       session: same banner, pacing notices only where they appeared before.
+      *2026-12-01 (c)–(d): same banner; no pacing or throttling notice on the
+      console (the background sync's client prints none, as before 029).*
 - [ ] **Token gate** — With `DISCOGS_USER_TOKEN` commented out in `.env`,
       `python -m collection_agent status` prints the same configuration error
       as before and exits 2. Restore the token.
-- [ ] **Container** — `docker compose run --rm collection-agent status` reads
+      *Not run live (would require editing `.env`); covered offline by
+      `tests/unit/test_characterization_token_gate.py`, which pins the exact
+      message and exit code.*
+- [X] **Container** — `docker compose run --rm collection-agent status` reads
       the same snapshot as the host run.
+      *2026-12-01: image built from this branch; container status identical
+      to host status.*
 
 SC-003 through SC-010 are automated; their evidence is the green test run of
 the first item.
+
+### Finding during validation (pre-existing, not a 029 change)
+
+`POST /api/skip` with a `scan_id` the server never issued returns 200
+`skipped` and journals a fabricated line (`outcome: no_match`,
+`source: photo`). Observed 2026-12-01 when a skip was sent with a mistyped
+id: session journal `20261201-022143Z.jsonl`, line 1
+(`scan_id 20261201-022211Z-1`). Cause: `scan/server.py::skip` falls back to
+`_CycleContext("photo", [])` for unknown ids (unchanged since 022/026). The
+page always sends issued ids, so only a malformed client triggers it.
+Follow-up candidate: refuse unknown ids (409) and journal nothing. The line
+was left in place — the journal is append-only.
