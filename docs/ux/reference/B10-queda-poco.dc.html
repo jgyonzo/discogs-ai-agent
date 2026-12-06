@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>B10 Queda poco saldo: aviso único</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD277}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14161A; color: #F2F0EB; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+<header style="padding: 16px 16px 12px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2A2F38">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Tu colección</h1>
+<div style="font-size: 13px; color: #A9AEB8; display: flex; align-items: center; gap: 6px">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #6FD3A5"></span>402 discos · al día hace 2 h</div>
+</div>
+<div style="position: relative; width: 44px; height: 44px">
+<button aria-label="Cuenta y consumo: queda poco saldo este mes" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #343A44; background: #1F232A; color: #F2F0EB; font-size: 15px; font-weight: 600">JG</button>
+<span aria-hidden="true" style="position: absolute; right: -1px; top: -1px; width: 14px; height: 14px; border-radius: 50%; background: #F5B83D; border: 2px solid #14161A; box-sizing: border-box"></span>
+</div>
+</header>
+
+<main style="flex-grow: 1; padding: 16px 16px 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; min-height: 0">
+
+<div style="align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: #2F3B4A; font-size: 15px">¿Cuántos discos tengo de los 80?</div>
+
+<div style="align-self: flex-start; max-width: 88%; padding: 12px 14px; border-radius: 18px 18px 18px 4px; background: #1F232A; font-size: 15px; line-height: 1.45">Tenés 96 discos editados entre 1980 y 1989. Los años con más discos son 1983 y 1986.</div>
+
+<section aria-label="Aviso de saldo" style="padding: 14px; border-radius: 16px; border: 1px solid #6B5524; background: #241D10; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #F5B83D">Te queda poco saldo este mes</h2>
+<div style="font-size: 14px; line-height: 1.5; color: #F2E3C0">Cerca de US$ 1,00: alcanza para unos 12 escaneos por foto o 20 preguntas. Se renueva el 1 de enero.</div>
+<div role="img" aria-label="80 por ciento del tope usado" style="height: 8px; border-radius: 4px; background: #4A3D1E; overflow: hidden"><div style="width: 80%; height: 8px; background: #F5B83D"></div></div>
+<div style="font-size: 13px; line-height: 1.45; color: #D9C79A">Para más tope, avisale al admin por fuera de la app.</div>
+<a href="R4-Cuenta.dc.html" style="font-size: 14px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Ver mi consumo</a>
+</section>
+
+</main>
+
+<div style="padding: 10px 12px 28px; display: flex; gap: 8px; align-items: center; border-top: 1px solid #2A2F38; margin-top: 8px">
+<button aria-label="Escanear un disco con la cámara" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #F5B83D; color: #1A1404; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+<label for="s1-msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Mensaje</label>
+<input id="s1-msg" type="text" placeholder="Preguntá o pedí algo…" style="flex-grow: 1; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 26px; border: 1px solid #343A44; background: #1F232A; color: #F2F0EB; font: 15px Inter, sans-serif">
+<button aria-label="Enviar" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: #A9AEB8; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
