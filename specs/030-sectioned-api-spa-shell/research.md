@@ -32,7 +32,7 @@ looked up from `app.routes` by legacy path and method.
 - This answers the roadmap's open question 7 concern ("harder to version by
   section"): versioning lives in the route table, not in the handlers. A
   `v2` of one section is a new router registering new functions next to
-  `v1`; nothing else moves (pinned by a test, SC-008/US10-1).
+  `v1`; nothing else moves (pinned by a test, US10 scenario 1).
 - `scan/server.py` diff stays zero (the 028/029 tradition). `web/server.py`
   diff stays zero.
 
@@ -148,8 +148,8 @@ dependency.
 **Decision**: The **server** builds the blocks, deterministically, from the
 tool results of the turn. Never the language model.
 
-- `web/chat.py::WebChat` gains two additive, default-off seams (the only
-  edit under `web/`): `run_turn(text, *, turn_reminder=None)` — a transient
+- `web/chat.py::WebChat` gains three additive, default-off seams (the only
+  edit under `web/`; the third, `park_plan`, is used by R7): `run_turn(text, *, turn_reminder=None)` — a transient
   instruction set on `agent.format_reminder` for the duration of the turn,
   under the chat lock, restored in `finally`; and an optional constructor
   argument `turn_observer` called under the lock with the turn's slice of
@@ -206,6 +206,7 @@ server resolves each `scan_id` against **its own** `ScanSession.log`
 (outcome `added`, with the `instance_id`, `release_id` and `release_title`
 it journaled), builds a `WritePlan` — `from_folder_id` = the scan folder the
 adds went to — parks it on `AgentSession.pending_plan` under the chat lock
+(through `WebChat.park_plan`, an additive method — the lock is private)
 exactly like `propose_moves` does (expiring any previous plan), and returns
 the standard `pending_plan` view. Confirm/cancel are the existing gate
 (`plan/confirm`, `plan/cancel`) and the existing `execute_plan`, unchanged.
@@ -310,7 +311,9 @@ mount is a small static handler with SPA fallback (unknown paths under
 `/app/` return `index.html`; hashed assets get long cache headers;
 `index.html`, the manifest and the service worker are `no-cache`). The
 legacy page keeps `/`. Development: `npm run dev` in `collection-web/` with
-the Vite proxy sending `/api` to `http://localhost:8022`.
+the Vite proxy sending `/api` to the backend named by the dev-only
+environment variable `COLLECTION_WEB_API_TARGET` (default
+`http://localhost:8022`).
 
 **Rationale**: same origin ⇒ no CORS and nothing to configure on a phone.
 A distinct prefix keeps the legacy page and its guard-tested static path
@@ -467,7 +470,7 @@ degradation. Nothing is written to `localStorage` except a schema-versioned
   the touch primitives); `typecheck` and the schema-drift check.
 - **Pre-existing tests**: all 805 pass unmodified. The only pre-existing
   source files edited are `tenancy/context.py` (one call), `web/chat.py`
-  (two default-off seams), `tools/organize.py` (helper extraction, behavior
+  (three default-off seams), `tools/organize.py` (helper extraction, behavior
   pinned by its existing tests), `models.py` + `snapshot/sync.py` (R9),
   `settings.py` (one field), `cli.py` (one banner line).
 

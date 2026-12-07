@@ -94,6 +94,8 @@ id and the records used.
 - [ ] No internal term or error code seen anywhere during the above.
 - [ ] Every button named its action; nothing was written to Discogs without
   a tap on a button naming it.
+- [ ] From tapping the home-screen icon (or opening the address) to the
+  camera being one tap away: under 5 seconds on the LAN (SC-010).
 - [ ] Usable one-handed, with the keyboard open, and with a long thread
   (do J5 with thirty records at least once — SC-010).
 

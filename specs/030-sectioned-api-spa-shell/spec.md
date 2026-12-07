@@ -566,9 +566,11 @@ feature ships.
 - **FR-009**: The platform area MUST offer the app-wide status that more than
   one section needs — at minimum the state of the local copy of the
   collection and whether a sync is running — so no section consults another.
-- **FR-010**: The server MUST refuse requests to a section that is not
-  enabled for the calling user, with a clear error. Hiding a section in the
-  app is not sufficient.
+- **FR-010**: The server MUST refuse requests to the sectioned API of a
+  section that is not enabled for the calling user, with a clear error.
+  Hiding a section in the app is not sufficient. The existing unversioned
+  endpoints are not gated (they stay unchanged, FR-047, and exist only in
+  local mode, where every section is enabled).
 - **FR-011**: The sectioned API MUST be served for the calling user's own
   context, consistent with feature 029: it MUST NOT accept any input that
   selects a user, and 029's two-user isolation guarantees MUST hold for it.
@@ -586,7 +588,8 @@ feature ships.
 - **FR-015**: An empty thread MUST greet the owner and offer starting
   suggestions, including scanning a record. After an answer, the app MUST
   offer up to two follow-up suggestions. In this feature the suggestions MAY
-  be a fixed set; they MUST NOT offer anything the app cannot do.
+  be a fixed set chosen by the kind of answer (after a list of records, an
+  offer to move them or to play them; after a playlist, none); they MUST NOT offer anything the app cannot do.
 
 **Scanning**
 
@@ -878,8 +881,9 @@ feature ships.
   playlist cards are traceable verbatim to tool results; none was authored by
   the language model.
 - **SC-007**: An automated check over the app's interface texts finds zero
-  banned internal terms, and a check of the built screens finds zero touch
-  controls under 44 px.
+  banned internal terms, and every interactive control is built from shared
+  touch primitives that enforce 44 px — checked on the primitives and by a
+  guard against controls built any other way.
 - **SC-008**: Seeded violations are each caught by an automated check: a
   backend section depending on another; an app section importing another; a
   contract change the app does not handle; a Discogs address built in the

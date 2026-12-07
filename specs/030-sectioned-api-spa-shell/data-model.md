@@ -62,6 +62,7 @@ State mapping (normative):
 | `rows[].title` | str | Snapshot record with that `instance_id`. |
 | `rows[].artists` | list[str] | Snapshot record. |
 | `rows[].year` | int \| null | Snapshot record. |
+| `rows[].folder_id` | int \| null | Snapshot record's `folder_id` (lets the client label folder 1). |
 | `rows[].folder` | str \| null | Snapshot folder name for the record's `folder_id`. |
 | `rows[].thumb_url` | str \| null | Snapshot record (§1.5). |
 
@@ -77,8 +78,18 @@ Rows whose `instance_id` is no longer in the snapshot are dropped and
 | `record_count`, `video_count` | int | Payload, verbatim. |
 | `skipped[]` | list of `{display, reason}` | Payload `skipped_records`, verbatim. |
 
-`MessageResponseV1` = `ChatResponse` fields (`reply`, `pending_plan`) +
-`blocks: list[Block]` (default `[]`).
+`PendingPlanV1` = `PendingPlanView` fields (unchanged, incl. the legacy
+display string `target_folder`) + `target_folder_name: str` (the bare name)
++ `creates_folder: bool`. Clients render from the two new fields, never from
+the display string. Used wherever v1 returns a pending plan.
+
+`MoveOutcomeView.error` is free diagnostic text (English, may quote
+Discogs). Clients show their own wording: a known reason when the text
+matches a documented case (instance no longer in the collection), a generic
+"no se pudo mover" otherwise — never the raw string.
+
+`MessageResponseV1` = `ChatResponse` fields (`reply`, `pending_plan` as
+`PendingPlanV1`) + `blocks: list[Block]` (default `[]`).
 
 `HistoryResponseV1` = `HistoryResponse` fields; each entry =
 `ChatEntry` fields + `blocks: list[Block]` (default `[]`) +
@@ -91,7 +102,7 @@ Rows whose `instance_id` is no longer in the snapshot are dropped and
 | `target_folder_name` | str, non-empty | Matched case-folded against live folders. |
 | `create_if_missing` | bool = false | As `propose_moves`. |
 
-`PlanFromScansResponse` = `{pending_plan: PendingPlanView, not_found: list[str]}`.
+`PlanFromScansResponse` = `{pending_plan: PendingPlanV1, not_found: list[str]}`.
 
 `ThreadExtras` (in-memory, per `WebChat`): `dict[int, EntryExtras]` keyed by
 transcript index — `blocks`, `plan_result`. Process-lived like the

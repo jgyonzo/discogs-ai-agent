@@ -103,7 +103,7 @@ collection-agent/
 │   │   ├── chat/               # routes.py, models.py, blocks.py, extras.py, from_scans.py
 │   │   └── collection/         # routes.py, models.py (status, sync, folders)
 │   ├── tenancy/context.py      # EDIT: one call to mount_sectioned_api after create_web_app
-│   ├── web/chat.py             # EDIT: two default-off seams (turn_reminder, turn_observer)
+│   ├── web/chat.py             # EDIT: three default-off seams (turn_reminder, turn_observer, park_plan)
 │   ├── tools/organize.py       # EDIT: extract shared folder-resolution helper
 │   ├── models.py               # EDIT: CollectionRecord.thumb_url
 │   ├── snapshot/sync.py        # EDIT: instance pass fills thumb_url

@@ -20,6 +20,10 @@ message-rewind on failure (`502 chat_error`), all as contracted in 028
 
 Response: `{"reply": str, "pending_plan": PendingPlan | null, "blocks": Block[]}`.
 
+- `pending_plan` in every v1 response carries two additive fields,
+  `target_folder_name` (bare name) and `creates_folder` (bool); the 028
+  display string `target_folder` is kept unchanged. Clients render from the
+  additive fields.
 - `reply` and `pending_plan` have their 028 meaning. `reply` is always
   present and self-sufficient as text.
 - The turn carries a transient instruction telling the agent that the client
@@ -84,5 +88,6 @@ Rules:
    folder read failed; no plan parked).
 6. Discogs cost: one `get_folders` read. No LLM call.
 
-A transcript entry records that a plan was proposed, so a reload shows the
-pending card (via `pending_plan`).
+No transcript entry is written for the proposal: a reload shows the pending
+card through `pending_plan` in `GET /history`, exactly as for a
+`propose_moves` plan. Confirm and cancel write their usual entries.

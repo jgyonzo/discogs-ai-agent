@@ -18,5 +18,10 @@ sanctioned gates by the unchanged `execute_plan`. No new gate, no new write
 path, no new tool. The folder-resolution rules are shared with
 `propose_moves` (one helper); `propose_moves`' payloads are unchanged.
 
+**Delta 18 — parking a runtime-built plan.** `WebChat` exposes one method
+to park a `WritePlan` built outside a turn in the pending slot, under the
+conversation lock (busy ⇒ refused), expiring any previous pending plan. It
+writes nothing and executes nothing.
+
 **Unchanged:** the tool set, every tool's schema and payload, the system
 prompt, the write-gate rule (§4).
