@@ -1,303 +1,476 @@
-# Feature Specification: Sectioned API and web app shell at parity
+# Feature Specification: Sectioned API and conversation-first collection app
 
 **Feature Branch**: `030-sectioned-api-spa-shell`
-**Created**: 2026-12-05
+**Created**: 2026-12-05 (rewritten 2026-12-06 on the UX brief)
 **Status**: Draft
-**Input**: User description: "Roadmap item D2 of `docs/collection_agent_distribution_roadmap.md` — sectioned API and SPA shell at parity (Phase 0, local mode only; independent of the already-merged D1 / 029 tenancy seam). (1) A sectioned, versioned HTTP API over the existing behavior: one router per section (scan, chat, collection) plus a platform endpoint that returns the current user and which sections are enabled for them; each section has its own contract and version, additive-only within a version, sections never depend on each other; built by composition over the unchanged core; the existing unversioned endpoints and the static tabbed page stay mounted and unchanged. (2) A new, fifth, independently built component `collection-web/`: a mobile-first single-page app installable to the home screen, with a platform layer, a section registry that drives navigation, and self-contained scan / chat / collection features that do not import each other; client types generated from the backend's published schema so contract drift fails the build; it talks to the backend only through the published HTTP contract. (3) Feature parity with today's 028 tabbed LAN page across Scan, Chat and Collection. Local mode only: no login, no database, no hosted deployment, no Discogs OAuth, no usage metering (D3–D6); Account and Admin sections are not built. Requires a PATCH amendment to Constitution Principle VI. Done when the owner completes the 028 validation checklist from the new app on the LAN, from a phone, with the existing tabbed page still working unchanged alongside it. Design tension to surface: D1 chose one app instance per user context built by the unchanged web app factory, which the roadmap flagged as harder to version by section."
+**Input**: User description: "Specify roadmap item D2 of `docs/collection_agent_distribution_roadmap.md` using `docs/ux/collection_app_ux_brief_d2.md` as the UX input; the screens are in `docs/ux/screens/` and their sources in `docs/ux/reference/`. D2 = a sectioned, versioned HTTP API over the collection agent plus a new, independently built web app (`collection-web/`), local mode only, one user, installable to the home screen. The UX brief replaces the tabbed layout with direction B, 'everything is a conversation': one thread where the owner scans, asks and organizes; functional parity with today's tabbed page (028), not layout parity. No login, no database, no hosted deployment, no Discogs OAuth, no usage metering (D3–D6)."
 
 ## Context
 
 The collection agent's web surface today is one hand-written page with three
-tabs (Scan | Chat | Collection), served by the same process that owns the
-scan, chat and sync behavior (features 022, 026, 028). The page and its
-endpoints grew together: the endpoints are unversioned, they are documented as
-one surface, and the page is a single file. That was the right shape for a
-single-owner LAN tool.
+tabs (Scan | Chat | Collection). It was built to be functional and to prove the
+capabilities, not to be handed to other people. The owner wants to distribute
+the app to a small group of trusted users
+(`docs/collection_agent_distribution_roadmap.md`), and has stated that the
+current experience cannot be the one they receive.
 
-The owner now wants to distribute the app to a small group of trusted people
-(`docs/collection_agent_distribution_roadmap.md`). Two things about the
-current web surface block that:
+A UX design round (December 2026) explored three directions and chose
+**direction B — everything is a conversation**
+(`docs/ux/collection_app_ux_brief_d2.md`, screens B1–B12). The new app is a
+single thread: the camera lives in the message field, a scan produces a match
+card in the thread, several scans stack into one session card, questions get
+answers with record rows, and a folder move is a plan the owner confirms.
+Everything that is not conversation — sync, settings — sits behind the avatar.
+The interface speaks Spanish, in the user's words, and never shows an internal
+term.
 
-- **Nothing can change in one section without risk to the others.** A rework
-  of Scan, Chat or Collection would touch the shared page and the shared
-  endpoint surface. The roadmap requires that each section can be updated
-  independently, without a disruptive change elsewhere.
-- **The page has no place for what comes next.** Sign-in, a pending-approval
-  screen, an account page, an admin page, a usage banner and per-user section
-  roll-out (D3, D5, D6) all need an application shell that the single static
-  page does not have.
+This feature builds that app for the owner, in local mode, together with the
+backend structure it needs:
 
-This feature builds the two structures those later items attach to — a
-versioned API split by section, and a new web app organized in the same
-sections — and proves them by reaching **parity**: everything the owner does
-today in the tabbed page can be done in the new app, with the same outcomes.
-It adds no new capability for the owner. It runs in local mode only, behind
-the same trusted-LAN, no-login posture as today.
+- a **sectioned, versioned API**, so that Scan, Chat and Collection can change
+  independently on the server even though the app shows them in one thread;
+- a **new web app** as its own component, organized so the later roadmap
+  items (sign-in D3, Discogs connection D5, usage and caps D6) have a place to
+  attach;
+- a small set of **additions to what the backend returns**, which the new
+  experience needs and the tabbed page never had.
 
-It is the sibling of D1 (feature 029), which built the same kind of seam on
-the data side. D1 and D2 together are the foundation D3 (identity and access)
-needs.
+Unlike the first draft of this spec (2026-12-05), which asked for a copy of
+the tabbed page, this feature is no longer invisible: the owner gets a
+different, better way to do the same things. What must not change is what
+those things *do* — the same writes to Discogs, the same safety gates, the
+same journals — and the existing page, which stays untouched as the fallback.
+
+**Deviation from the roadmap, recorded here.** Roadmap §3.8 and the D2
+definition assume layout parity with the tabbed page and a section registry
+that builds the navigation. Direction B has no tabs. Scan, Chat and Collection
+remain independent sections in the code and in the API; the app composes them
+into one thread. The parity required is functional. The roadmap is amended as
+part of this feature (FR-048).
 
 Terms used throughout:
 
-- **Section** — one area of the product that must be able to evolve on its
-  own: Scan, Chat, Collection. (Account and Admin are later sections.)
-- **Sectioned API** — the backend's HTTP surface split by section, each
-  section with its own version number and its own contract document.
+- **Thread** — the single conversation surface of the new app (screen B1).
+- **Match card** — the result of a scan shown in the thread: the suggested
+  edition, a duplicate notice if any, and the ways forward (B2).
+- **Scan session** — a run of consecutive scans, shown as one card that
+  stacks what was added and counts what was skipped (B4).
+- **Editions sheet** — the list of other editions of the same record, opened
+  over the thread (B5).
+- **Move plan** — a proposed folder move shown as a card; nothing moves until
+  the owner confirms it (B3).
+- **Account** — the screen behind the avatar (B7).
+- **Section** — one area that must be able to evolve on its own: Scan, Chat,
+  Collection. Sections are a boundary in the code and in the API, not screens.
 - **Platform** — what is shared by all sections and belongs to none: who the
   current user is, which sections they may use, and app-wide status.
-- **New app** — the new web client, a separate component named
-  `collection-web/`.
 - **Existing page** — today's tabbed page and its unversioned endpoints.
-- **Parity** — the same user-visible capabilities and the same outcomes on
-  Discogs, in the local snapshot and in the journals; not pixel-identical
-  presentation.
-- **Section registry** — the single list, in the new app, that declares which
-  sections exist and drives the navigation.
+- **Edition** — the user-facing word for one specific pressing of a record
+  (never "release" or "pressing" in the interface).
 
 ## Clarifications
 
-### Session 2026-12-05 (owner decisions at specification time)
+### Session 2026-12-05 (owner decisions on the first draft — still in force)
 
-- **Home-screen install over the plain-HTTP LAN (FR-027).** The app is built
-  complete in this feature — home-screen identity and the on-device app
-  shell — but phone browsers allow the on-device shell (and, on some phones,
-  the install prompt itself) only on secure addresses, and the home LAN
-  serves plain HTTP. Decision: validate on the LAN what the phone allows,
-  verify the on-device shell on the development machine's own address and in
-  automated checks, and defer the full installed experience on a phone to D4,
-  where TLS exists. This feature adds no local HTTPS; 022's network stance is
-  untouched.
-- **Container packaging (FR-040).** The container image stays as it is and
-  keeps serving the existing page only. Packaging the new app into the image
-  belongs to D4, where the roadmap places the image rework. The container
-  item of 028's checklist is therefore validated for the existing page only.
+- **Home-screen install over the plain-HTTP LAN.** The app is built complete
+  (home-screen identity and on-device app shell), validated on the phone as
+  far as a plain-HTTP address allows, and on the development machine's own
+  address for the rest. Full installed-experience validation waits for D4,
+  where TLS exists. No local HTTPS is added.
+- **Container packaging.** The container image stays as it is and serves the
+  existing page only. Packaging the new app belongs to D4.
+- Q: In version 1 of each section, are the existing response bodies kept or
+  redesigned? → A: Kept. *Adjusted 2026-12-06:* the UX brief needs a few
+  additions to what the backend returns, so the rule is now "every existing
+  field keeps its meaning and value; additions are additive and limited to
+  the ones this spec lists" (FR-004, FR-005).
+- Q: Does the sectioned API copy the known defect where a skip for a scan the
+  server never issued is accepted and journaled? → A: No. The sectioned Scan
+  API refuses it and journals nothing; the existing endpoint is left as it
+  is.
+
+### Session 2026-12-06 (UX brief adopted)
+
+- The owner paused the first draft because the tabbed experience is not the
+  one to distribute, and supplied the UX brief as the input for D2. Direction
+  B (one thread, no tabs) and the brief's twelve closed decisions are adopted
+  as written; this spec does not reopen them.
+- Q: The brief has the app offer to move the records just scanned, but a
+  move plan today can only include records in the local copy of the
+  collection, and scanned records are not in it until the next sync. How is
+  the offer served? → A: The server builds the plan directly from the
+  session's additions, with the same confirmation gate; no sync is required
+  first (FR-027). The broader alternative — completing each added record in
+  the local copy at add time, so the copy never goes out of date — is
+  recorded as a candidate for a separate, later feature, not part of D2.
+- Q: Does the edition detail (screen B5b) ship in D2? → A: No. In D2 the
+  editions sheet works with thumbnails and each row links to the edition on
+  Discogs. The detail is documented as a future improvement (it needs a new
+  backend capability and one extra Discogs request per detail opened).
+- Q: Is the scan folder editable from Account in D2? → A: No. D2 shows it
+  read-only; editing arrives in D5 with the per-user Discogs connection.
+- The brief's later-delivery screens (B8 waiting for approval, B9 first use,
+  B10–B12 low balance and cap, the usage part of B7) are out of scope here.
+  This feature only has to leave room for them.
+- Reading the brief against the current behavior surfaced three points the
+  brief does not settle; all three are resolved in this section (FR-020,
+  FR-027, FR-036).
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - The owner scans and adds records from the new app (Priority: P1)
+### User Story 1 - Scan a record and add it with one tap (Priority: P1)
 
-The owner opens the new app on their phone over the home LAN, takes a photo of
-a record, sees the selected match with its alternatives and Discogs links, and
-adds it to their collection — exactly as in the existing page.
+The owner opens the app on their phone, taps the camera in the message field,
+photographs a record, and sees a match card with the edition the app believes
+it is. One tap adds it to their collection.
 
-**Why this priority**: Scan is the most-used flow on the phone and the one
-with the most interaction states (selected match, alternatives, other
-pressings, duplicates, supersede). If Scan reaches parity, the shell, the
-platform layer and one full section are proven end to end. It is a usable
-slice on its own.
+**Why this priority**: It is the most repeated action and the reason the app
+is used on a phone. It exercises the thread, the camera, the match card and
+the add gate end to end, and is useful on its own.
 
-**Independent Test**: With only the Scan section present in the new app, the
-owner completes the 022/026 scan flow on a phone and the record appears in
-their Discogs collection and in the session journal.
+**Independent Test**: With only this story built, the owner adds one record
+they do not own and one they already own, and both appear in their Discogs
+collection and in the session journal.
 
 **Acceptance Scenarios**:
 
-1. **Given** the new app open on a phone, **When** the owner captures a photo
-   with the phone's camera, **Then** a selected match is shown with its
-   master, its alternatives, and links to the release and master pages on
-   Discogs.
-2. **Given** a result is shown, **When** the owner asks for other pressings,
-   **Then** the additional pressings appear with an honest "showing N of T"
-   count, and an empty result says which kind of empty it is (all already
-   shown, or none found).
-3. **Given** a candidate the owner already owns, **When** they tap add,
-   **Then** the app shows the duplicate state and requires a second,
-   explicit confirmation before anything is written.
-4. **Given** an add-confirmation step is open on one candidate, **When** the
-   owner cancels it, **Then** only that step is backed out; the scan and its
-   other candidates stay available.
-5. **Given** no candidate is right, **When** the owner chooses "none of
-   these", **Then** the scan is closed as skipped and nothing is written to
-   Discogs.
-6. **Given** an identification is in flight, **When** the owner starts a new
-   scan, **Then** the earlier one is superseded and its late result is never
-   shown.
-7. **Given** a photo gave no usable match, **When** the owner types a manual
-   search, **Then** candidates are shown and can be added through the same
-   gate.
-8. **Given** a successful add, **When** the owner looks at the Collection
-   section, **Then** the snapshot is reported as out of date, as it is today.
+1. **Given** the thread, **When** the owner taps the camera and takes a
+   photo, **Then** the thread shows their photo and a line saying the photo
+   is being read and Discogs searched, and then a match card with the
+   suggested edition (title, year, country, format, label), a link to it on
+   Discogs, and why it is the suggestion when the photo supports it.
+2. **Given** a match card for a record the owner does not have, **When** they
+   tap "Agregar a mi colección", **Then** the record is added with that
+   single tap.
+3. **Given** a match card for a record the owner already has, **When** the
+   card appears, **Then** it says so before any decision ("Ya la tenés · 1
+   copia") and the button reads "Agregar otra copia"; one tap on it adds the
+   extra copy.
+4. **Given** the app cannot tell whether the record is already owned,
+   **When** the card appears, **Then** it says that honestly instead of
+   implying the record is new.
+5. **Given** the server reports a duplicate the card had not shown, **When**
+   the owner taps add, **Then** nothing is added, the duplicate notice
+   appears, and a second, explicit tap is required.
+6. **Given** a successful add, **When** the owner looks at the header,
+   **Then** it shows that there are additions not yet synced.
 
 ---
 
-### User Story 2 - The owner chats and confirms folder moves from the new app (Priority: P1)
+### User Story 2 - Scan a stack of records in one session (Priority: P1)
 
-The owner asks questions about their collection in the new app and gets the
-same answers as in the existing page. When they ask to move records between
-folders, a confirmation card appears and nothing is written until they
-confirm.
+The owner goes through a pile of records. After the first add, the message
+field is replaced by two buttons — "Escanear el siguiente" and "Terminar" —
+and every result stacks into one session card instead of filling the thread.
 
-**Why this priority**: Chat carries the only other write path (folder moves)
-and its confirmation gate is a safety property, not a convenience. Parity
-without the gate would be a regression in safety.
+**Why this priority**: Adding a batch is the real use of scanning. One
+message per record made a batch of thirty unreadable; the session card is the
+design's answer and changes how the whole scan flow reads.
 
-**Independent Test**: With only the Chat section present, the owner asks a
-collection question, requests a folder move, cancels it (nothing changes on
-Discogs), repeats it and confirms (records move; the snapshot still reads
-complete).
+**Independent Test**: The owner scans five records in a row, adds four and
+leaves one, and sees one session card with four added and one skipped; the
+journal and Discogs agree.
 
 **Acceptance Scenarios**:
 
-1. **Given** a synced collection, **When** the owner asks a question in the
-   new app, **Then** the answer matches what the existing page gives for the
-   same snapshot, in the language of the question.
-2. **Given** the owner asked to move records, **When** the plan is proposed,
-   **Then** a confirmation card is shown and nothing has been written.
-3. **Given** a confirmation card, **When** the owner cancels, **Then** the
-   card is cleared and Discogs is unchanged; **When** they confirm instead,
-   **Then** per-record outcomes are shown and the snapshot remains complete.
-4. **Given** a confirmation card, **When** the owner sends another message
-   instead of confirming, **Then** the plan is voided and a later confirm of
-   the old card is refused.
-5. **Given** a chat turn is in flight, **When** a second message is sent
-   (for example from a second device), **Then** it is refused with a clear
-   "busy" message and the conversation is not corrupted.
-6. **Given** a conversation in progress, **When** the owner reloads the app
-   or reopens it from the home screen, **Then** the transcript and any
-   pending card reappear.
-7. **Given** the snapshot is missing or out of date, **When** the owner opens
-   Chat, **Then** a banner says so and offers to start a sync.
-8. **Given** a chat turn fails, **When** the error is shown, **Then** the
-   conversation stays usable for the next message.
+1. **Given** no session is open, **When** the owner adds the first record,
+   **Then** a scan session starts by itself and the message field is replaced
+   by "Escanear el siguiente" and "Terminar".
+2. **Given** an open session, **When** each scan is resolved, **Then** added
+   records stack in the same card with a check mark and skipped ones are
+   counted; the card's summary ("4 agregados · 1 salteado") is always
+   correct.
+3. **Given** an unresolved match card in a session, **When** the owner taps
+   "Escanear el siguiente", **Then** that record is counted as skipped and
+   nothing is written to Discogs for it.
+4. **Given** a photo that was not recognized during a session, **When** the
+   result arrives, **Then** it appears as a row in the card with a way to
+   retry and a hint of what to photograph.
+5. **Given** an open session, **When** the owner wants to ask a question,
+   **Then** they finish the session first; scanning and asking do not mix
+   inside a session.
+6. **Given** an open session, **When** the owner taps "Terminar", **Then**
+   the card closes with its final summary, the message field returns, and
+   the app says how many records were added.
+7. **Given** a finished session, **When** the owner scans again later,
+   **Then** a new session card starts; the finished one stays as it was.
 
 ---
 
-### User Story 3 - The owner checks status and syncs from the new app (Priority: P1)
+### User Story 3 - "No es este": find the record another way (Priority: P1)
 
-The owner sees the state of their local snapshot, follows a link to their
-collection on Discogs, starts a sync and watches its progress — while Scan and
-Chat stay usable.
+When the suggestion is wrong, or the photo was not recognized, the app does
+not leave the owner at a dead end: it asks "¿Cómo lo buscamos?" and offers
+three ways forward.
 
-**Why this priority**: Without sync the other two sections cannot be kept
-fresh from the phone, and the "add → sync → ask about it" loop is the
-standard flow validated in 028.
+**Why this priority**: Identification misses are common (the measured rate is
+well below 100%), so the recovery path is part of the core flow, not an edge
+case.
 
-**Independent Test**: With only the Collection section present, the owner
-starts a sync from the new app, watches it finish, and sees updated counts
-with no server restart.
+**Independent Test**: From a wrong suggestion, the owner reaches an outcome
+through each of the three options.
 
 **Acceptance Scenarios**:
 
-1. **Given** a snapshot exists, **When** the owner opens Collection, **Then**
-   they see its state (complete, partial, out of date, or absent), its
-   counts, and a link to their collection on Discogs.
-2. **Given** no sync is running, **When** the owner starts one, **Then**
-   progress is shown until it ends, and the final state is reported
-   honestly: complete, partial, failed, or "a change landed mid-sync — sync
-   again".
-3. **Given** a sync is running, **When** the owner starts another (from the
-   app, from a second device, or by asking chat), **Then** it is refused
-   with a clear "already running" message and no second run starts.
-4. **Given** a sync is running, **When** the owner is on any section,
-   **Then** an indication that a sync is in progress is visible, and Scan
-   and Chat still work.
-5. **Given** a record was added during a running sync, **When** the sync
-   ends, **Then** the app never reports "complete" for it, and a follow-up
-   sync brings the snapshot to complete.
+1. **Given** a match card, **When** the owner taps "No es este", **Then** the
+   app offers: take another photo (the main option, with a hint of what to
+   photograph — back cover, label, barcode), type artist and title, or leave
+   this record for later.
+2. **Given** a photo the app could not recognize, **When** the result
+   arrives, **Then** the app says so in plain words ("No pude reconocer este
+   disco") and offers the same three options.
+3. **Given** the owner chose to type, **When** they enter artist and title,
+   **Then** matching editions are shown and can be added through the same
+   gate, without the photo being read again.
+4. **Given** the owner chose to leave it for later, **When** a session is
+   open, **Then** the record is counted as skipped.
 
 ---
 
-### User Story 4 - The new app lives on the phone's home screen (Priority: P2)
+### User Story 4 - Choose a different edition (Priority: P2)
 
-The owner adds the new app to their phone's home screen and opens it from
-there like any other app, landing on the section they use.
+The suggested edition is the right album but not the copy in the owner's
+hand. They open "Otras ediciones", compare the editions by what actually
+differs, and add the right one.
 
-**Why this priority**: The roadmap's target is "a friend, from their phone,
-without touching a terminal". An app-like entry point is part of that, but
-the three sections deliver their value in a browser tab without it.
+**Why this priority**: "Right album, wrong pressing" is a measured miss
+class. The capability already exists; the design makes the comparison
+readable. The scan flow works without it.
+
+**Independent Test**: From a match card, the owner opens the editions sheet,
+picks an edition other than the suggested one and adds it.
+
+**Acceptance Scenarios**:
+
+1. **Given** a match card whose record has other editions, **When** the owner
+   taps "Otras ediciones", **Then** a sheet opens over the thread listing
+   editions with a thumbnail and only what distinguishes them (year, country,
+   label, format), with an honest "showing N of T" when not all are shown.
+2. **Given** the sheet, **When** an edition matches what the photo let the
+   app read (catalog number, label), **Then** the sheet says so; the
+   suggested edition says why it is suggested.
+3. **Given** the sheet, **When** the owner selects an edition and adds it,
+   **Then** that edition — not the suggested one — is added, through the same
+   gate, including the duplicate notice.
+4. **Given** there are no other editions to show, **When** the owner asks for
+   them, **Then** the app says which kind of empty it is (all already shown,
+   or none found).
+
+---
+
+### User Story 5 - Ask about the collection and get answers with the records (Priority: P1)
+
+The owner types a question, or picks a suggestion, and the answer arrives in
+the thread. When the answer is a set of records, they are shown as rows — not
+a paragraph — and the answer says which criterion it used.
+
+**Why this priority**: Chat is half of the product and the surface everything
+else lives in. Structured answers are the most visible improvement over the
+current page.
+
+**Independent Test**: The owner asks which records match some criterion and
+receives rows with title, year and folder, each linking to the record on
+Discogs, plus a sentence stating the criterion.
+
+**Acceptance Scenarios**:
+
+1. **Given** an empty thread, **When** the app opens, **Then** it greets the
+   owner and offers a few starting suggestions, including scanning a record.
+2. **Given** a synced collection, **When** the owner asks a question whose
+   answer is a set of records, **Then** the answer shows them as rows (title,
+   year, folder, cover when available, link to Discogs) and states the
+   criterion used.
+3. **Given** the owner asks for something to listen to, **When** the agent
+   produces play links, **Then** the answer shows a playlist card with its
+   name, how many records and videos it covers, a button to play it, and an
+   honest note of what was left out and why.
+4. **Given** an answer, **When** it is shown, **Then** up to two follow-up
+   suggestions are offered below it.
+5. **Given** a question in another language, **When** the agent answers,
+   **Then** the reply follows the language of the question, as today.
+6. **Given** an answer the agent gave without structured content, **When** it
+   is shown, **Then** it appears as plain text, as today.
+7. **Given** a turn is in flight, **When** a second message arrives (for
+   example from a second device), **Then** it is refused with a clear "busy"
+   message and the conversation is not corrupted.
+
+---
+
+### User Story 6 - Move records between folders, never without confirming (Priority: P1)
+
+The owner asks to move records to a folder. The app shows a plan — how many
+records and where — and nothing changes on Discogs until they tap the button
+that names the move.
+
+**Why this priority**: Moves are the second write path. Its confirmation gate
+is a safety property that must survive the redesign intact.
+
+**Independent Test**: The owner requests a move, cancels it (Discogs
+unchanged), requests it again and confirms (records move; the collection
+still reads as up to date).
+
+**Acceptance Scenarios**:
+
+1. **Given** the owner asked to move records, **When** the plan is proposed,
+   **Then** a card shows what moves and where, with "Mover N discos" (the
+   real count) and "Cancelar", and nothing has been written.
+2. **Given** a plan card, **When** the owner cancels, **Then** the card is
+   cleared and Discogs is unchanged.
+3. **Given** a plan card, **When** the owner confirms, **Then** the result
+   says how many were moved out of how many and lists them, and the local
+   copy of the collection stays current.
+4. **Given** some moves failed, **When** the result is shown, **Then** it
+   says how many succeeded, which ones failed and why.
+5. **Given** a plan card, **When** the owner sends another message instead,
+   **Then** the plan is voided and a later confirm of the old card is
+   refused.
+6. **Given** a plan card is showing, **When** the owner reloads the app,
+   **Then** the conversation and the pending card reappear.
+
+---
+
+### User Story 7 - Know the state of the collection, and sync (Priority: P1)
+
+The thread's header always says how many records the collection has and how
+current the local copy is, in the owner's words. Syncing is one tap behind
+the avatar — or a request in the thread — and the app stays usable while it
+runs.
+
+**Why this priority**: Answers are only as good as the local copy. Without
+status and sync the owner cannot trust or refresh what the thread says.
+
+**Independent Test**: After adding a record, the header shows there is
+something to sync; the owner syncs, keeps using the thread meanwhile, and the
+header returns to "al día".
+
+**Acceptance Scenarios**:
+
+1. **Given** a current local copy, **When** the owner looks at the header,
+   **Then** it says how many records there are and how long ago it was
+   brought up to date ("402 discos · al día hace 2 h").
+2. **Given** additions since the last sync, **When** the owner looks at the
+   header, **Then** it says there are additions not yet synced, with the
+   count when it is known.
+3. **Given** the owner starts a sync (from Account, or by asking in the
+   thread), **When** it runs, **Then** the header shows progress
+   ("Sincronizando · 120 de 403") and scanning and asking keep working.
+4. **Given** a sync is running, **When** another is requested, **Then** it is
+   refused with a clear "ya hay una en curso" and no second run starts.
+5. **Given** a sync ended incomplete or failed, **When** it ends, **Then**
+   the thread says where it stopped, in plain words, and offers "Retomar".
+6. **Given** a record was added while a sync was running, **When** the sync
+   ends, **Then** the app never claims the collection is current, and a
+   follow-up sync brings it up to date.
+7. **Given** there is no local copy yet, **When** the app opens, **Then** the
+   thread says so and offers to sync, and questions about the collection are
+   answered honestly rather than guessed.
+8. **Given** the owner opens Account, **When** it loads, **Then** it shows
+   the connected Discogs user, the state of the collection, a sync action,
+   the folder scanned records go to, and a link to the collection on Discogs
+   — and nothing about usage, sign-in or account deletion.
+
+---
+
+### User Story 8 - Every error says what happened and what to do (Priority: P2)
+
+When something fails — no connection, Discogs unavailable, the photo too
+large — the app says so where it happened, in plain words, with a way out.
+
+**Why this priority**: Other people will use this app without the owner next
+to them. Errors that show codes or leave no exit are the difference between a
+tool and a product; the flows work without this polish.
+
+**Independent Test**: With the network cut, a message is marked as not sent
+and can be retried from the same message once the network is back.
+
+**Acceptance Scenarios**:
+
+1. **Given** the network is unavailable, **When** the owner sends a message,
+   **Then** the message stays in the thread, dimmed, marked "No se envió: sin
+   conexión", with "Reintentar" on that same message.
+2. **Given** a chat turn failed on the server, **When** the error is shown,
+   **Then** it says what happened in plain words and the next message works.
+3. **Given** identification or Discogs failed during a scan, **When** the
+   error is shown, **Then** the owner can retry or search by name, and an
+   open session is not lost.
+4. **Given** a photo over the size limit, **When** it is chosen, **Then** it
+   is refused with a clear message before any identification work.
+5. **Given** any error, **When** it is shown, **Then** it contains no error
+   code and no internal term.
+
+---
+
+### User Story 9 - The app lives on the phone's home screen (Priority: P2)
+
+The owner adds the app to their phone's home screen and opens it from there
+like any other app, straight into the thread.
+
+**Why this priority**: The roadmap's target is a friend using it from their
+phone without a terminal. The thread delivers its value in a browser tab
+without this.
 
 **Independent Test**: On a phone, the owner adds the app to the home screen,
 opens it from the icon, and completes one scan.
 
 **Acceptance Scenarios**:
 
-1. **Given** the new app open in the phone's browser, **When** the owner
-   adds it to the home screen, **Then** it appears with its own name and
-   icon.
-2. **Given** the app was opened from the home screen, **When** the owner
-   uses the camera capture, **Then** the phone's native camera opens as it
-   does in the existing page.
+1. **Given** the app open in the phone's browser, **When** the owner adds it
+   to the home screen, **Then** it appears with its own name and icon.
+2. **Given** the app was opened from the home screen, **When** the owner taps
+   the camera, **Then** the phone's native camera opens.
 3. **Given** the server is unreachable, **When** the owner opens the app,
-   **Then** it says it cannot reach the server; it never shows stale
-   collection data as if it were current.
+   **Then** it says it cannot reach the server and shows no collection data
+   as if it were current.
 4. **Given** a new version of the app was published, **When** the owner next
-   opens it, **Then** they get the new version without clearing data by
-   hand.
+   opens it, **Then** they get the new version without clearing data by hand.
 
 *(Over the home LAN's plain-HTTP address, scenarios 1 and 2 are validated on
 the phone as far as the phone allows; scenarios 3 and 4 depend on the
 on-device shell and are verified on the development machine and by automated
-checks — see FR-027.)*
+checks — see FR-043.)*
 
 ---
 
-### User Story 5 - A section can be changed without touching the others (Priority: P2)
+### User Story 10 - Sections change independently, and are enabled per user (Priority: P2)
 
-A future maintainer reworks one section — a new Scan result layout, a
-breaking change to the Chat contract — and ships it without editing, breaking
-or re-validating the other sections.
+A future maintainer reworks how scanning looks or how chat answers, and ships
+it without breaking the rest — even though everything appears in one thread.
+And the backend decides which sections each user may use.
 
-**Why this priority**: This is the structural reason the feature exists. It
-is P2 only because it is proven by guards and tests rather than by something
-the owner does on a phone.
+**Why this priority**: This is the structural reason the roadmap defines D2.
+It is proven by guards and tests, not by something the owner does on a phone.
 
-**Independent Test**: Automated checks fail when a section reaches into
-another (on the backend and in the new app), and pass when a second version
-of one section's API is added alongside the first.
+**Independent Test**: Automated checks fail when one section reaches into
+another, on the backend and in the app; and with a section reported as not
+enabled, its entry points disappear from the thread and the server refuses
+its requests.
 
 **Acceptance Scenarios**:
 
 1. **Given** the sectioned API, **When** a second version of one section is
    introduced in a test, **Then** the first version of that section and every
    other section keep answering unchanged.
-2. **Given** the backend's section code, **When** one section is made to
-   depend on another, **Then** an automated check fails.
-3. **Given** the new app's section code, **When** one section is made to
-   import from another, **Then** an automated check fails.
-4. **Given** a backend contract changes in a way the new app does not
-   handle, **When** the new app is built, **Then** the build fails rather
-   than the app failing on a phone.
-5. **Given** the section registry, **When** a section is added or removed
-   from it, **Then** the navigation follows with no other edit to the shell.
+2. **Given** the backend's or the app's section code, **When** one section is
+   made to depend on another, **Then** an automated check fails.
+3. **Given** a backend contract changes in a way the app does not handle,
+   **When** the app is built, **Then** the build fails rather than the app
+   failing on a phone.
+4. **Given** local mode, **When** the app starts, **Then** the platform
+   reports the owner as the current user with every section enabled.
+5. **Given** a user for whom Scan is not enabled, **When** the app starts,
+   **Then** the camera and every scan entry point are absent, the rest of the
+   thread works, and a direct request to the Scan section is refused by the
+   server.
 
 ---
 
-### User Story 6 - Sections are shown per user (Priority: P3)
+### User Story 11 - The existing page keeps working, unchanged (Priority: P1)
 
-The new app asks the backend who the current user is and which sections they
-may use, and shows only those. In local mode this is always the owner with
-every section — but the mechanism is the one D3 and later roll-outs rely on.
+While the new app is built, validated and adopted, the owner's current page
+keeps working exactly as today and stays the fallback.
 
-**Why this priority**: Nothing visible changes for the owner today. The value
-is that D3 (identity) and the roadmap's "roll a reworked section out to the
-owner first" have a place to plug in without reshaping the app.
-
-**Independent Test**: In an automated test where the backend reports one
-section as not enabled, the new app does not show it in the navigation and
-does not open it by direct address.
-
-**Acceptance Scenarios**:
-
-1. **Given** local mode, **When** the new app starts, **Then** it shows the
-   owner as the current user with Scan, Chat and Collection enabled.
-2. **Given** a backend that reports a section as not enabled, **When** the
-   app starts, **Then** that section is absent from the navigation and a
-   direct address to it shows a clear "not available" state.
-3. **Given** the backend cannot be reached at startup, **When** the app
-   loads, **Then** it shows a clear, retryable error instead of an empty
-   shell.
-
----
-
-### User Story 7 - The existing page keeps working, unchanged (Priority: P1)
-
-While the new app is being built, validated and adopted, the owner's current
-page keeps working exactly as it does today, and stays the fallback.
-
-**Why this priority**: The existing page is the owner's working tool and the
-reference the new app is measured against. Parity cannot be judged, and the
-owner cannot fall back, if it changes.
+**Why this priority**: It is the owner's working tool and the reference for
+"does the same thing".
 
 **Independent Test**: The complete pre-existing test suite passes unmodified,
 and the owner completes one scan-and-add on the existing page after this
@@ -306,50 +479,52 @@ feature ships.
 **Acceptance Scenarios**:
 
 1. **Given** this feature has shipped, **When** the owner opens the existing
-   page at its current address, **Then** it behaves as before in every
-   section.
+   page at its current address, **Then** it behaves as before in every tab.
 2. **Given** both the existing page and the new app are open, **When** the
-   owner acts in one (adds a record, sends a chat message, starts a sync),
-   **Then** the other reflects it on its next refresh — they are two views
-   of the same single user's state, not two separate sessions.
+   owner acts in one, **Then** the other reflects it on its next refresh —
+   two views of one user's state, not two sessions.
 3. **Given** the new app has not been built on this machine, **When** the
-   server starts, **Then** the existing page and all of today's commands
-   work as before, and the server says clearly that the new app is not
-   available.
+   server starts, **Then** everything that exists today works as before and
+   the server says clearly that the new app is not available.
 
 ---
 
 ### Edge Cases
 
-- **Two views, one state.** A scan started in the existing page supersedes
-  one in flight in the new app, and the reverse; a chat turn in one makes the
-  other busy; a sync started in one is "already running" in the other. These
-  are today's single-user rules, unchanged.
-- **Cross-section information.** The "sync in progress" indication on every
-  section and the "snapshot out of date" banner in Chat need information that
-  belongs to Collection. Sections must not reach into each other, so this
-  information has to be offered as platform-level status.
-- **A section's part of the app fails to load** (slow network, a deploy in
-  between). The app shows a retryable error for that section and the other
-  sections keep working.
-- **The app was open while the server was upgraded.** The next action either
-  works or produces a clear "reload to update" state; it never fails
-  silently.
-- **Server restart.** The chat transcript, pending plan and scan session
-  start empty, as today; the new app must show that honestly rather than a
-  remembered transcript.
-- **The phone goes to sleep mid-identification or mid-sync.** On return, the
-  app shows the current server-side state, not the state from before.
-- **Large photo.** A photo over the upload limit is refused with a clear
-  message before any identification work, as today.
-- **A second device.** Opening the new app on a second phone or laptop shows
-  the same single conversation and scan session, as today.
-- **Unknown address inside the app.** A link to a section or screen that does
-  not exist shows a "not found" state with a way back.
-- **Unknown skip.** The recorded pre-existing behavior where skipping a scan
-  the server never issued is accepted and journaled (029 finding b) is not
-  changed by this feature in the existing endpoints; the new app must never
-  send such a request.
+- **Reload in the middle of things.** The conversation and a pending move
+  plan come back from the server, as today. A scan session's grouping lives
+  in the app; what the thread shows of an open or finished session after a
+  reload is defined in FR-019.
+- **A second device.** The conversation is shared (one user, one
+  conversation); the grouping of a scan session is local to the device that
+  ran it. A scan started on one device supersedes one in flight on the other,
+  as today.
+- **Typing while a match card is open.** The message field then searches by
+  artist and title and says so in its placeholder; it does not send a chat
+  message.
+- **A match the server no longer accepts.** If a card's scan was superseded
+  (another device, a server restart), tapping add says the result expired and
+  offers to scan again; nothing is written.
+- **Server restart.** The conversation, a pending plan and the scan session
+  start empty, as today. The app shows that honestly rather than a remembered
+  thread.
+- **Stale structured answers.** Record rows in an old answer reflect the
+  collection when the answer was given; they are not live.
+- **An answer with many records.** Long lists stay readable: the answer says
+  how many there are and shows them without breaking the thread.
+- **Keyboard open, long thread.** The message field, the two session buttons
+  and the newest content stay reachable on a phone with the keyboard open and
+  after many messages.
+- **A section's part of the app fails to load.** The thread says that part is
+  unavailable, offers a retry, and the rest keeps working.
+- **App left open across a server upgrade.** The next action works or
+  produces a clear "recargá para actualizar" state; it never fails silently.
+- **Phone asleep mid-identification or mid-sync.** On return, the app shows
+  the current server-side state.
+- **Folder names.** Discogs' default folder is shown as "Sin categoría"; the
+  owner's own folder names are shown as they are.
+- **Untrusted text.** Record titles, folder names and agent replies are shown
+  as text and never interpreted.
 
 ## Requirements *(mandatory)*
 
@@ -358,299 +533,422 @@ feature ships.
 **Sectioned API**
 
 - **FR-001**: The backend MUST publish its web capabilities as separate
-  sections — Scan, Chat, Collection — each addressed under its own versioned
-  namespace, and a platform area for what is shared by all sections.
-- **FR-002**: Each section MUST have its own contract document and its own
-  version number. Within a version, changes MUST be additive only; a breaking
-  change MUST ship as a new version of that one section while the previous
-  version keeps serving.
-- **FR-003**: Sections MUST NOT depend on each other on the backend. An
+  sections — Scan, Chat, Collection — each under its own versioned namespace,
+  plus a platform area for what is shared by all sections.
+- **FR-002**: Each section MUST have its own contract document and version.
+  Within a version, changes MUST be additive only; a breaking change MUST
+  ship as a new version of that one section while the previous keeps serving.
+- **FR-003**: Sections MUST NOT depend on each other on the backend; an
   automated check MUST fail if one section's code references another's.
-- **FR-004**: The sectioned API MUST expose the existing behavior and nothing
-  more: every capability reachable through the existing endpoints MUST be
-  reachable through the sectioned API with the same outcomes, the same
-  refusals and the same safety gates, and no capability may exist only in the
-  sectioned API — with the single exception of the platform area (FR-006,
-  FR-007).
-- **FR-005**: The write gates MUST hold on the sectioned API exactly as
+- **FR-004**: Every capability reachable through the existing endpoints MUST
+  be reachable through the sectioned API with the same outcomes, the same
+  refusals and the same safety gates. For those capabilities, every field the
+  existing response carries MUST be present in version 1 with the same
+  meaning and value.
+- **FR-005**: What the sectioned API returns beyond the existing responses
+  MUST be limited to the additions this spec lists — structured answer
+  content (FR-029 to FR-031), the count of additions not yet synced (FR-033),
+  and, and the plan to move just-scanned records (FR-027) —
+  plus the platform area. Each addition MUST be additive and recorded in the
+  section's contract.
+- **FR-006**: The sectioned Scan API MUST refuse a skip for a scan the server
+  did not issue in the current session, with a clear error, and MUST write no
+  journal line for it. The existing skip endpoint keeps its current behavior.
+- **FR-007**: The write gates MUST hold on the sectioned API exactly as
   today: a record can be added only if the server offered it as a candidate
-  in the current session; adding an already-owned record requires an explicit
-  second confirmation enforced by the server; a folder move executes only
+  in the current session; adding an already-owned record requires a
+  duplicate confirmation enforced by the server; a folder move executes only
   after an explicit confirmation matching the pending plan; no request body
   can supply the content of a write.
-- **FR-006**: The platform area MUST report the current user and the list of
-  sections enabled for that user. In local mode it reports the implicit local
-  user with Scan, Chat and Collection enabled.
-- **FR-007**: The platform area MUST offer the app-wide status that more than
-  one section needs — at minimum whether the local snapshot is current and
-  whether a sync is running — so that no section has to consult another.
-- **FR-008**: The sectioned API MUST be served for the calling user's own
-  context, consistent with the tenancy seam of feature 029: it MUST NOT
-  accept any input that selects a user, and 029's two-user isolation
-  guarantees MUST hold for the sectioned API as they do for the existing
-  endpoints.
-- **FR-009**: The backend MUST publish a machine-readable description of the
-  sectioned API, sufficient to generate the new app's request and response
-  types from it.
+- **FR-008**: The platform area MUST report the current user and the sections
+  enabled for that user. In local mode it reports the implicit local user
+  with Scan, Chat and Collection enabled.
+- **FR-009**: The platform area MUST offer the app-wide status that more than
+  one section needs — at minimum the state of the local copy of the
+  collection and whether a sync is running — so no section consults another.
+- **FR-010**: The server MUST refuse requests to a section that is not
+  enabled for the calling user, with a clear error. Hiding a section in the
+  app is not sufficient.
+- **FR-011**: The sectioned API MUST be served for the calling user's own
+  context, consistent with feature 029: it MUST NOT accept any input that
+  selects a user, and 029's two-user isolation guarantees MUST hold for it.
+- **FR-012**: The backend MUST publish a machine-readable description of the
+  sectioned API, sufficient to generate the app's request and response types.
 
-**Existing surface, unchanged**
+**The thread**
 
-- **FR-010**: The existing page and every existing unversioned endpoint MUST
-  remain available at their current addresses with unchanged behavior. Their
-  retirement is a later feature.
-- **FR-011**: All pre-existing tests MUST pass unmodified. Any change to a
-  pre-existing test MUST be individually justified in the plan.
-- **FR-012**: The existing page and the new app MUST operate on the same
-  single user's state: one scan session, one conversation, one sync runner,
-  one snapshot.
-- **FR-013**: Every existing command, the container image's default
-  behavior, and the server's startup checks and messages MUST keep working
-  when the new app has not been built; the server MUST then state clearly
-  that the new app is unavailable.
+- **FR-013**: The new app MUST present one conversation surface where the
+  owner scans, asks, moves and syncs. It MUST NOT have tabs or a section
+  menu. What is not conversation lives behind the avatar (FR-035).
+- **FR-014**: The camera MUST be the primary action, in the message field,
+  one tap away at any moment the thread is in its normal state. It MUST use
+  the phone's native camera capture.
+- **FR-015**: An empty thread MUST greet the owner and offer starting
+  suggestions, including scanning a record. After an answer, the app MUST
+  offer up to two follow-up suggestions. In this feature the suggestions MAY
+  be a fixed set; they MUST NOT offer anything the app cannot do.
 
-**New app: shell and structure**
+**Scanning**
 
-- **FR-014**: The new app MUST be a separate component, `collection-web/`,
+- **FR-016**: A scan MUST show the owner's photo, a progress line, and then a
+  match card with the suggested edition — title, year, country, format,
+  label — a link to it on Discogs, the number of other editions when there
+  are any, and three ways forward: add, other editions, "No es este".
+- **FR-017**: The match card MUST say why the edition is suggested when the
+  photo supports it (for example, the catalog number or label read from the
+  photo matches the edition). The statement MUST be derived from what the
+  backend reports was read from the photo; the app MUST NOT claim a match it
+  cannot show.
+- **FR-018**: Adding MUST take one deliberate tap on a button that names the
+  action. When the card already showed that the record is owned, with its
+  copy count, the tap on "Agregar otra copia" is the explicit duplicate
+  confirmation. When the server reports a duplicate the card had not shown,
+  the app MUST show the notice and require a further explicit tap; it MUST
+  NOT confirm a duplicate on the owner's behalf. When ownership cannot be
+  determined, the card MUST say so.
+- **FR-019**: Consecutive scans MUST be grouped into a scan session: it
+  starts by itself with the first add; while it is open the message field is
+  replaced by "Escanear el siguiente" and "Terminar"; added records stack in
+  one card and skipped ones are counted; moving on with an unresolved match
+  counts it as skipped; a later scan starts a new card. The server MUST keep
+  journaling each scan as today — the grouping adds no server-side record.
+  After a reload, the app MUST still show the current server session's added
+  records as a session card; it MAY lose the position of older session cards
+  among the messages.
+- **FR-020**: Editions: the owner MUST be able to open the other editions of
+  the suggested record in a sheet over the thread, see each with a thumbnail
+  and only what distinguishes it, see which data matches the photo, see an
+  honest "showing N of T", get an honest message when there is nothing more
+  to show, and add any listed edition through the same gate. Each row MUST link to that edition's page on Discogs. The edition detail of
+  screen B5b (the owner's photo beside Discogs' photos, barcode and runout,
+  each marked as matching the photo or not) is NOT part of this feature; it
+  is recorded as a future improvement, and the sheet MUST NOT show a control
+  that leads to it.
+- **FR-021**: "No es este" and an unrecognized photo MUST lead to "¿Cómo lo
+  buscamos?" with three options: take another photo (primary, with a hint of
+  what to photograph), type artist and title (a search that does not read a
+  photo), and leave the record for later (counted as skipped in a session).
+- **FR-022**: While a match is unresolved, text typed in the message field
+  MUST be treated as a search by artist and title, and the field MUST say so.
+- **FR-023**: Starting a new scan MUST supersede an identification still in
+  flight, and a late result MUST never be shown, as today.
+- **FR-024**: Inside a scan session the owner MUST NOT be able to send a chat
+  message; to ask, they finish the session.
+
+**Asking and moving**
+
+- **FR-025**: The owner MUST be able to ask in free text or by tapping a
+  suggestion. There is one shared conversation; a message sent while a turn
+  is in flight MUST be refused with a clear busy message; the conversation
+  and a pending plan MUST reappear after a reload; a failed turn MUST leave
+  the conversation usable.
+- **FR-026**: A request to move records MUST never execute directly. The app
+  MUST show a move plan with the real count and the destination, a button
+  that names the move ("Mover N discos") and "Cancelar". Confirming shows how
+  many moved out of how many, and for any failure, which record and why.
+  Cancelling, sending another message, or a restart MUST void the plan, and a
+  stale card MUST be refused.
+- **FR-027**: When a scan session ends, the app MUST say how many records
+  were added and offer to move them to a folder. Accepting MUST produce a
+  move plan built by the server from the records added in that session —
+  from the server's own record of those additions, never from anything the
+  request supplies — without requiring a sync first. The plan MUST show the
+  real count and the destination, validate the destination against Discogs
+  live, and go through the same confirmation gate as any move plan (FR-026):
+  nothing moves until the owner confirms, and cancelling leaves everything as
+  it was. Which section owns this capability, without making sections depend
+  on each other, is a planning decision.
+- **FR-028**: The owner MUST be able to start a sync by asking in the thread,
+  with an honest "started" or "already running" answer, as today.
+
+**Answers with structure**
+
+- **FR-029**: When an answer is about a set of records, the Chat section MUST
+  return, besides the text, structured content the app renders as rows: for
+  each record its title, year, folder, a link to its page on Discogs, and a
+  cover image when one is available. The answer MUST state the criterion
+  used.
+- **FR-030**: When an answer contains play links, the Chat section MUST
+  return structured content the app renders as a playlist card: a name, how
+  many records and videos it covers, the link to play it, and what was left
+  out and why.
+- **FR-031**: Structured content MUST be built from what the agent's tools
+  returned. Identifiers, links, counts and names in it MUST NOT be authored
+  by the language model, and the app MUST render links only from fields the
+  backend supplied. The text reply MUST always be present, so an answer
+  without structured content, and the existing page, read as today.
+
+**Collection status, sync and Account**
+
+- **FR-032**: The thread's header MUST always show how many records the
+  collection has and the state of the local copy, in user language. Every
+  state the backend can report MUST have a wording and none may be shown as
+  a raw value: current, additions not yet synced, incomplete, a change
+  landed mid-sync, no local copy yet, syncing with progress, and failed.
+- **FR-033**: When there are additions not yet synced, the header MUST say
+  how many when the backend can count them, and otherwise say there are
+  changes to sync without a number. The Collection section MUST provide the
+  count when it is known.
+- **FR-034**: A sync MUST be startable from Account and from the thread;
+  while it runs, the header shows progress and scanning and asking stay
+  usable; a second request is refused clearly; every way a sync can end MUST
+  be reported honestly, and an incomplete or failed sync MUST offer
+  "Retomar" in the thread.
+- **FR-035**: Account, behind the avatar, MUST show in this feature: the
+  connected Discogs user, the state of the collection with the sync action,
+  the folder scanned records go to, and a link to the collection on Discogs.
+  It MUST NOT show usage, balance, sign-in, sign-out, disconnecting Discogs
+  or account deletion, and MUST NOT show placeholders for them.
+- **FR-036**: Account MUST show the folder scanned records go to, by its
+  name, read-only. Changing it from the app is NOT part of this feature (it
+  arrives with the per-user Discogs connection, D5); the value keeps coming
+  from configuration as today, and Account MUST NOT show a control that
+  suggests it can be edited.
+
+**Errors, language and touch**
+
+- **FR-037**: Every error MUST say what happened and what the owner can do,
+  where it happened. A message that could not be sent MUST stay in the
+  thread, marked as not sent, with a retry on the same message. No error
+  code or internal term may be shown.
+- **FR-038**: The interface MUST be in Spanish (rioplatense, informal
+  address) and use the brief's vocabulary — "edición", "disco", "colección",
+  "carpeta", "Sin categoría", "Sincronizar", "No es este", "Mover N discos" —
+  and MUST NOT show any internal term (snapshot, stale, no_match, release,
+  pressing, error codes). Agent replies keep following the language of the
+  question. Interface texts MUST be kept in one place so another language can
+  be added without mixing texts.
+- **FR-039**: Every button MUST name the action it performs and, where it
+  applies, the amount. Every touch control MUST be at least 44 px in both
+  dimensions. Every flow MUST be completable one-handed on a phone-sized
+  screen, with the keyboard open and with a long thread; the app MUST remain
+  usable on a laptop.
+- **FR-040**: No write to Discogs may happen without an explicit tap on a
+  button that names it.
+- **FR-041**: The visual style of the screens (colors, typefaces) is
+  provisional. The app MUST keep its visual values in one place so a design
+  system can replace them later without touching the sections.
+
+**The app as a component**
+
+- **FR-042**: The new app MUST be a separate component, `collection-web/`,
   built and tested independently of the backend. It MUST reach the backend
-  only through the published sectioned API and platform area — never through
-  the existing unversioned endpoints, backend code, or data files.
-- **FR-015**: In local mode the backend MUST serve the built new app from the
-  same origin as the API, at an address distinct from the existing page, so
-  that a phone on the LAN needs one address and no cross-origin
-  configuration. A developer MUST also be able to run the new app against a
-  running backend without rebuilding it on every change.
-- **FR-016**: The new app MUST be mobile-first: every flow in User Stories
-  1–3 MUST be completable one-handed on a phone-sized screen, and the app
-  MUST remain usable on a laptop.
-- **FR-017**: Navigation MUST be driven by a section registry — one entry per
-  section declaring its identity, label, address and required capability.
-  Adding, removing or replacing a section MUST require one registry entry and
-  that section's own folder, and no edit to other sections.
-- **FR-018**: Sections of the new app MUST NOT import from each other; shared
-  code lives in the platform layer. An automated check MUST fail on a
-  cross-section import.
-- **FR-019**: The new app MUST show only the sections the platform area
-  reports as enabled for the current user, and MUST show a clear "not
-  available" state for a direct address to a section that is not enabled.
-- **FR-020**: Each section's code MUST be loaded when that section is first
-  opened, so a failure or change in one section's code does not prevent the
-  others from loading.
-- **FR-021**: The new app's request and response types MUST be generated from
-  the backend's published description (FR-009), and a contract change the app
-  does not handle MUST fail the app's build.
-- **FR-022**: The new app MUST render every Discogs link from a link field
-  supplied by the backend. It MUST NOT construct a Discogs address from an
-  identifier, and MUST NOT contain a hard-coded Discogs host.
-- **FR-023**: The new app MUST NOT hold or receive any secret (Discogs token,
-  LLM key, tracing key); none may appear in its built files or in any
-  response it consumes.
-- **FR-024**: Text returned by the backend — chat replies, record titles,
-  error details — MUST be displayed as text, never interpreted as markup or
-  executed.
+  only through the sectioned API and the platform area — never through the
+  existing unversioned endpoints, backend code or data files. Its request
+  and response types MUST be generated from the backend's published
+  description, and a contract change it does not handle MUST fail its build.
+- **FR-043**: The app MUST be addable to a phone's home screen with its own
+  name and icon and open from there into the thread. It MUST keep no
+  collection data for offline use; when the server is unreachable it says so.
+  After a new version is published, the next open delivers it. These are
+  validated on the phone as far as the plain-HTTP LAN allows and on the
+  development machine's own address for the rest; where a phone refuses the
+  on-device shell on a plain-HTTP address the app MUST work fully without it.
+  This feature MUST NOT add local HTTPS.
+- **FR-044**: The app's code MUST stay split by section — Scan, Chat,
+  Collection — with a shared platform layer and a thread that composes them.
+  Sections MUST NOT import from each other; an automated check MUST fail on a
+  cross-section import. A section registry MUST declare, for each section,
+  what it contributes to the thread and which capability it requires; a
+  section the platform reports as not enabled contributes nothing, and the
+  rest of the thread works without it.
+- **FR-045**: The app MUST leave room for the later designs without
+  restructuring: a screen shown instead of the thread (waiting for approval,
+  B8), cards placed in the thread by the platform rather than by a section
+  (first use B9, low balance B10–B12), an indicator on the avatar, and
+  further blocks in Account. None of these is built here.
+- **FR-046**: The app MUST NOT hold or receive any secret, MUST render every
+  Discogs link from a field the backend supplied, and MUST display
+  backend-supplied text as text, never as markup.
 
-**New app: home screen**
+**Existing surface, scope and governance**
 
-- **FR-025**: The new app MUST be addable to a phone's home screen with its
-  own name and icon, and open from there into the app.
-- **FR-026**: The app MUST keep no collection data for offline use. When the
-  server is unreachable it MUST say so, and MUST NOT present remembered data
-  as current. Only the app's own shell may be kept on the device.
-- **FR-027**: The home-screen identity and the on-device app shell MUST be
-  built complete in this feature, and validated as far as the plain-HTTP LAN
-  allows: on the phone, adding to the home screen, opening from the icon and
-  camera capture; on the development machine's own address and in automated
-  checks, the on-device shell, the "cannot reach the server" state and the
-  update behavior (FR-026, FR-028). Where a phone refuses the on-device shell
-  on a plain-HTTP address, the app MUST work fully without it. Validation of
-  the full installed experience on a phone is deferred to D4. This feature
-  MUST NOT add local HTTPS or change 022's network stance.
-- **FR-028**: After a new version of the app is published, the next open
-  MUST deliver it without the owner clearing data by hand, and an app left
-  open across a server upgrade MUST fail visibly ("reload to update"), never
-  silently.
-
-**Parity**
-
-- **FR-029**: The Scan section MUST provide every capability of the existing
-  Scan tab: camera capture through the phone's native camera; selected match
-  with master identity and alternatives; release and master links;
-  owner-invoked other pressings with honest counts and honest empty
-  messages; manual search; duplicate state including "unknown" when the
-  snapshot cannot tell; the double-confirmation add; per-card cancel; "none
-  of these"; supersede of in-flight identification; the oversized-photo
-  refusal; and clear error states when identification or Discogs fails.
-- **FR-030**: The Chat section MUST provide every capability of the existing
-  Chat tab: one shared conversation; transcript and pending card restored on
-  reload; the busy refusal; replies in the language of the question; the
-  folder-move confirmation card with confirm and cancel, cleared at tap
-  time; plan expiry on a new message; per-record move outcomes; the
-  out-of-date / missing snapshot banner with a sync action; typed error
-  states that leave the conversation usable; and chat-initiated sync with an
-  honest "started" / "already running" answer.
-- **FR-031**: The Collection section MUST provide every capability of the
-  existing Collection tab: snapshot state and counts (including "no snapshot
-  yet"); the link to the collection on Discogs; starting a standard sync;
-  live progress while it runs; every terminal state reported honestly
-  (complete, partial, failed, changed mid-sync); and the "already running"
-  refusal.
-- **FR-032**: A sync in progress MUST be indicated on every section, and
-  Scan and Chat MUST stay usable during it.
-- **FR-033**: Outcomes MUST be identical whichever view is used: the same
-  action through the new app and through the existing page MUST produce the
-  same change on Discogs, the same snapshot effect and the same journal
-  lines. The journal and snapshot formats MUST NOT change.
-- **FR-034**: Parity is of capability and outcome, not of presentation. The
-  new app MAY present the same information differently, but MUST NOT add a
-  capability the existing page lacks, and MUST NOT weaken or reword away any
-  honesty statement (unknown duplicate state, partial sync, "showing N of
-  T", which kind of empty).
-
-**Scope, governance and quality**
-
-- **FR-035**: This feature MUST NOT add sign-in, user accounts, a database,
-  a hosted run mode, Discogs OAuth, usage metering, or Account and Admin
-  sections. The trusted-LAN, no-login posture of 022/028 applies unchanged
-  to the new app and the sectioned API.
-- **FR-036**: This feature MUST NOT change identification behavior, the
-  vision prompt, the search ladder, the agent's tools or prompts, the sync,
-  the evaluation harness, or the `etl/`, `agent/` and `frontend/`
-  components.
-- **FR-037**: The Constitution's component list (Principle VI) MUST be
-  amended to include `collection-web/`, and the component boundary MUST be
-  statically enforced as it is for the other components: the new app imports
-  no backend code, and the backend does not depend on the new app's sources.
-- **FR-038**: Any new configurable value MUST be settings-sourced with a
-  documented default, and the defaults MUST reproduce today's behavior.
-- **FR-039**: The sectioned API MUST have automated tests, with no live
-  calls, covering each section's contract and the equivalence of outcomes
-  with the existing endpoints for a complete scan, chat, plan and sync
-  cycle. The new app MUST have its own automated checks (types, tests,
-  structural guards) that run without a backend.
-- **FR-040**: The container image and its packaging contract (027) MUST stay
-  unchanged: the container keeps serving the existing page and every existing
-  command, and does not serve the new app. Packaging the new app into the
-  image is deferred to D4. 027's packaging guards MUST pass unmodified.
-- **FR-041**: New contract documents MUST be published — one per section and
-  one for the platform area — and the 028 web contract and 022 scan contract
-  MUST be kept verbatim for the existing surface, with a recorded note that
-  the sectioned contracts are their successors for new clients.
+- **FR-047**: The existing page and every existing unversioned endpoint MUST
+  remain at their current addresses with unchanged behavior and unchanged
+  responses; all pre-existing tests MUST pass unmodified; the existing page
+  and the new app operate on the same single user's state; every existing
+  command, the container image and its packaging contract stay unchanged,
+  and the server MUST work — saying the new app is unavailable — when the app
+  was never built.
+- **FR-048**: The roadmap MUST be amended to record the deviation: functional
+  parity instead of layout parity, no tabs, and the section registry's role
+  when it does not build a navigation. The Constitution's component list
+  (Principle VI) MUST be amended to include `collection-web/`, with the
+  boundary statically enforced as for the other components.
+- **FR-049**: This feature MUST NOT add sign-in, user accounts, a database, a
+  hosted run mode, Discogs OAuth, usage metering or caps, an admin screen, or
+  in-app browsing of the collection. The trusted-LAN, no-login posture
+  applies unchanged to the new app and the sectioned API.
+- **FR-050**: This feature MUST NOT change how records are identified, the
+  vision prompt, the search ladder, the sync, the evaluation harness, the
+  journal and snapshot formats, or the `etl/`, `agent/` and `frontend/`
+  components. Changes to the agent are limited to what structured answers
+  need (FR-029 to FR-031) and MUST NOT change the text it replies with for
+  the same question and collection.
+- **FR-051**: Any new configurable value MUST be settings-sourced with a
+  documented default that reproduces today's behavior.
+- **FR-052**: The sectioned API MUST have automated tests with no live calls,
+  covering each section's contract, the equivalence of outcomes with the
+  existing endpoints over a full scan, chat, plan and sync cycle, and each
+  addition. The app MUST have its own automated checks — types, behavior of
+  the thread's states, structural guards, and a check that no banned internal
+  term appears in its interface texts — that run without a backend.
+- **FR-053**: The owner validation list of feature 028 MUST be adapted to the
+  thread and published with this feature: the ten journeys of the UX brief,
+  plus 028's safety checks that the journeys do not cover (busy refusal, plan
+  expiry, sync single-occupancy, an add landing mid-sync, reload).
+- **FR-054**: New contract documents MUST be published — one per section and
+  one for the platform area — and the existing web and scan contracts MUST be
+  kept verbatim for the existing surface, with a recorded note that the
+  sectioned contracts are their successors for new clients.
 
 ### Key Entities
 
-- **Section**: A product area that evolves on its own (Scan, Chat,
-  Collection). Has an identity, a version, a contract document, a backend
-  part and a matching part in the new app.
-- **Section contract**: The published description of one section's requests,
-  responses, refusals and gates at one version. Additive-only within a
-  version.
-- **Platform status**: What the platform area reports — the current user, the
-  sections enabled for them, and app-wide status (snapshot currency, sync in
-  progress). The only information shared across sections.
-- **Current user**: Who the app is acting for. In local mode, always the
-  implicit local user of feature 029.
-- **Capability**: A named permission to use a section. A section is shown
-  only to a user who holds its capability.
-- **Section registry entry**: The new app's declaration of one section —
-  identity, label, icon, address, required capability, and where its code is
-  loaded from.
-- **App shell**: The part of the new app that is not a section — navigation,
-  the app-wide sync indication, error and "not available" states, the
-  home-screen identity.
-- **Existing surface**: The current page and unversioned endpoints, kept
-  unchanged and operating on the same state.
+- **Section**: An area that evolves on its own (Scan, Chat, Collection). Has
+  a version, a contract, a backend part and a matching part in the app.
+- **Platform status**: The current user, the sections enabled for them, and
+  app-wide status (state of the local copy, sync in progress).
+- **Capability**: A named permission to use a section, enforced by the
+  server and reflected by the app.
+- **Thread**: The ordered list of what happened — messages, match cards,
+  session cards, answers, plans, results, status lines.
+- **Match**: The outcome of one scan — the suggested edition, what was read
+  from the photo, ownership (owned with count, not owned, unknown), and the
+  number of other editions.
+- **Edition**: One specific pressing of a record, with what distinguishes it
+  (year, country, label, format, catalog number) and whether those match the
+  photo.
+- **Scan session (as shown)**: A run of consecutive scans on one device —
+  added records, a skipped count, open or finished. Presentation only; the
+  server's per-scan journal is the record of truth.
+- **Structured answer content**: Blocks attached to an agent reply — a list
+  of records, or a playlist — built from tool results.
+- **Move plan**: A proposed set of moves to one folder, pending until
+  confirmed, then a per-record result.
+- **Collection state (as shown)**: The user-language reading of the local
+  copy — record count, how current, additions pending, sync progress.
+- **Section registry entry**: The app's declaration of one section — what it
+  contributes to the thread and the capability it requires.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
-- **SC-001**: The owner completes every item of 028's owner validation
-  checklist — chat parity, write gate (cancel and confirm), add → sync →
-  fresh with the mid-sync add, scan regression, sync single-occupancy, scan
-  during sync, busy signal, plan expiry, reload — from the new app on a
-  phone over the LAN, with the same outcomes recorded in 028. The container
-  item is re-validated for the existing page only (FR-040).
-- **SC-002**: All pre-existing tests (805 at 029's merge) pass with zero
-  modifications, and the owner completes one scan-and-add on the existing
-  page after this feature ships.
-- **SC-003**: For one scripted full cycle (scan, add, chat turn, move plan
-  confirmed, sync), the Discogs writes, the patched snapshot and the journal
-  lines produced through the sectioned API are identical to those produced
-  through the existing endpoints.
-- **SC-004**: An audit finds zero capabilities of the existing page missing
-  from the new app, and zero capabilities in the new app that the existing
-  page lacks.
-- **SC-005**: Seeded violations are each caught by an automated check: a
+- **SC-001**: From a phone on the home LAN, in local mode, the owner
+  completes the ten journeys of the UX brief without seeing an internal term
+  and without reaching a dead end: (1) scan a record they do not have and add
+  it with one tap after the photo; (2) scan one they have, see the duplicate
+  notice before deciding, and add another copy with one tap; (3) open other
+  editions, tell them apart by what differs, and add one that is not the
+  suggestion; (4) from "No es este", reach an outcome through each of the
+  three options; (5) scan five records in a row into one session card with a
+  correct added/skipped count; (6) finish the session and see how many were
+  added, accept moving them, see a plan with the real count, with nothing
+  moved until confirming; (7) cancel a plan and
+  verify nothing moved; (8) ask about the collection and receive records as
+  rows with their folder and the criterion used; (9) see in the header how
+  many records there are and whether there are additions to sync, sync, and
+  keep using the app meanwhile; (10) with the network cut, see a message
+  marked as not sent and retry it from the same message.
+- **SC-002**: The safety checks carried over from 028 pass from the new app:
+  a second message during a turn is refused and the conversation survives; a
+  plan is voided by a new message and a stale card is refused; a second sync
+  is refused while one runs; a record added mid-sync never yields "al día"
+  until a follow-up sync; a reload restores the conversation and a pending
+  plan.
+- **SC-003**: Adding a record the owner does not have takes one tap after
+  the match card appears (two on the existing page), and no write to Discogs
+  in any flow happens without a tap on a button naming it.
+- **SC-004**: All pre-existing tests (805 at 029's merge) pass with zero
+  modifications, the existing endpoints' responses are unchanged, and the
+  owner completes one scan-and-add on the existing page after this feature
+  ships.
+- **SC-005**: For one scripted full cycle (scan, add, chat turn, move plan
+  confirmed, sync) including its refusals, the Discogs writes, the patched
+  local copy and the journal lines produced through the sectioned API are
+  identical to those produced through the existing endpoints, and every field
+  of the existing responses appears unchanged in the sectioned ones.
+- **SC-006**: In an audit of structured answers over a set of scripted
+  questions, 100% of the identifiers, links and counts shown in rows and
+  playlist cards are traceable verbatim to tool results; none was authored by
+  the language model.
+- **SC-007**: An automated check over the app's interface texts finds zero
+  banned internal terms, and a check of the built screens finds zero touch
+  controls under 44 px.
+- **SC-008**: Seeded violations are each caught by an automated check: a
   backend section depending on another; an app section importing another; a
   contract change the app does not handle; a Discogs address built in the
   app; a secret in the built app.
-- **SC-006**: Adding a second version of one section in a test leaves the
-  responses of that section's first version and of every other section
-  unchanged.
-- **SC-007**: With one section reported as not enabled, the app's navigation
-  omits it and a direct address to it shows "not available" — verified
-  without changing any section's code.
-- **SC-008**: On a phone, the owner goes from tapping the home-screen icon to
-  a ready camera capture in under 5 seconds on the home LAN, and completes a
-  scan-and-add with no more taps than the existing page needs.
-- **SC-009**: With the server stopped, opening the app where the on-device
-  shell is active (the development machine's own address) shows a "cannot
-  reach the server" state within 10 seconds and shows no collection data; on
-  a phone over the LAN, no collection data is ever shown without the server.
-- **SC-010**: The two-user isolation suite of feature 029, extended to drive
+- **SC-009**: With one section reported as not enabled, its entry points are
+  absent from the thread, the other sections work, and every request to that
+  section is refused by the server — verified without changing any section's
+  code.
+- **SC-010**: On a phone, the owner goes from tapping the home-screen icon to
+  the camera being one tap away in under 5 seconds on the home LAN, and scans
+  thirty records in one session with the thread staying readable — one
+  session card, not thirty messages.
+- **SC-011**: The two-user isolation suite of feature 029, extended to drive
   the sectioned API, shows zero cross-user reads or writes.
-- **SC-011**: On a machine where the new app was never built, every existing
+- **SC-012**: On a machine where the new app was never built, every existing
   command and the existing page work, and the server reports the new app as
   unavailable in one clear line.
 
 ## Assumptions
 
-- This feature is roadmap item D2 of
-  `docs/collection_agent_distribution_roadmap.md`. Identity, sessions, the
-  database and the Account/Admin sections (D3), hosted deployment and TLS
-  (D4), Discogs OAuth (D5), usage metering (D6) and retirement of the
-  existing page are out of scope. The spec number 030 follows the
-  repository's sequence.
-- **Composition with feature 029.** D1 chose "one app instance per user
-  context, built by the unchanged web app factory", which the roadmap's open
-  question 7 flagged as harder to version by section. This spec fixes the
-  outcome — the sectioned API is part of what each user context serves, the
-  existing packages keep their contracts verbatim, and pre-existing tests
-  pass unmodified — and leaves the mechanism to planning (for example,
-  section routers composed over the per-context app, as 028 composed over
-  022).
-- **Sectioned payloads start from today's.** Version 1 of each section
-  carries the same information as the corresponding existing endpoints.
-  Whether the shapes are reused verbatim or tidied is a planning decision;
-  either way the outcomes are equivalent (FR-004, FR-033) and nothing is
-  added.
-- **Platform status is the only new information.** The platform area
-  (current user, enabled sections, app-wide status) is new surface, but it
-  reports only facts the backend already knows; it adds no capability.
-- **Local capabilities.** In local mode the implicit user has every section.
-  Reporting a section as not enabled is exercised by automated tests only;
-  no owner-facing switch is required in this feature.
-- **The existing page stays the default.** The existing page keeps its
-  current address and remains the documented default until a later feature
-  retires it; the new app is served alongside it at its own address. The
-  server's startup banner may additionally print the new app's address.
-- **One user, one state.** Both views share the single implicit user's
-  state; there is no per-device or per-view session. This is today's rule
-  and what D3 will scope per signed-in user.
-- **Chat stays non-streaming and plain text**, as in 028. Token streaming is
-  a recorded backlog item that fits any time after this feature.
-- **Recorded follow-ups stay out.** The "other pressings grouped by master"
-  layout, the `date_added` recency gap, web `--full` sync, the 429 backoff
-  escalation and the unknown-skip refusal are not part of parity and are not
-  fixed here.
-- **Interface language.** The new app's own labels use the same language as
-  the existing page's; chat replies keep following the language of the
-  question.
-- **A build toolchain for the new app is a new prerequisite** on machines
-  that build it. Machines that only run the existing commands are unaffected
-  (FR-013).
-- **Network posture.** The home LAN is trusted and serves plain HTTP with no
-  login, as recorded in 022 and extended in 028. The new app and the
-  sectioned API inherit that posture and its recorded risk unchanged; the
-  full installed-app validation waits for D4's TLS (FR-027).
-- **Scale.** One owner, a handful of devices, one process. No performance
-  target beyond "at least as responsive as the existing page" (SC-008).
+- This feature is roadmap item D2. Identity, the database and the admin
+  screen (D3), hosted deployment and TLS (D4), Discogs OAuth and first-use
+  onboarding (D5), usage, caps and balance warnings (D6), persisted history
+  (D7) and in-app collection browsing (D9) are out of scope. The spec number
+  030 and the branch name are kept from the first draft.
+- **The UX brief is the source for the experience.** Its principles, flows,
+  vocabulary and closed decisions are adopted. Where this spec quotes a
+  Spanish text, the brief's wording is the reference. Sample data in the
+  screens (records, counts, amounts, user names) is illustrative.
+- **Functional parity, with stated differences.** The new app does everything
+  the existing page does, differently presented. The deliberate differences
+  are the brief's: one tap to add, one tap for an extra copy when the
+  duplicate was shown, sessions, structured answers, Spanish.
+- **Composition with feature 029.** The sectioned API is part of what each
+  user context serves; how it composes with 029's "one app instance per user
+  context" is a planning decision. The outcome is fixed: existing contracts
+  verbatim, pre-existing tests unmodified, isolation preserved.
+- **Cover images in answers.** The local copy of the collection does not
+  store cover images today; only scan results carry a thumbnail. Record rows
+  therefore show a cover "when available" (FR-029) and a neutral placeholder
+  otherwise. Whether covers are obtained for the whole collection — which
+  would touch what the sync stores — is to be settled at clarification or
+  planning; this spec does not assume a sync change.
+- **The local copy still goes out of date after an add.** Records added by
+  scanning are completed in the local copy only by the next sync, as today;
+  chat answers do not include them until then, and the header says so.
+  Completing each added record at add time is a recorded candidate for a
+  separate feature (it touches the add path, the local copy and the mid-sync
+  protection, and the existing page too).
+- **Edition detail is a documented future improvement.** Screen B5b and its
+  source stay in `docs/ux/` as the design for it. When it is built it adds a
+  capability to the Scan section (additive within its version) and one
+  Discogs request per detail opened.
+- **Suggestions are fixed in this feature**, as the brief allows. Suggestions
+  computed from the conversation are a later improvement.
+- **Retrying a failed move** is done by asking again; a per-record retry
+  control has no design yet (brief, pending) and is not required here.
+- **The sync queue** behind another user (brief, pending) belongs to D5.
+- **Scan-session grouping is per device**, as the brief decides ("client
+  state in D2"). A second device sees the shared conversation but not the
+  first device's session card.
+- **Chat stays non-streaming**; token streaming is a recorded backlog item.
+- **The existing page stays the default address** until a later feature
+  retires it; the new app is served alongside it at its own address, from the
+  same origin as the API.
+- **English is not provided.** The interface ships in Spanish only; texts are
+  kept so that a second language can be added later.
+- **A build toolchain for the app is a new prerequisite** on machines that
+  build it. Machines that only run the existing commands are unaffected.
+- **Recorded follow-ups stay out**: the `date_added` recency gap, web
+  `--full` sync and the 429 backoff escalation. The "other pressings look
+  repeated" finding of 028 is addressed by the brief's editions sheet
+  (FR-020). The unknown-skip finding is fixed for the sectioned API only
+  (FR-006).
+- **Real-device review of the screens is part of validation.** The screens
+  were drawn at 390 × 844 and not tried with the keyboard open or with long
+  threads; FR-039 makes that a requirement rather than an assumption.
