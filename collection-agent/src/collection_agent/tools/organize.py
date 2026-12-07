@@ -61,6 +61,61 @@ class ProposeMovesArgs(BaseModel):
     )
 
 
+class TargetResolution:
+    """Outcome of resolving a destination folder name against the LIVE
+    folder list: a `target`, or a `refusal` payload (the exact dict
+    `propose_moves` returns), plus advisory `notes`."""
+
+    def __init__(
+        self,
+        target: TargetFolder | None = None,
+        refusal: dict[str, Any] | None = None,
+        notes: list[str] | None = None,
+    ):
+        self.target = target
+        self.refusal = refusal
+        self.notes = notes or []
+
+
+def resolve_target_folder(
+    live_folders: list[dict[str, Any]], name: str, create_if_missing: bool
+) -> TargetResolution:
+    """The one place the destination rules live (shared by `propose_moves`
+    and the scanned-records plan — 030 delta 17): case-folded name match,
+    folder 0 refused, unknown name refused unless creation was asked for."""
+    wanted = fold(name)
+    existing = next(
+        (f for f in live_folders if fold(str(f["name"])) == wanted), None
+    )
+    notes: list[str] = []
+    if existing is not None and int(existing["id"]) == 0:
+        return TargetResolution(refusal={
+            "error": "invalid_target_folder",
+            "detail": '"All" (folder 0) is virtual and cannot receive records.',
+        })
+    if existing is not None:
+        target = TargetFolder(
+            folder_id=int(existing["id"]), name=str(existing["name"]), create=False
+        )
+        if create_if_missing:
+            notes.append(
+                f'a folder named "{existing["name"]}" already exists — the plan '
+                "uses the existing folder instead of creating a duplicate"
+            )
+        return TargetResolution(target=target, notes=notes)
+    if not create_if_missing:
+        return TargetResolution(refusal={
+            "error": "folder_not_found",
+            "target_folder_name": name,
+            "existing_folders": [str(f["name"]) for f in live_folders],
+            "detail": "No folder by that name. Ask the user whether to "
+            "create it (then call propose_moves with create_if_missing=true).",
+        })
+    return TargetResolution(
+        target=TargetFolder(folder_id=None, name=name, create=True), notes=notes
+    )
+
+
 def make_organize_tools(
     settings: Settings,
     store: SnapshotStore,
@@ -94,35 +149,13 @@ def make_organize_tools(
             if close:
                 close()
 
-        wanted = fold(args.target_folder_name)
-        existing = next(
-            (f for f in live_folders if fold(str(f["name"])) == wanted), None
+        resolved = resolve_target_folder(
+            live_folders, args.target_folder_name, args.create_if_missing
         )
-        notes: list[str] = []
-        if existing is not None and int(existing["id"]) == 0:
-            return with_warnings(ctx, {
-                "error": "invalid_target_folder",
-                "detail": '"All" (folder 0) is virtual and cannot receive records.',
-            })
-        if existing is not None:
-            target = TargetFolder(
-                folder_id=int(existing["id"]), name=str(existing["name"]), create=False
-            )
-            if args.create_if_missing:
-                notes.append(
-                    f'a folder named "{existing["name"]}" already exists — the plan '
-                    "uses the existing folder instead of creating a duplicate"
-                )
-        else:
-            if not args.create_if_missing:
-                return with_warnings(ctx, {
-                    "error": "folder_not_found",
-                    "target_folder_name": args.target_folder_name,
-                    "existing_folders": [str(f["name"]) for f in live_folders],
-                    "detail": "No folder by that name. Ask the user whether to "
-                    "create it (then call propose_moves with create_if_missing=true).",
-                })
-            target = TargetFolder(folder_id=None, name=args.target_folder_name, create=True)
+        if resolved.refusal is not None:
+            return with_warnings(ctx, resolved.refusal)
+        target = resolved.target
+        notes = resolved.notes
 
         plan = WritePlan(
             target_folder=target,

@@ -11,7 +11,7 @@ message-rewind on failure (`502 chat_error`), all as contracted in 028
 | Route | Is | Differences |
 |---|---|---|
 | `POST /messages` `{text}` | `POST /api/chat` | + `blocks`; structured turn — §1 |
-| `GET /history` | `GET /api/chat/history` | + `blocks`, `plan_result` per entry — §2 |
+| `GET /history` | `GET /api/chat/history` | + `blocks`, `plan_result`, `at` per entry — §2 |
 | `POST /plan/confirm` `{plan_id}` | `POST /api/chat/plan/confirm` | none |
 | `POST /plan/cancel` `{plan_id}` | `POST /api/chat/plan/cancel` | none |
 | `POST /plan/from-scans` | — (new) | §3 |
@@ -52,6 +52,14 @@ returned by the turn that produced it; `[]` otherwise) and, for
 `kind == "plan_result"`, `plan_result: {"target_folder": str}`. Entry `text`
 for non-agent kinds is English diagnostic text; clients render those kinds
 from `kind`, `moves` and `plan_result`.
+
+`at` (added 2026-12-07, owner replay): when the server first saw the entry,
+UTC `YYYY-MM-DDTHH:MM:SSZ` — the same form as the scan session's `ts`. A
+client uses it only to interleave the conversation with what other sections
+did when it rebuilds the thread (a finished scan session sits where it
+happened, not at the end). Entries of one turn share a time; an entry
+written through the unversioned routes gets the time of the next versioned
+call. Process-lived, like the transcript; never changes once given.
 
 Blocks are process-lived, like the transcript (a restart starts empty —
 unchanged from 028; persistence is roadmap D7).

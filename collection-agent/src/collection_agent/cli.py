@@ -573,6 +573,25 @@ def _lan_urls(port: int) -> list[str]:
     return [f"http://{h}:{port}/" for h in dict.fromkeys(hosts)]
 
 
+def _print_web_app_notice(settings: Settings, port: int) -> None:
+    """030: where the new app is, or how to build it. Written to STDERR so
+    the pinned stdout banner (029 characterization) stays byte-identical."""
+    from rich.console import Console
+
+    from collection_agent.api.static import MOUNT_PATH, web_app_available
+
+    err = Console(stderr=True)
+    if web_app_available(settings.web_app_dir):
+        err.print("New app (conversation-first):")
+        for url in _lan_urls(port):
+            err.print(f"  [bold green]{url.rstrip('/')}{MOUNT_PATH}/[/bold green]")
+    else:
+        err.print(
+            "[dim]new app not built — run `npm run build` in collection-web/ "
+            f"to serve it at {MOUNT_PATH}/[/dim]"
+        )
+
+
 def _cmd_serve(settings: Settings, host: str | None, port: int | None) -> int:
     """Serve the collection web page (contracts/web-ui-api.md; scan-api.md
     for the Scan tab). Write gates are the owner's taps on the page — the
@@ -640,6 +659,8 @@ def _cmd_serve(settings: Settings, host: str | None, port: int | None) -> int:
             f"[dim]session journal: {ctx.scan_session.journal.path} · "
             "Ctrl-C to stop[/dim]"
         )
+
+        _print_web_app_notice(settings, bind_port)
 
         import uvicorn
 

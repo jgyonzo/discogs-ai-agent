@@ -64,8 +64,13 @@ class WebChat:
         settings: Settings,
         store: SnapshotStore,
         client_factory: Callable[[], Any] | None = None,
+        turn_observer: Callable[[list[dict], int], None] | None = None,
     ):
         self.agent = agent
+        # 030 (amendment-017-agent-tools-5): optional, default-off. Called
+        # under the lock after a successful turn with that turn's slice of
+        # the LLM message list and the transcript index of its reply.
+        self.turn_observer = turn_observer
         self._settings = settings
         self._store = store
         self._client_factory = client_factory
@@ -97,10 +102,25 @@ class WebChat:
 
     # -- turn ---------------------------------------------------------------------
 
-    def run_turn(self, text: str) -> ChatResponse:
+    def run_turn(
+        self, text: str, *, turn_reminder: str | None = None
+    ) -> ChatResponse:
+        """`turn_reminder` (030, delta 16): one transient instruction for
+        THIS turn only — appended to the agent's standing format reminder
+        for the duration of the turn and restored afterwards, never
+        persisted. None ⇒ byte-identical to 028."""
         if not self._lock.acquire(blocking=False):
             raise ChatBusyError
+        # the agent's reminder is touched ONLY when a turn reminder was
+        # given — with None nothing about the agent is read or written
+        base_reminder = self.agent.format_reminder if turn_reminder else None
         try:
+            if turn_reminder:
+                self.agent.format_reminder = (
+                    f"{base_reminder}\n\n{turn_reminder}"
+                    if base_reminder
+                    else turn_reminder
+                )
             session = self.agent.session
             if (
                 session.pending_plan is not None
@@ -126,7 +146,32 @@ class WebChat:
                 )
                 raise TurnFailedError(str(exc)) from exc
             self.transcript.append(ChatEntry(kind="assistant", text=reply))
+            if self.turn_observer is not None:
+                self.turn_observer(
+                    session.messages[rewind_to:], len(self.transcript) - 1
+                )
             return ChatResponse(reply=reply, pending_plan=self.pending_plan_view())
+        finally:
+            if turn_reminder:
+                self.agent.format_reminder = base_reminder
+            self._lock.release()
+
+    # -- runtime-built plans (030, delta 18) ---------------------------------------
+
+    def park_plan(self, plan) -> PendingPlanView:
+        """Park a `WritePlan` built outside a turn in the pending slot,
+        expiring any previous pending plan — what `propose_moves` does from
+        inside a turn. Writes nothing and executes nothing: the plan still
+        needs `confirm_plan`. Busy ⇒ ChatBusyError."""
+        if not self._lock.acquire(blocking=False):
+            raise ChatBusyError
+        try:
+            session = self.agent.session
+            session.expire_pending_plan()
+            session.pending_plan = plan
+            view = self.pending_plan_view()
+            assert view is not None
+            return view
         finally:
             self._lock.release()
 
