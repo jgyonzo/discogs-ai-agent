@@ -2,14 +2,86 @@
 Repo identity: the GitHub origin is `jgyonzo/discogs-ai-agent`
 (renamed from `discogs-analytics-agent` on 2026-07-05).
 
-**Feature in flight: 030-sectioned-api-spa-shell** (roadmap D2 — sectioned,
-versioned API + the new conversation-first `collection-web/` app; branch
-`030-sectioned-api-spa-shell`, planning done, not implemented). Read the plan
-first: `specs/030-sectioned-api-spa-shell/plan.md` (then `spec.md`,
-`research.md` R1–R17, `data-model.md`, `contracts/`, `quickstart.md`); UX
-input: `docs/ux/collection_app_ux_brief_d2.md`.
+**Current feature: 030-sectioned-api-spa-shell** (branch
+`030-sectioned-api-spa-shell` — IMPLEMENTED 2026-12-07, tasks T001–T085 +
+T087 complete; owner-only live validation T086 still OPEN — the checklist
+in `specs/030-sectioned-api-spa-shell/quickstart.md`, run on the phone) —
+roadmap item **D2** of `docs/collection_agent_distribution_roadmap.md`,
+rewritten on the UX brief (`docs/ux/collection_app_ux_brief_d2.md`,
+direction B: ONE conversation thread, no tabs, Spanish). Two halves:
+(1) **Sectioned, versioned API by composition** (`collection-agent`, NEW
+package `api/`; ZERO edits under `scan/` and to `web/server.py`; ZERO
+pre-existing test files modified; zero new Python deps; ONE new Settings
+field `COLLECTION_AGENT_WEB_APP_DIR`, default `<repo>/collection-web/dist`;
+96 new tests, 805→901): `api/compose.py::mount_sectioned_api` is called
+from `tenancy/context.py::UserContext.web_app()` right after the unchanged
+`create_web_app`, so every user context serves it and 029's isolation
+holds. The legacy endpoint FUNCTIONS are re-registered under
+`/api/{scan,chat,collection}/v1/…` (`api/legacy.py::legacy_endpoint` looks
+the route up on the built app) ⇒ same closures, same state: the tabbed page
+and the new app drive ONE scan session / conversation / sync
+(`test_api_two_views_one_state.py`, `test_api_equivalence.py`); the legacy
+routes and page stay byte-identical (`test_api_legacy_unchanged.py`).
+Additions (existing response fields unchanged): `GET
+/api/platform/v1/me` (user, enabled sections, mode, API versions) and
+`/status` (five plain states `current|pending_changes|incomplete|
+changed_during_sync|missing` + `pending_adds`); capability gate ⇒ `403
+section_disabled`; v1 skip refuses a never-issued scan id (`409
+unknown_scan`, nothing journaled — closes 029's recorded finding (b) for
+the NEW address only; old `/api/skip` unchanged); chat answers carry
+server-built `blocks` (`records`, `playlist`) derived from TOOL RESULTS
+via a `WebChat.turn_observer`, never from model text (019 discipline), plus
+a transient per-turn reminder (`run_turn(text, turn_reminder=…)`, never
+persisted); `POST /api/chat/v1/plan/from-scans` builds a move plan from
+the session's journaled adds (live instance ids, no sync needed) and parks
+it on the SAME pending-plan gate (`WebChat.park_plan`;
+`tools/organize.py::resolve_target_folder` extracted, payloads unchanged);
+`GET /api/collection/v1/folders`; snapshot records gain optional
+`thumb_url` (filled by the next sync, additive). The built app is served at
+`/app/` (`api/static.py`: shell entry points `no-cache`, hashed assets
+immutable, a missing file ⇒ 404 not the shell, never shadows `/` or
+`/api/`); absent build ⇒ nothing mounted. Published files (the ONLY ones
+another component may read): `collection-agent/contracts/
+collection-api-v1.openapi.json` (16 paths, snapshot-tested; regenerate
+with `python -m collection_agent.api.openapi`) and
+`catno-normalization.vectors.json` (run by both components).
+(2) **NEW fifth component `collection-web/`** (React 18 + Vite 5 + TS +
+Tailwind 3, `vite-plugin-pwa`, Vitest + Testing Library + MSW; 203 tests;
+`npm run check` = schema-drift check + typecheck + tests, `npm run
+build`): `platform/` (generated API types, error wording, the ONE text
+catalog `i18n/es.ts`, registry, events/commands, status store, shell
+states, UI primitives) · `thread/` · `account/` · `features/{scan,chat,
+collection}` each exporting a `SectionDefinition` (what it contributes to
+the thread: reducer + item renderers, composer actions, greeting, header
+slot, Account blocks, overlays, resume). Only `App.tsx` knows the sections
+(lazy; a disabled section is never loaded, a failed one affects only
+itself). Guards (`tests/guards/`, each also run on a seeded violation):
+sections import only `platform/`; only versioned routes are called; no
+Discogs/YouTube address is built on the device; no text outside the
+catalog and no internal term in it; controls only via primitives (44 px);
+every contract error code has its own wording; no device storage, no
+secrets, no markup injection; service worker caches the shell only.
+Governance: Constitution v1.2.2 (PATCH — Principle VI lists five
+components), roadmap §3.8 + D2 amended with dated notes, READMEs updated.
+Recorded deviations (`specs/030-sectioned-api-spa-shell/parity-audit.md`
+§3): the "new app at /app/" startup notice prints to STDERR (stdout banner
+is pinned by 029's characterization test); an unrecognized photo INSIDE a
+session is a retryable row, not the "¿Cómo lo buscamos?" card; T083's
+accessibility pass was done on source/tests, not on a real screen (owner
+checklist). Not carried over, accepted: raw sync warnings and per-line
+skipped/not-found session entries are not shown in the new app. Out of
+scope kept: login/approval (D3), hosting/TLS/full install + packaging the
+app in the 027 image (D4), Discogs OAuth (D5), metering (D6), retiring the
+tabbed page, edition detail screen, enrich-on-add (candidate, memory
+`project_candidate_enrich_on_add`). Artifacts:
+`specs/030-sectioned-api-spa-shell/` (spec, plan, research R1–R17,
+data-model, quickstart + owner checklist, tasks, parity-audit, contracts:
+`platform-api.md`, `scan-api-v1.md`, `chat-api-v1.md`,
+`collection-api-v1.md`, `web-app.md` NEW; amendments
+`017-agent-tools-5`, `017-discogs-consumption-6`,
+`017-snapshot-schema-2`, `amendment-successors.md`).
 
-Most recently merged:
+Prior feature:
 **029-user-context-tenancy-seam** (PR #19 — live validation CLOSED
 pre-merge, owner-validated 2026-12-01 on the owner's laptop: suite 805,
 round-trip chat folder move (Butterfingers → viaje → Uncategorized,
@@ -119,7 +191,7 @@ server, grown per owner decisions 2026-07-12: no new component,
 behind 022's no-auth trusted-LAN posture (explicitly extended). Web sync
 is standard-only (`--full` stays terminal — clarify session).
 `collection-agent` only, ZERO new deps, ZERO new Settings fields,
-94 new tests (545→639), zero pre-028 test files modified.
+96 new tests (545→639), zero pre-028 test files modified.
 (1) **Composition, not modification** (R1): NEW `web/` package;
 `web/server.py::create_web_app` calls the UNTOUCHED
 `scan.server.create_app` and registers `/api/chat`,
