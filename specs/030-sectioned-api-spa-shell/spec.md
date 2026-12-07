@@ -548,8 +548,8 @@ feature ships.
 - **FR-005**: What the sectioned API returns beyond the existing responses
   MUST be limited to the additions this spec lists — structured answer
   content (FR-029 to FR-031), the count of additions not yet synced (FR-033),
-  and, and the plan to move just-scanned records (FR-027) —
-  plus the platform area. Each addition MUST be additive and recorded in the
+  the plan to move just-scanned records and the live folder list it needs
+  (FR-027, FR-036) — plus the platform area. Each addition MUST be additive and recorded in the
   section's contract.
 - **FR-006**: The sectioned Scan API MUST refuse a skip for a scan the server
   did not issue in the current session, with a clear error, and MUST write no
@@ -592,8 +592,10 @@ feature ships.
 
 - **FR-016**: A scan MUST show the owner's photo, a progress line, and then a
   match card with the suggested edition — title, year, country, format,
-  label — a link to it on Discogs, the number of other editions when there
-  are any, and three ways forward: add, other editions, "No es este".
+  label — a link to it on Discogs, a way to see other editions (with their
+  number once it is known — learning it costs a Discogs request, made only
+  when the owner asks), and three ways forward: add, other editions, "No es
+  este".
 - **FR-017**: The match card MUST say why the edition is suggested when the
   photo supports it (for example, the catalog number or label read from the
   photo matches the edition). The statement MUST be derived from what the
@@ -780,11 +782,14 @@ feature ships.
   in-app browsing of the collection. The trusted-LAN, no-login posture
   applies unchanged to the new app and the sectioned API.
 - **FR-050**: This feature MUST NOT change how records are identified, the
-  vision prompt, the search ladder, the sync, the evaluation harness, the
-  journal and snapshot formats, or the `etl/`, `agent/` and `frontend/`
-  components. Changes to the agent are limited to what structured answers
-  need (FR-029 to FR-031) and MUST NOT change the text it replies with for
-  the same question and collection.
+  vision prompt, the search ladder, the evaluation harness, the journal
+  format, or the `etl/`, `agent/` and `frontend/` components. The sync and
+  the local copy's format change in exactly one way: each record gains an
+  optional cover-thumbnail address taken from data the sync already fetches
+  (no extra Discogs request; older local copies stay valid). Changes to the
+  agent are limited to what structured answers and the scanned-records move
+  plan need (FR-027, FR-029 to FR-031); turns sent through the existing
+  endpoints MUST get the same replies as today.
 - **FR-051**: Any new configurable value MUST be settings-sourced with a
   documented default that reproduces today's behavior.
 - **FR-052**: The sectioned API MUST have automated tests with no live calls,
@@ -912,12 +917,11 @@ feature ships.
   user context serves; how it composes with 029's "one app instance per user
   context" is a planning decision. The outcome is fixed: existing contracts
   verbatim, pre-existing tests unmodified, isolation preserved.
-- **Cover images in answers.** The local copy of the collection does not
-  store cover images today; only scan results carry a thumbnail. Record rows
-  therefore show a cover "when available" (FR-029) and a neutral placeholder
-  otherwise. Whether covers are obtained for the whole collection — which
-  would touch what the sync stores — is to be settled at clarification or
-  planning; this spec does not assume a sync change.
+- **Cover images in answers.** The local copy did not store cover images;
+  planning (research R9) adds one optional thumbnail address per record,
+  taken from the listing the sync already fetches. Rows show a cover after
+  the next sync and a neutral placeholder until then, or when a record has
+  none.
 - **The local copy still goes out of date after an add.** Records added by
   scanning are completed in the local copy only by the next sync, as today;
   chat answers do not include them until then, and the header says so.

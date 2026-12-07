@@ -2,7 +2,14 @@
 Repo identity: the GitHub origin is `jgyonzo/discogs-ai-agent`
 (renamed from `discogs-analytics-agent` on 2026-07-05).
 
-**No feature is currently in flight.** Most recently merged:
+**Feature in flight: 030-sectioned-api-spa-shell** (roadmap D2 — sectioned,
+versioned API + the new conversation-first `collection-web/` app; branch
+`030-sectioned-api-spa-shell`, planning done, not implemented). Read the plan
+first: `specs/030-sectioned-api-spa-shell/plan.md` (then `spec.md`,
+`research.md` R1–R17, `data-model.md`, `contracts/`, `quickstart.md`); UX
+input: `docs/ux/collection_app_ux_brief_d2.md`.
+
+Most recently merged:
 **029-user-context-tenancy-seam** (PR #19 — live validation CLOSED
 pre-merge, owner-validated 2026-12-01 on the owner's laptop: suite 805,
 round-trip chat folder move (Butterfingers → viaje → Uncategorized,

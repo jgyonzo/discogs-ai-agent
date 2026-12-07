@@ -47,9 +47,9 @@
 - 2026-12-07: FR-020 (edition detail out of D2, documented as a future
   improvement) and FR-036 (scan folder read-only in D2, editable in D5)
   resolved by the owner. No markers remain; all items pass.
-- One further point is recorded as an assumption rather than a marker: cover
-  images for collection records are not stored today, so answer rows show a
-  cover only "when available".
+- 2026-12-07 (plan): the cover-image point was settled in research R9 (one
+  optional thumbnail address per record from data the sync already fetches);
+  FR-005, FR-016 and FR-050 were aligned with the plan's decisions.
 - "No implementation details": the spec names the component directory
   `collection-web/`, speaks of a versioned API and quotes interface texts
   because the feature is structural and the UX brief fixes the wording; the
