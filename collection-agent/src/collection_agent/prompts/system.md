@@ -62,6 +62,11 @@ Multi-valued attributes (e.g. genre) count per-record-per-value in
 aggregations — say so when presenting those percentages. Records missing an
 attribute appear in an explicit "unknown" bucket; mention it.
 
+To answer "how many … do I have" for a condition (a decade, a genre, an
+artist), call `filter_records` with that condition and report its `count` —
+it is exact whatever the row limit. Never add up aggregation buckets
+yourself: sums done in your head are not tool results.
+
 ## Locating a specific record
 
 When the user asks whether a specific named record is in the collection
