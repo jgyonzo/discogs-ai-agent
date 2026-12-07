@@ -25,3 +25,25 @@ writes nothing and executes nothing.
 
 **Unchanged:** the tool set, every tool's schema and payload, the system
 prompt, the write-gate rule (§4).
+
+## Owner replay 3 (2026-12-07) — `filter_records` repairs (both runtimes)
+
+Found in the traces of the owner's phone session; the behavior predates 030
+and the terminal chat shared it. Enforced in the tool (013→014 precedent).
+Every existing payload is unchanged when none of the cases below applies.
+
+1. **Any-of for a single-valued attribute.** Several `eq`/`in` criteria on
+   the same single-valued attribute (`year=2000`, `year=2001`, …) are
+   evaluated as any-of instead of AND (which can never match). Each such
+   entry of `criteria_applied` gains `"combined": "any-of"`. Multi-valued
+   attributes (genre, style, label, artist, format) keep AND.
+2. **Partial names.** `AttributeSpec.partial_names` (set on `artist` and
+   `label`): an `eq` whose value no record carries exactly is evaluated as a
+   folded substring match; `criteria_applied[i].op` reads `"contains"`. An
+   exact match anywhere in the collection always wins (no widening).
+3. **`criteria_notes`** (list of strings, present only when non-empty):
+   says when 1 or 2 happened, and — for a lone `year=<round year>` — how
+   many records the decade holds and that "los 2000" names the decade.
+4. **Prompt**: the `decade` attribute's registry description says a named
+   decade is never a single year; `system.md` says to count with
+   `filter_records.count` and never to add up aggregation buckets.

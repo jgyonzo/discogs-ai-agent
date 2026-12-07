@@ -124,3 +124,20 @@ not change, or complete a record at add time (the enrich-on-add candidate).
 |---|---|---|---|
 | 1 | Editions rows listing the same companies many times, over many lines | Discogs' versions listing names every company involved in one string; the two-line limit was cancelled by a conflicting style | First two label names, once each; two lines at most |
 | 2 | A Spanish question answered in English, with the word "stale" | The v1 formatting instruction (English) is the last message of the request, after the agent's language reminder | The language rule is restated as the last paragraph of that instruction, with a plain-words rule (agent-tools delta 16 text; `agent.py` unchanged) |
+
+## 6. Owner replay 3 (2026-12-07) — chat answers (from the session's traces)
+
+Not caused by the new app: the question engine shared with the terminal chat.
+
+| # | Question | What the model did | Fix |
+|---|---|---|---|
+| 1 | "Cuantos discos de los 2000 tengo" → 16 | filtered `year=2000` (one year) | the decade attribute says a named decade is never a year; a lone round year returns a note with the decade's count |
+| 2 | same question → 300 (real: 268) | asked for the per-year breakdown and added 44 buckets itself, wrongly | prompt: count with the filter's `count`, never add buckets |
+| 3 | "Cuáles son" / "discos de los 2000" → "no tengo" | sent `year=2000 AND year=2001 AND …` | several values of a single-valued attribute are read as any-of |
+| 4 | "discos de Charly" → none | exact artist match | artist and label fall back to a partial match when no exact name exists |
+
+Replayed against the owner's local copy after the fix: the ten-year filter
+returns 268, "Charly" returns the Charly Garcia record. Contract:
+`contracts/amendment-017-agent-tools-5.md` (owner replay 3).
+
+| 5 | "Muéstrame discos de los 2000" → right records (decade, 268), reply in English | the generic "same language" rule, even stated last, lost to the English instructions and tool result around it | the server guesses the message's language (`api/chat/language.py`, no dependency) and the request's last words name it: "…in SPANISH… Respondé en español."; unsure ⇒ the generic rule |

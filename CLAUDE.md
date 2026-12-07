@@ -13,7 +13,7 @@ direction B: ONE conversation thread, no tabs, Spanish). Two halves:
 package `api/`; ZERO edits under `scan/` and to `web/server.py`; ZERO
 pre-existing test files modified; zero new Python deps; ONE new Settings
 field `COLLECTION_AGENT_WEB_APP_DIR`, default `<repo>/collection-web/dist`;
-96 new tests, 805→901): `api/compose.py::mount_sectioned_api` is called
+126 new tests, 805→931): `api/compose.py::mount_sectioned_api` is called
 from `tenancy/context.py::UserContext.web_app()` right after the unchanged
 `create_web_app`, so every user context serves it and 029's isolation
 holds. The legacy endpoint FUNCTIONS are re-registered under
@@ -191,7 +191,7 @@ server, grown per owner decisions 2026-07-12: no new component,
 behind 022's no-auth trusted-LAN posture (explicitly extended). Web sync
 is standard-only (`--full` stays terminal — clarify session).
 `collection-agent` only, ZERO new deps, ZERO new Settings fields,
-96 new tests (545→639), zero pre-028 test files modified.
+126 new tests (545→639), zero pre-028 test files modified.
 (1) **Composition, not modification** (R1): NEW `web/` package;
 `web/server.py::create_web_app` calls the UNTOUCHED
 `scan.server.create_app` and registers `/api/chat`,
