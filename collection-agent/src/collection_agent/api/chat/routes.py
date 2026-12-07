@@ -18,6 +18,7 @@ from collection_agent.api.chat.from_scans import (
     resolve_destination,
     resolve_scans,
 )
+from collection_agent.api.chat.language import language_rule
 from collection_agent.api.chat.models import (
     ChatEntryV1,
     HistoryResponseV1,
@@ -56,16 +57,10 @@ STRUCTURED_REMINDER = (
     "— the criterion you used and how many records it has — and add any "
     "caveat the tool reported. Use everyday words: never say 'stale', "
     "'snapshot' or 'partial' — say the collection data is out of date and "
-    "can be synced.\n\n"
-    # owner replay 2 (2026-12-07): this instruction is the LAST message of
-    # the request, after the agent's language reminder, and being in English
-    # it pulled a Spanish conversation into English — so the language rule
-    # is restated here, last.
-    "Write the whole reply in the language of the user's most recent "
-    "message: a Spanish message gets a Spanish answer, an English message "
-    "an English answer. These instructions being in English does not "
-    "change that."
+    "can be synced."
 )
+# The request's LAST words say which language to answer in
+# (`language.language_rule`) — after this instruction, which is in English.
 
 
 def pending_plan_v1(web_chat: WebChat) -> PendingPlanV1 | None:
@@ -106,7 +101,10 @@ def mount_chat(
         extras.begin_turn()
         extras.stamp(len(web_chat.transcript))  # what came before this turn
         try:
-            result = web_chat.run_turn(text, turn_reminder=STRUCTURED_REMINDER)
+            result = web_chat.run_turn(
+                text,
+                turn_reminder=f"{STRUCTURED_REMINDER}\n\n{language_rule(text)}",
+            )
         except ChatBusyError:
             return error_response(
                 409,

@@ -149,13 +149,21 @@ def test_history_says_when_each_entry_was_first_seen(settings):
     assert all("at" not in e for e in sx.client.get("/api/chat/history").json()["entries"])
 
 
-def test_the_language_rule_is_the_last_thing_the_model_reads(settings):
-    # owner replay 2: a Spanish question was answered in English because the
-    # v1 instruction (in English) came after the agent's language reminder
-    sx = make_sectioned(settings, chat_script=[("text", "a")])
-    sx.client.post("/api/chat/v1/messages", json={"text": "¿cuántos tengo?"})
+def _last_paragraph(sx):
     last = sx.chat_llm.requests[-1]["messages"][-1]
     assert last["role"] == "system"
-    final_paragraph = last["content"].split("\n\n")[-1]
-    assert "language of the user's most recent message" in final_paragraph
-    assert "Spanish message gets a Spanish answer" in final_paragraph
+    return last["content"].split("\n\n")[-1]
+
+
+def test_the_last_thing_the_model_reads_names_the_language_to_answer_in(settings):
+    # owner replays 2 and 3: Spanish questions answered in English — first
+    # because the v1 instruction came after the language reminder, then
+    # because a generic "same language" rule still lost to the English
+    # around it. The language is now named outright, last.
+    sx = make_sectioned(settings, chat_script=[("text", "a"), ("text", "b"), ("text", "c")])
+    sx.client.post("/api/chat/v1/messages", json={"text": "Muéstrame discos de los 2000"})
+    assert "in SPANISH" in _last_paragraph(sx) and _last_paragraph(sx).endswith("Respondé en español.")
+    sx.client.post("/api/chat/v1/messages", json={"text": "show me my records from the 2000s"})
+    assert "in ENGLISH" in _last_paragraph(sx)
+    sx.client.post("/api/chat/v1/messages", json={"text": "Villalobos?"})
+    assert "language of the user's most recent message" in _last_paragraph(sx)
