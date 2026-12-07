@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+#root {
+  height: 100%;
+  height: var(--app-height, 100dvh);
+}
+
+body {
+  margin: 0;
+  background: #14161a;
+  color: #f2f0eb;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+:focus-visible {
+  outline: 2px solid #f5b83d;
+  outline-offset: 2px;
+}
