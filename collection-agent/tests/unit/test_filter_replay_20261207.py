@@ -103,3 +103,33 @@ def test_the_prompt_says_a_named_decade_is_a_decade_and_how_to_count(settings):
     prompt = render_system_prompt(build_registry(settings))
     assert '"los 2000"' in prompt and "name a DECADE" in prompt
     assert "report its `count`" in prompt and "Never add up aggregation buckets" in prompt
+
+
+def test_a_style_asked_as_a_genre_is_filtered_by_style(settings, tmp_path):
+    """Owner replay 8 (2026-12-08): "¿cuántos discos de house tengo?" sent
+    genre=House and answered zero — house is a Discogs style."""
+    from collection_agent.agent import AgentSession
+    from collection_agent.snapshot.store import SnapshotStore
+    from collection_agent.tools.browse import FilterArgs, make_browse_tools
+    from tests.conftest import make_record, make_snapshot
+
+    store = SnapshotStore(tmp_path / "snapshot.json")
+    store.save(make_snapshot([
+        make_record(1, genres=["Electronic"], styles=["House", "Deep House"]),
+        make_record(2, genres=["Electronic"], styles=["Techno"]),
+        make_record(3, genres=["Rock"], styles=["Punk"]),
+    ]))
+    tool = next(t for t in make_browse_tools(settings, store) if t.name == "filter_records")
+
+    def run(attribute, value):
+        return tool.fn(AgentSession(), FilterArgs(criteria=[{"attribute": attribute, "value": value}]))
+
+    house = run("genre", "House")
+    assert house["count"] == 1
+    assert house["criteria_applied"][0]["attribute"] == "style"
+    assert "is a style" in house["criteria_notes"][0]
+    # the reverse, and the untouched cases
+    assert run("style", "Rock")["criteria_applied"][0]["attribute"] == "genre"
+    assert run("genre", "Electronic")["count"] == 2
+    assert "criteria_notes" not in run("genre", "Electronic")
+    assert run("genre", "Polka")["count"] == 0  # in neither: an honest zero

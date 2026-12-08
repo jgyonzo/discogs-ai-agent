@@ -111,6 +111,7 @@ def _build_tests(
     applied: list[dict[str, Any]],
     records: list[CollectionRecord],
     notes: list[str],
+    registry: AttributeRegistry | None = None,
 ) -> list[tuple[Any, Any]]:
     """One (spec, predicate) per criterion — or per GROUP of criteria.
 
@@ -124,6 +125,10 @@ def _build_tests(
     * an `eq` on a name attribute (artist, label) that no record carries
       exactly falls back to a partial match ("Charly" → "Charly Garcia").
       An exact match anywhere in the collection always wins.
+    * an `eq` on genre (or style) whose value no record carries there but
+      some record carries on the other one ("house" asked as a genre — it
+      is a style) is evaluated on the other one (owner replay 8: "¿cuántos
+      discos de house tengo?" answered zero).
 
     `applied` is updated in place to say what was really evaluated."""
     by_attr: dict[str, list[int]] = {}
@@ -166,6 +171,24 @@ def _build_tests(
             tests.append((
                 spec,
                 lambda rec, spec=spec, value=value: matches_partial_name(spec, rec, value),
+            ))
+            continue
+        other = registry.resolve(spec.sibling) if registry and spec.sibling else None
+        if (
+            other is not None
+            and op == "eq"
+            and value not in (None, "")
+            and not any(matches(spec, rec, op, value) for rec in records)
+            and any(matches(other, rec, op, value) for rec in records)
+        ):
+            applied[index]["attribute"] = other.name
+            notes.append(
+                f"{value!r} is not a {spec.name} in this collection but it is a "
+                f"{other.name}: filtered by {other.name} instead — say so"
+            )
+            tests.append((
+                other,
+                lambda rec, other=other, op=op, value=value: matches(other, rec, op, value),
             ))
             continue
         tests.append((
@@ -271,7 +294,7 @@ def make_browse_tools(
         records = ctx.snapshot.records
         notes: list[str] = []
         try:
-            tests = _build_tests(resolved, applied, records, notes)
+            tests = _build_tests(resolved, applied, records, notes, registry)
             matched = [rec for rec in records if all(test(rec) for _, test in tests)]
         except UnsupportedOp as exc:
             return with_warnings(ctx, {

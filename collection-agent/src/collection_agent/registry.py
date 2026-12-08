@@ -45,6 +45,10 @@ class AttributeSpec:
     # names people shorten ("Charly" for "Charly Garcia"): when an `eq`
     # finds no exact value anywhere, filters fall back to a partial match
     partial_names: bool = False
+    # the attribute people confuse this one with (genre ↔ style: "house" is
+    # a Discogs STYLE, its genre is Electronic): when an `eq` finds nothing
+    # here but the value exists there, filters evaluate it there and say so
+    sibling: str | None = None
 
     @property
     def ops(self) -> tuple[str, ...]:
@@ -201,12 +205,16 @@ def build_registry(settings: Settings) -> AttributeRegistry:
         AttributeSpec(
             "genre", ("género", "genero", "genres", "géneros", "generos"),
             "categorical", lambda r: r.genres or None, multi=True,
-            unknown_label="unknown genre", description="Discogs genre(s)",
+            unknown_label="unknown genre",
+            description="Discogs genre(s) — the broad ones (Electronic, Rock, Jazz…); "
+            "house, techno, disco, punk… are STYLES",
+            sibling="style",
         ),
         AttributeSpec(
             "style", ("estilo", "estilos", "styles"),
             "categorical", lambda r: r.styles or None, multi=True,
             unknown_label="unknown style", description="Discogs style(s), finer than genre",
+            sibling="genre",
         ),
         AttributeSpec(
             "year", ("año", "anio", "ano", "years"),
