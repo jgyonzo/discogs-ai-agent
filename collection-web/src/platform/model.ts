@@ -47,6 +47,8 @@ export type ComposerContribution =
 export interface Commands {
   register(name: string, run: (arg?: unknown) => void): () => void;
   has(name: string): boolean;
+  /** Told whenever a command appears or goes away. */
+  onChange(listener: () => void): () => void;
   run(name: string, arg?: unknown): void;
 }
 

@@ -15,7 +15,6 @@ import {
   INITIAL,
   type AgentData,
   type ChatSlice,
-  type OfferData,
   type Picker,
   type PlanData,
   type PlanResultData,
@@ -158,23 +157,8 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
         item(`${event.itemId as string}-cancelled`, 'planCancelled', {}),
       );
 
-    // another section finished a scan session: offer to move what it added
-    case 'scan/sessionFinished': {
-      const scanIds = (event.scanIds as string[]) ?? [];
-      if (scanIds.length === 0) return state;
-      const offer: OfferData = { scanIds };
-      return append(state, item(`offer-${scanIds[0]}-${state.items.length}`, 'moveOffer', offer));
-    }
-
-    case 'chat/offerDeclined':
-      return setPicker(
-        replaceItem(state, event.itemId as string, item(`${event.itemId as string}-left`, 'chatNote', { textKey: 'offer.left' })),
-        null,
-      );
-
     case 'chat/pickerOpen':
       return setPicker(state, {
-        offerId: event.itemId as string,
         scanIds: event.scanIds as string[],
         status: 'loading',
         folders: [],
@@ -204,10 +188,7 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
       return setPicker(state, null);
 
     case 'chat/planFromScans': {
-      const picker = chatSlice(state).picker;
-      let next = setPicker(state, null);
-      if (picker) next = replaceItem(next, picker.offerId, null);
-      return withPlan(next, event.plan as PendingPlan);
+      return withPlan(setPicker(state, null), event.plan as PendingPlan);
     }
 
     default:
@@ -216,7 +197,5 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
 }
 
 export function chatReducer(state: ThreadState, event: ThreadEvent): ThreadState {
-  return event.type.startsWith('chat/') || event.type === 'scan/sessionFinished'
-    ? reduce(state, event)
-    : state;
+  return event.type.startsWith('chat/') ? reduce(state, event) : state;
 }

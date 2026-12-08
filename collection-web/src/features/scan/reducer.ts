@@ -138,17 +138,12 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
         return arrange(append(next, item(`match-${scanId}`, 'match', data)));
       }
       const fromPhoto = event.source === 'photo';
-      if (fromPhoto && openSession(next)) {
-        next = dropLive(next);
-        return arrange(
-          patchSession(next, (data) => ({
-            ...data,
-            rows: [...data.rows, { kind: 'unrecognized', scanId }],
-          })),
-        );
-      }
       const kinds = (event.evidenceKinds as string[]) ?? [];
-      const reason: HowReason = fromPhoto && kinds.length === 0 ? 'notRecognized' : 'nothingFound';
+      const reason: HowReason = !fromPhoto
+        ? 'searchEmpty'
+        : kinds.length === 0
+          ? 'notRecognized'
+          : 'nothingFound';
       const how: HowData = { scanId, reason };
       return arrange(append(next, item(`how-${scanId}`, 'howToFind', how)));
     }
@@ -226,20 +221,18 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
       return next;
     }
 
-    case 'scan/sessionFinished': {
-      const session = openSession(state);
-      if (!session) return state;
-      let next = state;
-      if (unresolved(next)) next = countSkipped(next);
-      next = setEditions(dropLive(next), null);
-      next = withSlice(next, SCAN, { ...scanSlice(next), token: null });
-      return patchSession(next, (data) => ({ ...data, open: false }));
+    // the person went back to talking: what was added so far is one closed
+    // card, and the next add starts its own (it never drags this one down)
+    case 'chat/send':
+    case 'scan/sessionClosed': {
+      if (!openSession(state)) return state;
+      return patchSession(state, (data) => ({ ...data, open: false }));
     }
 
     case 'scan/resumed': {
       const rows = event.rows as SessionRow[];
       if (rows.length === 0) return state;
-      const data: SessionData = { open: false, rows, skipped: event.skipped as number };
+      const data: SessionData = { open: false, rows, skipped: 0 };
       const card: ThreadItem = { ...item('session-resumed', 'session', data) };
       if (typeof event.at === 'number') card.at = event.at;
       return { ...state, items: orderByTime([...state.items, card]) };
@@ -295,5 +288,7 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
 }
 
 export function scanReducer(state: ThreadState, event: ThreadEvent): ThreadState {
-  return event.type.startsWith('scan/') ? reduce(state, event) : state;
+  return event.type.startsWith('scan/') || event.type === 'chat/send'
+    ? reduce(state, event)
+    : state;
 }

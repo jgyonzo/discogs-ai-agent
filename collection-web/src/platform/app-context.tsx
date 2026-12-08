@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useSyncExternalStore } from 'react';
 import type { PlatformStatus } from './api/types';
 import type { AppCtx, SectionDefinition, ThreadState } from './model';
 
@@ -33,4 +33,11 @@ export function useStatus(): PlatformStatus | null {
 
 export function useSections(): SectionDefinition[] {
   return useValue().sections;
+}
+
+/** Whether someone offers `name` right now — it may register after the
+ *  component asking was first drawn (e.g. a card rebuilt on reload). */
+export function useCommandAvailable(name: string): boolean {
+  const { commands } = useApp();
+  return useSyncExternalStore(commands.onChange, () => commands.has(name));
 }

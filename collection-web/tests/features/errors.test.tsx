@@ -38,7 +38,6 @@ describe('scan failures', () => {
     expect(screen.getByText('Sesión de escaneo')).toBeInTheDocument();
     expect(screen.getByTestId('session-summary')).toHaveTextContent('1 agregado');
     // and the next scan works
-    await user.click(screen.getByRole('button', { name: 'Escanear el siguiente' }));
     await takePhoto(user);
     await user.click(await screen.findByRole('button', { name: 'Agregar a mi colección' }));
     await waitFor(() => expect(adds).toHaveLength(2));

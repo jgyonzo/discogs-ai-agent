@@ -1,7 +1,6 @@
 import type { SectionDefinition } from '../../platform/model';
 import { AgentBubble, ChatError, ChatNote, ChatProgress, UserBubble } from './Bubble';
 import { FolderPicker } from './FolderPicker';
-import { MoveOffer } from './MoveOffer';
 import { PlanCancelled, PlanCard, PlanResult } from './PlanCard';
 import { Suggestions } from './Suggestions';
 import { resumeChat, sendMessage } from './actions';
@@ -20,7 +19,6 @@ const chat: SectionDefinition = {
     plan: PlanCard,
     planResult: PlanResult,
     planCancelled: PlanCancelled,
-    moveOffer: MoveOffer,
   },
   submitText: (text, app) => void sendMessage(text, app),
   greeting: Suggestions,

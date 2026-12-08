@@ -128,12 +128,11 @@ describe('moving what a session just added (no sync needed)', () => {
       await user.click(await screen.findByRole('button', { name: 'Agregar a mi colección' }));
       await waitFor(() => expect(adds).toHaveLength(i));
     }
-    await user.click(screen.getByRole('button', { name: 'Terminar' }));
-    await screen.findByText('Sumaste 2 discos. ¿Querés moverlos a una carpeta?');
+    await screen.findByRole('button', { name: 'Moverlos a una carpeta' });
     return user;
   }
 
-  it('session → offer → folder → plan with the real count → nothing sent until confirmed', async () => {
+  it('the card’s button → folder → plan with the real count → nothing sent until confirmed', async () => {
     const built = capture<Record<string, unknown>>('/api/chat/v1/plan/from-scans', () => ({
       pending_plan: plan({ plan_id: 'p-scan', move_count: 2 }), not_found: [],
     }));
@@ -141,7 +140,7 @@ describe('moving what a session just added (no sync needed)', () => {
       target_folder: 'Techno', moves: [{ display: 'A', result: 'ok', error: null }, { display: 'B', result: 'ok', error: null }],
     }));
     const user = await finishedSession();
-    await user.click(screen.getByRole('button', { name: 'Elegir carpeta' }));
+    await user.click(screen.getByRole('button', { name: 'Moverlos a una carpeta' }));
     const sheet = await screen.findByRole('dialog', { name: 'Elegir carpeta' });
     // the folder scanned records already go to is not offered
     await within(sheet).findByText('Techno');
@@ -151,7 +150,7 @@ describe('moving what a session just added (no sync needed)', () => {
     expect(await screen.findByText('Mover 2 discos a «Techno»')).toBeInTheDocument();
     expect(built).toEqual([{ scan_ids: ['s-1', 's-2'], target_folder_name: 'Techno', create_if_missing: false }]);
     expect(confirms).toHaveLength(0);
-    expect(screen.queryByText(/¿Querés moverlos/)).not.toBeInTheDocument();
+    expect(screen.getByText('Sesión terminada')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Mover 2 discos' }));
     expect(await screen.findByText('Moví 2 discos a «Techno»')).toBeInTheDocument();
     expect(confirms).toEqual([{ plan_id: 'p-scan' }]);
@@ -163,7 +162,7 @@ describe('moving what a session just added (no sync needed)', () => {
       not_found: [],
     }));
     const user = await finishedSession();
-    await user.click(screen.getByRole('button', { name: 'Elegir carpeta' }));
+    await user.click(screen.getByRole('button', { name: 'Moverlos a una carpeta' }));
     await user.type(await screen.findByPlaceholderText('Nombre de la carpeta'), 'viaje{Enter}');
     expect(await screen.findByText('Mover 2 discos a una carpeta nueva, «viaje»')).toBeInTheDocument();
     expect(built[0]).toMatchObject({ target_folder_name: 'viaje', create_if_missing: true });
@@ -172,17 +171,19 @@ describe('moving what a session just added (no sync needed)', () => {
   it('a refusal stays in the picker with its reason', async () => {
     server.use(http.post(api('/api/chat/v1/plan/from-scans'), () => apiError(400, 'invalid_target_folder')));
     const user = await finishedSession();
-    await user.click(screen.getByRole('button', { name: 'Elegir carpeta' }));
+    await user.click(screen.getByRole('button', { name: 'Moverlos a una carpeta' }));
     await user.click(await screen.findByRole('button', { name: /viaje/ }));
     expect(await screen.findByText('Esa carpeta no puede recibir discos. Elegí otra.')).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Elegir carpeta' })).toBeInTheDocument();
   });
 
-  it('"Dejarlos donde están" asks nothing of the server', async () => {
+  it('closing the picker asks nothing of the server', async () => {
     const built = capture('/api/chat/v1/plan/from-scans', () => ({}));
     const user = await finishedSession();
-    await user.click(screen.getByRole('button', { name: 'Dejarlos donde están' }));
-    expect(await screen.findByText('Listo, quedan donde están.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Moverlos a una carpeta' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Elegir carpeta' });
+    await user.click(within(sheet).getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(built).toHaveLength(0);
   });
 });

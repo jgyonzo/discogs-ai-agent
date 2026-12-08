@@ -23,15 +23,14 @@ export interface MatchData {
   errorCode: string | null;
 }
 
-export type HowReason = 'notThis' | 'notRecognized' | 'nothingFound';
+export type HowReason = 'notThis' | 'notRecognized' | 'nothingFound' | 'searchEmpty';
 export interface HowData {
   scanId: string | null;
   reason: HowReason;
 }
 
 export type SessionRow =
-  | { kind: 'added'; scanId: string; title: string; meta: string; thumbUrl: string | null; extraCopy: boolean }
-  | { kind: 'unrecognized'; scanId: string | null };
+  | { kind: 'added'; scanId: string; title: string; meta: string; thumbUrl: string | null; extraCopy: boolean };
 
 export interface SessionData {
   open: boolean;

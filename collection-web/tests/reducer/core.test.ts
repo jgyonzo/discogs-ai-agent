@@ -21,23 +21,18 @@ describe('composer mode rules', () => {
   it('text when nothing is open', () => {
     expect(composerMode(EMPTY, ALL)).toBe('text');
   });
-  it('search while a suggestion is unresolved and no session is open', () => {
+  it('text while a suggestion shows; search only once the app asks how to search', () => {
     const state = run([photoChosen('a'), result('a', 's-1')]);
-    expect(composerMode(state, ALL)).toBe('search');
+    expect(composerMode(state, ALL)).toBe('text');
     const how = run([{ type: 'scan/notThis', scanId: 's-1' }], state);
     expect(kinds(how)).toContain('howToFind');
     expect(composerMode(how, ALL)).toBe('search');
   });
-  it('session while a session is open — even with a suggestion unresolved', () => {
+  it('text after an add: scanning never takes the message field away', () => {
     const state = run([photoChosen('a'), result('a', 's-1'), added('s-1')]);
-    expect(composerMode(state, ALL)).toBe('session');
-    const next = run([photoChosen('b'), result('b', 's-2')], state);
-    expect(composerMode(next, ALL)).toBe('session');
-  });
-  it('back to text when the session is finished', () => {
-    const state = run([photoChosen('a'), result('a', 's-1'), added('s-1'),
-      { type: 'scan/sessionFinished', scanIds: ['s-1'] }]);
     expect(composerMode(state, ALL)).toBe('text');
+    const next = run([photoChosen('b'), result('b', 's-2')], state);
+    expect(composerMode(next, ALL)).toBe('text');
   });
   it('without the scan section there is only text', () => {
     const sections = registerSections(['chat', 'collection'], ALL);

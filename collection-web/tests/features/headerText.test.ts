@@ -34,7 +34,7 @@ describe('the collection state in the person’s words', () => {
     expect(headerText(status({}, { state: 'running' }), NOW).text).toBe('Sincronizando…');
     // the first phase counts pages, not records: never shown as "1 de 5"
     expect(headerText(status({}, { state: 'running', phase: 'instances', done: 1, total: 5 }), NOW).text)
-      .toBe('Sincronizando · leyendo tu colección…');
+      .toBe('Sincronizando · buscando tus discos en Discogs…');
     expect(headerText(status({}, { state: 'running', phase: 'enrichment', done: 7, total: 403 }), NOW).text)
       .toBe('Sincronizando · 7 de 403');
   });

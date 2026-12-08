@@ -38,6 +38,31 @@ describe('"No es este"', () => {
     expect(screen.getByPlaceholderText('O escribí artista y título…')).toBeInTheDocument();
   });
 
+  it('with a suggestion showing, what is typed goes to the chat and the suggestion stays', async () => {
+    let searched = 0;
+    let said = '';
+    server.use(
+      http.get(api('/api/scan/v1/search'), () => {
+        searched += 1;
+        return HttpResponse.json(scanResult('s-9', [], { source: 'manual_search' }));
+      }),
+      http.post(api('/api/chat/v1/messages'), async ({ request }) => {
+        said = ((await request.json()) as { text: string }).text;
+        return HttpResponse.json({ reply: 'Tenés 43.', pending_plan: null, blocks: [] });
+      }),
+    );
+    scans((n) => scanResult(`s-${n}`, [candidate(100 + n, { title: `Foto ${n}` })]));
+    const user = await renderApp();
+    await takePhoto(user);
+    await screen.findByRole('button', { name: 'No es este' });
+    expect(composer()).toBe('text');
+    await user.type(screen.getByPlaceholderText('Preguntá o pedí algo…'), '¿cuáles son mis discos de los 2000?{Enter}');
+    expect(await screen.findByText('Tenés 43.')).toBeInTheDocument();
+    expect(said).toBe('¿cuáles son mis discos de los 2000?');
+    expect(searched).toBe(0);
+    expect(screen.getByRole('button', { name: 'Agregar a mi colección' })).toBeInTheDocument();
+  });
+
   it('another photo leads to a new suggestion', async () => {
     const user = await wrongSuggestion();
     await takePhoto(user);

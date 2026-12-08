@@ -40,7 +40,7 @@ describe('scan and add', () => {
     await user.click(screen.getByRole('button', { name: 'Agregar a mi colección' }));
     await screen.findByText('Sesión de escaneo');
     expect(adds).toEqual([{ scan_id: 's-1', release_id: 101, confirm_duplicate: false }]);
-    expect(screen.getByTestId('session-summary')).toHaveTextContent('1 agregado · 0 salteados');
+    expect(screen.getByTestId('session-summary')).toHaveTextContent(/^1 agregado$/);
     expect(screen.queryByText('Creo que es esta edición:')).not.toBeInTheDocument();
   });
 

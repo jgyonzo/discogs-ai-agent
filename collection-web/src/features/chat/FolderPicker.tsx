@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useApp, useThreadState } from '../../platform/app-context';
 import { errorText } from '../../platform/api/errors';
 import { plural, t } from '../../platform/i18n/es';
 import { Button, Row, Sheet } from '../../platform/ui';
-import { chooseFolder } from './actions';
+import { MOVE_SCANNED, chooseFolder, openPicker } from './actions';
 import { isUncategorized } from './model';
 import { chatSlice } from './reducer';
 
@@ -11,6 +11,14 @@ export function FolderPicker() {
   const app = useApp();
   const picker = chatSlice(useThreadState()).picker;
   const [name, setName] = useState('');
+  useEffect(
+    () =>
+      app.commands.register(MOVE_SCANNED, (arg) => {
+        const scanIds = (arg as { scanIds?: string[] } | undefined)?.scanIds ?? [];
+        if (scanIds.length > 0) void openPicker(app, scanIds);
+      }),
+    [app],
+  );
   if (!picker) return null;
   const working = picker.status === 'working';
 

@@ -20,9 +20,6 @@ export interface PlanResultData {
   targetFolder: string;
   moves: MoveOutcome[];
 }
-export interface OfferData {
-  scanIds: string[];
-}
 export interface ErrorData {
   code: string;
 }
@@ -31,7 +28,6 @@ export interface NoteData {
 }
 
 export interface Picker {
-  offerId: string;
   scanIds: string[];
   status: 'loading' | 'ready' | 'working';
   folders: FolderView[];

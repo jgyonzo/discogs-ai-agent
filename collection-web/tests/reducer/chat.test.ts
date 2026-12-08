@@ -82,27 +82,15 @@ describe('plans', () => {
   });
 });
 
-describe('moving what a session added', () => {
-  const finished = (scanIds: string[]) => run([{ type: 'scan/sessionFinished', scanIds }]);
-  it('offers it only when the session added something', () => {
-    expect(kinds(finished(['s-1', 's-2']))).toEqual(['moveOffer']);
-    expect(finished(['s-1', 's-2']).items[0].data).toEqual({ scanIds: ['s-1', 's-2'] });
-    expect(kinds(finished([]))).toEqual([]);
-  });
-  it('declining leaves a line and nothing else', () => {
-    const state = finished(['s-1']);
-    expect(kinds(run([{ type: 'chat/offerDeclined', itemId: state.items[0].id }], state))).toEqual(['chatNote']);
-  });
-  it('choosing a folder: picker → plan card replaces the offer', () => {
-    let state = finished(['s-1', 's-2']);
-    const offerId = state.items[0].id;
-    state = run([{ type: 'chat/pickerOpen', itemId: offerId, scanIds: ['s-1', 's-2'] }], state);
+describe('moving what was scanned', () => {
+  it('picker → plan card; a refusal stays in the picker', () => {
+    let state = run([{ type: 'chat/pickerOpen', scanIds: ['s-1', 's-2'] }]);
     expect(chatSlice(state).picker).toMatchObject({ status: 'loading', scanIds: ['s-1', 's-2'] });
     state = run([{ type: 'chat/pickerFolders', folders: [{ folder_id: 3, name: 'Techno', count: 1, is_scan_target: false }] }], state);
     expect(chatSlice(state).picker?.status).toBe('ready');
     const refused = run([{ type: 'chat/pickerWorking' }, { type: 'chat/pickerError', code: 'folder_not_found' }], state);
     expect(chatSlice(refused).picker).toMatchObject({ status: 'ready', errorCode: 'folder_not_found' });
-    expect(kinds(refused)).toEqual(['moveOffer']);
+    expect(kinds(refused)).toEqual([]);
     state = run([{ type: 'chat/planFromScans', plan: plan() }], state);
     expect(kinds(state)).toEqual(['plan']);
     expect(chatSlice(state).picker).toBeNull();

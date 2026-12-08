@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { RecordsBlock } from '../../platform/api/types';
-import { t } from '../../platform/i18n/es';
+import { plural, t } from '../../platform/i18n/es';
 import { Button, Row, Thumb } from '../../platform/ui';
 import { isUncategorized } from './model';
 
@@ -40,9 +40,15 @@ export function RecordRows({ block }: { block: RecordsBlock }) {
           );
         })}
       </ul>
-      {block.count > rows.length ? (
+      {left > 0 ? (
         <p className="px-2 py-1 text-sm text-muted">
           {t('chat.rows.showing', { n: rows.length, total: block.count })}
+        </p>
+      ) : block.count > all.length ? (
+        // the answer listed only some of the matches: say how many are
+        // missing instead of a bare "1 de 10"
+        <p className="px-2 py-1 text-sm text-muted">
+          {plural('chat.rows.notListed', block.count - all.length)}
         </p>
       ) : null}
       {left > 0 ? (

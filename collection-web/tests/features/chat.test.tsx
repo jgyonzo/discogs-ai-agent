@@ -51,7 +51,7 @@ describe('chat in the thread', () => {
     const second = screen.getByRole('link', { name: /Sin tapa/ });
     expect(within(second).getByText('sin año · Sin categoría')).toBeInTheDocument();
     expect(second.querySelector('[data-placeholder]')).not.toBeNull();
-    expect(screen.getByText('2 de 7')).toBeInTheDocument();
+    expect(screen.getByText('Hay 5 discos más que coinciden y no están en esta lista.')).toBeInTheDocument();
     expect(screen.queryByText(/Uncategorized/)).not.toBeInTheDocument();
   });
 
@@ -91,10 +91,10 @@ describe('chat in the thread', () => {
     await ask(user, 'los 2000');
     await screen.findByText('Son 200.');
     expect(screen.getAllByRole('link', { name: /Disco \d+/ })).toHaveLength(5);
-    expect(screen.getByText('5 de 200')).toBeInTheDocument();
+    expect(screen.getByText('Mostrando 5 de 200')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Ver 20 más' }));
     expect(screen.getAllByRole('link', { name: /Disco \d+/ })).toHaveLength(25);
-    expect(screen.getByText('25 de 200')).toBeInTheDocument();
+    expect(screen.getByText('Mostrando 25 de 200')).toBeInTheDocument();
   });
 
   it('a playlist in many parts shows three and the rest on request', async () => {

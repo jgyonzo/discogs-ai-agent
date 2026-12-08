@@ -3,10 +3,10 @@ import { CameraAction, CameraInput } from './CameraAction';
 import { EditionsSheet } from './EditionsSheet';
 import { HowToFind } from './HowToFind';
 import { MatchCard } from './MatchCard';
-import { SessionCard, SessionComposer } from './SessionCard';
+import { SessionCard } from './SessionCard';
 import { resumeScan, searchByName } from './actions';
 import { PhotoItem, ScanError, ScanNote, ScanProgress } from './items';
-import { openSession, scanReducer, unresolved } from './reducer';
+import { scanReducer } from './reducer';
 
 const scan: SectionDefinition = {
   id: 'scan',
@@ -23,8 +23,9 @@ const scan: SectionDefinition = {
   },
   composerActions: [CameraAction],
   composer: (state) => {
-    if (openSession(state)) return { mode: 'session', Component: SessionComposer };
-    if (unresolved(state)) return { mode: 'search', submit: (text, app) => void searchByName(text, app) };
+    // only when the app itself is asking how to search: with a suggestion
+    // showing, what the person types is still a message for the chat
+    if (state.items.some((i) => i.kind === 'howToFind')) return { mode: 'search', submit: (text, app) => void searchByName(text, app) };
     return null;
   },
   overlays: [CameraInput, EditionsSheet],

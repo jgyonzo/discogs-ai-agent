@@ -68,8 +68,11 @@ export async function cancelPlan(app: AppCtx, itemId: string, data: PlanData): P
   }
 }
 
-export async function openPicker(app: AppCtx, itemId: string, scanIds: string[]): Promise<void> {
-  app.dispatch({ type: 'chat/pickerOpen', itemId, scanIds });
+/** Named so the scan section can ask for it without importing this one. */
+export const MOVE_SCANNED = 'chat/moveScanned';
+
+export async function openPicker(app: AppCtx, scanIds: string[]): Promise<void> {
+  app.dispatch({ type: 'chat/pickerOpen', scanIds });
   try {
     const result = await chatApi.folders();
     app.dispatch({

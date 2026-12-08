@@ -76,7 +76,7 @@ describe('one scan', () => {
     expect(kinds(state)).toEqual(['match']);
     const empty = run([{ type: 'scan/searchStarted', token: 'q', progressId: 'g' },
       result('q', 's-3', 0, { source: 'manual' })]);
-    expect(empty.items.at(-1)?.data).toMatchObject({ reason: 'nothingFound' });
+    expect(empty.items.at(-1)?.data).toMatchObject({ reason: 'searchEmpty' });
   });
   it('"Dejar para después" outside a session leaves a short line', () => {
     const state = run([photoChosen('a'), result('a', 's-1'), { type: 'scan/notThis', scanId: 's-1' },
@@ -128,10 +128,12 @@ describe('a session', () => {
       photoChosen('c', true)], first());
     expect(session(state).skipped).toBe(0);
   });
-  it('an unrecognized photo becomes a row', () => {
+  it('a record not found asks how to search, in a session like anywhere', () => {
     const state = run([photoChosen('b'), result('b', 's-2', 0, { evidenceKinds: [] })], first());
-    expect(kinds(state)).toEqual(['session']);
-    expect(session(state).rows.at(-1)).toEqual({ kind: 'unrecognized', scanId: 's-2' });
+    expect(kinds(state)).toEqual(['session', 'photo', 'howToFind']);
+    expect(session(state)).toMatchObject({ skipped: 0, rows: [{ scanId: 's-1' }] });
+    // moving on without resolving it is what counts it as left out
+    expect(session(run([photoChosen('c')], state)).skipped).toBe(1);
   });
   it('"Dejar para después" in a session counts as skipped', () => {
     const state = run([photoChosen('b'), result('b', 's-2'), { type: 'scan/notThis', scanId: 's-2' },
@@ -139,18 +141,19 @@ describe('a session', () => {
     expect(session(state).skipped).toBe(1);
     expect(kinds(state)).toEqual(['session']);
   });
-  it('"Terminar" closes the card, skipping an unresolved suggestion', () => {
-    const state = run([photoChosen('b'), result('b', 's-2'),
-      { type: 'scan/sessionFinished', scanIds: ['s-1'] }], first());
-    expect(session(state)).toMatchObject({ open: false, skipped: 1 });
-    expect(kinds(state)).toEqual(['session', 'moveOffer']);
+  it('asking to move closes the card and keeps a suggestion still showing', () => {
+    const state = run([photoChosen('b'), result('b', 's-2'), { type: 'scan/sessionClosed' }], first());
+    expect(session(state)).toMatchObject({ open: false, skipped: 0 });
+    expect(kinds(state)).toEqual(['session', 'photo', 'match']);
   });
-  it('the open card stays at the end, above the scan in progress', () => {
+  it('a chat message closes the card where it is; the next scan goes below', () => {
     const state = run([{ type: 'chat/send', id: 'm', text: 'x', progressId: 'p' }, photoChosen('b')], first());
-    expect(kinds(state).slice(-3)).toEqual(['session', 'photo', 'scanProgress']);
+    expect(session(state).open).toBe(false);
+    expect(kinds(state)[0]).toBe('session');
+    expect(kinds(state).slice(-2)).toEqual(['photo', 'scanProgress']);
   });
   it('a later scan opens a NEW card', () => {
-    const state = run([{ type: 'scan/sessionFinished', scanIds: ['s-1'] },
+    const state = run([{ type: 'scan/sessionClosed' },
       photoChosen('b'), result('b', 's-2'), added('s-2')], first());
     expect(kinds(state).filter((k) => k === 'session')).toHaveLength(2);
     expect(session(state, 0).open).toBe(false);
@@ -158,8 +161,8 @@ describe('a session', () => {
   });
   it('after a reload: one finished card with what was added', () => {
     const rows = [{ kind: 'added', scanId: 's-1', title: 'T', meta: '', thumbUrl: null, extraCopy: false }];
-    const state = run([{ type: 'scan/resumed', rows, skipped: 2 }]);
-    expect(session(state)).toEqual({ open: false, rows, skipped: 2 });
-    expect(kinds(run([{ type: 'scan/resumed', rows: [], skipped: 3 }]))).toEqual([]);
+    const state = run([{ type: 'scan/resumed', rows }]);
+    expect(session(state)).toEqual({ open: false, rows, skipped: 0 });
+    expect(kinds(run([{ type: 'scan/resumed', rows: [] }]))).toEqual([]);
   });
 });

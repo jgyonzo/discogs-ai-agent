@@ -3,10 +3,12 @@ import { errorCode } from '../../platform/api/errors';
 import type { Candidate, ScanResult } from '../../platform/api/types';
 import { newId, type AppCtx, type ThreadEvent } from '../../platform/model';
 import { scanApi } from './api';
-import { candidateMeta, type MatchData, type SessionData, type SessionRow } from './model';
-import { findMatch, openSession, scanSlice, unresolved } from './reducer';
+import { candidateMeta, type MatchData, type SessionRow } from './model';
+import { findMatch, scanSlice } from './reducer';
 
 export const OPEN_CAMERA = 'scan/openCamera';
+/** Offered by whoever can move records (the chat section). */
+export const MOVE_SCANNED = 'chat/moveScanned';
 
 let inFlight: AbortController | null = null;
 
@@ -117,20 +119,6 @@ export async function leaveForLater(app: AppCtx, scanId: string | null): Promise
   app.dispatch({ type: 'scan/leftForLater', noteId: newId('note') });
 }
 
-export async function finishSession(app: AppCtx): Promise<void> {
-  const state = app.getState();
-  const session = openSession(state);
-  if (!session) return;
-  inFlight?.abort();
-  const pending = unresolved(state);
-  const pendingId = (pending?.data as { scanId?: string | null } | undefined)?.scanId ?? null;
-  const scanIds = (session.data as SessionData).rows.flatMap((row) =>
-    row.kind === 'added' ? [row.scanId] : [],
-  );
-  app.dispatch({ type: 'scan/sessionFinished', scanIds });
-  await skipQuietly(pendingId);
-}
-
 export async function openEditions(app: AppCtx, scanId: string): Promise<void> {
   const match = findMatch(app.getState(), scanId);
   if (!match) return;
@@ -165,7 +153,9 @@ export function closeEditions(app: AppCtx): void {
   if (scanSlice(app.getState()).editions) app.dispatch({ type: 'scan/editionsClose' });
 }
 
-/** After a reload: one finished card with what this server session added. */
+/** After a reload: one finished card with what this server session added.
+ *  What was left out is not counted here: the server's log mixes every
+ *  discarded try since it started, which says nothing about this stack. */
 export async function resumeScan(): Promise<ThreadEvent[]> {
   const log = await scanApi.session();
   const entries = [...(log.entries ?? [])].reverse(); // oldest first
@@ -179,11 +169,10 @@ export async function resumeScan(): Promise<ThreadEvent[]> {
       thumbUrl: null,
       extraCopy: Boolean(entry.duplicate_add),
     }));
-  const skipped = entries.filter((entry) => entry.outcome !== 'added').length;
   // the card sits where the session's last add happened
   const last = entries.filter((entry) => entry.outcome === 'added').at(-1);
   const at = last ? Date.parse(last.ts) : NaN;
   return rows.length > 0
-    ? [{ type: 'scan/resumed', rows, skipped, ...(Number.isNaN(at) ? {} : { at }) }]
+    ? [{ type: 'scan/resumed', rows, ...(Number.isNaN(at) ? {} : { at }) }]
     : [];
 }

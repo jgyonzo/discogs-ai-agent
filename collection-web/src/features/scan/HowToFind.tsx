@@ -10,6 +10,7 @@ const TITLE: Record<HowReason, TextKey> = {
   notThis: 'scan.how.notThis',
   notRecognized: 'scan.how.notRecognized',
   nothingFound: 'scan.how.nothingFound',
+  searchEmpty: 'scan.how.searchEmpty',
 };
 
 /** Never a dead end: three ways forward. */
