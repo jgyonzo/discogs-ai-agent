@@ -200,3 +200,11 @@ itself is not edited; this section is the record.
 
 Checked by tests only — neither was seen on a real screen (T083 note stands).
 | "Algunos discos de los 2000": the reply listed ten records with their Discogs links above the same ten cards | two instructions at once: the 028 format reminder ("for lists use '- ' lines, include URLs bare") was sent together with 030's "do not enumerate" | v1 turns send only the app's instruction; and lines carrying a record page URL are removed from the reply when the turn has record cards (enforcement, 013→014 precedent) |
+
+## 14. Owner replay 12 (2026-12-08) — opened from the home screen (iPhone)
+
+| Reported | Cause | Fix |
+|---|---|---|
+| Suggested name "Colección" | the manifest / Apple title | "Discogs AI" (manifest `name` + `short_name`, Apple title, page title); the in-app header stays "Mi colección" |
+| Layout off: a blank band under the composer, the header up against the status bar | `black-translucent` status bar: iOS draws the page under the status bar while reporting a visible height short by it | status-bar style `black` — the page starts below the bar and the reported height is the real one. confirmed by the owner after removing and re-adding the icon (iOS reads these values at install time) |
+| No way to reload (no browser bar, pull-to-refresh disabled) | standalone display | Account → "Recargar la app" |

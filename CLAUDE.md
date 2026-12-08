@@ -3,9 +3,12 @@ Repo identity: the GitHub origin is `jgyonzo/discogs-ai-agent`
 (renamed from `discogs-analytics-agent` on 2026-07-05).
 
 **Current feature: 030-sectioned-api-spa-shell** (branch
-`030-sectioned-api-spa-shell` — IMPLEMENTED 2026-12-07, tasks T001–T085 +
-T087 complete; owner-only live validation T086 still OPEN — the checklist
-in `specs/030-sectioned-api-spa-shell/quickstart.md`, run on the phone) —
+`030-sectioned-api-spa-shell` — IMPLEMENTED 2026-12-07, tasks T001–T087 ALL
+complete; owner-only live validation T086 CLOSED 2026-12-08 on the phone —
+ten journeys, safety, transversals, home screen; the existing-page and
+container checks WAIVED by the owner (automated suite only), "no local
+copy" not run; twelve owner replays fixed on the way, `parity-audit.md`
+§4–§14; checklist in `specs/030-sectioned-api-spa-shell/quickstart.md`) —
 roadmap item **D2** of `docs/collection_agent_distribution_roadmap.md`,
 rewritten on the UX brief (`docs/ux/collection_app_ux_brief_d2.md`,
 direction B: ONE conversation thread, no tabs, Spanish). Two halves:

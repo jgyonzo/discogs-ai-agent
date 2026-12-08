@@ -225,12 +225,12 @@
 - [x] T083 Accessibility and touch pass on the built app at 390×844 and with the keyboard open: composer/session buttons pinned to the visual viewport, focus order, labels on icon buttons, contrast of provisional tokens; fix findings in `CW/src/platform/ui/` and `CW/src/thread/`
 - [x] T084 Full gates: `cd collection-agent && pytest` (805 pre-existing unmodified + new; record the new total), `cd collection-web && npm run check && npm run build`; confirm `git diff main -- collection-agent/src/collection_agent/scan collection-agent/src/collection_agent/web/server.py` is empty and no pre-existing test file changed (`git diff main --stat -- collection-agent/tests` shows only added files)
 - [x] T085 Update `CLAUDE.md` with the merged-state block for 030 on the feature branch (single-PR flow) and remove the "in flight" pointer wording accordingly
-- [ ] T086 OWNER-ONLY: run the live-validation checklist in `specs/030-sectioned-api-spa-shell/quickstart.md` on the phone and record results there (ten journeys, safety checks, transversals, home screen as far as plain HTTP allows, existing page, container)
+- [x] T086 OWNER-ONLY: run the live-validation checklist in `specs/030-sectioned-api-spa-shell/quickstart.md` on the phone and record results there (ten journeys, safety checks, transversals, home screen as far as plain HTTP allows, existing page, container) — CLOSED 2026-12-08: ten journeys, safety, transversals and home screen validated by the owner (notes per check in quickstart.md); existing page + container WAIVED by the owner; "no local copy" (optional) not run
 
 ---
 
-**Implementation notes (2026-12-07).** T001–T085 and T087 done; T086 is the
-owner's. Totals: backend 940 tests (805 pre-existing unmodified + 135 new),
+**Implementation notes (2026-12-07).** T001–T085 and T087 done; T086 closed by the
+owner on 2026-12-08 (existing-page checks waived). Totals: backend 940 tests (805 pre-existing unmodified + 135 new),
 app 207 tests. Deviations from the task text are listed in
 `parity-audit.md` §3 (startup notice on stderr, in-session unrecognized
 photo, move-offer wording, 404 for a missing built file, test-file layout,

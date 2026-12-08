@@ -128,7 +128,7 @@ id and the records used.
   rows and the card return; this session's scanned records show as a session
   card.
   *(Owner, 2026-12-08, on the owner's word.)*
-- [ ] **No local copy.** (Optional; needs moving `data/snapshot.json` aside.)
+- [ ] **No local copy.** (Optional — NOT run, 2026-12-08; automated tests only.) (Optional; needs moving `data/snapshot.json` aside.)
   The thread says there is no local copy and offers to sync.
 
 **Transversal (SC-003, SC-007)**
@@ -149,15 +149,27 @@ id and the records used.
 
 **Home screen (FR-043 — as far as plain HTTP allows)**
 
-- [ ] On the phone: add to home screen; own name and icon; opens into the
+- [x] On the phone: add to home screen; own name and icon; opens into the
   thread; camera opens the native capture. Record what the phone allowed
   (standalone window or browser tab).
-- [ ] On the laptop at `http://localhost:8022/app/`: the on-device shell is
+  *(Owner, 2026-12-08, iPhone: standalone window, name "Discogs AI", layout
+  correct after replay 12 (status-bar style) and a reinstall. Whether the
+  camera opened the native capture from the installed icon was not
+  reported.)*
+- [x] On the laptop at `http://localhost:8022/app/`: the on-device shell is
   active; stop the server and reload → "No puedo conectarme con el servidor",
   no collection data; rebuild the app → "Hay una versión nueva · Recargar".
+  *(Owner, 2026-12-08: both seen.)*
 - Full installed-experience validation on a phone: deferred to D4 (TLS).
 
 **Existing page (SC-004)**
+
+**WAIVED by the owner, 2026-12-08** — "ya no me importa que siga
+funcionando": the three checks below were not run. What stands behind
+SC-004 is the automated suite only (`test_api_legacy_unchanged.py`,
+`test_api_two_views_one_state.py`, `test_api_equivalence.py`, the 805
+pre-existing tests unmodified, the 027 packaging guards). Retiring the
+tabbed page stays out of scope here; it needs its own decision.
 
 - [ ] One scan-and-add on the existing page at `/`, after everything above.
 - [ ] With both open: an add in one shows in the other on refresh.
