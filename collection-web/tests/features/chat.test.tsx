@@ -1,7 +1,7 @@
 // US5 + US8: ask and get answers with the records; errors say what to do.
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { capture, renderApp } from '../helpers';
 import { api, apiError } from '../msw/handlers';
 import { server } from '../msw/server';
@@ -203,5 +203,33 @@ describe('when something goes wrong', () => {
     expect(document.body.textContent).not.toContain('diagnostic text');
     // the thread stays usable
     expect(screen.getByPlaceholderText('Preguntá o pedí algo…')).toBeEnabled();
+  });
+
+  it('the message field takes several lines: Shift+Enter breaks, Enter sends', async () => {
+    const sent = capture<{ text: string }>('/api/chat/v1/messages', () => answer('Listo.', []));
+    const user = await renderApp();
+    const field = screen.getByPlaceholderText('Preguntá o pedí algo…');
+    expect(field.tagName).toBe('TEXTAREA');
+    await user.type(field, 'primera{Shift>}{Enter}{/Shift}segunda');
+    expect(field).toHaveValue('primera\nsegunda');
+    expect(sent).toHaveLength(0);
+    await user.type(field, '{Enter}');
+    await screen.findByText('Listo.');
+    expect(sent).toEqual([{ text: 'primera\nsegunda' }]);
+    expect(field).toHaveValue('');
+  });
+
+  it('on a touch screen Enter breaks the line and the button sends', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(pointer: coarse)' }));
+    const sent = capture<{ text: string }>('/api/chat/v1/messages', () => answer('Listo.', []));
+    const user = await renderApp();
+    const field = screen.getByPlaceholderText('Preguntá o pedí algo…');
+    await user.type(field, 'una{Enter}dos');
+    expect(field).toHaveValue('una\ndos');
+    expect(sent).toHaveLength(0);
+    await user.click(screen.getByRole('button', { name: 'Enviar' }));
+    await screen.findByText('Listo.');
+    expect(sent).toEqual([{ text: 'una\ndos' }]);
+    vi.unstubAllGlobals();
   });
 });

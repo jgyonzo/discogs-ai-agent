@@ -23,6 +23,28 @@ function Greeting() {
   );
 }
 
+/** How close to the end still counts as "reading the latest". */
+const NEAR_END = 80;
+
+export function keepBottomOnResize(el: HTMLElement | null): () => void {
+  if (!el || typeof ResizeObserver === 'undefined') return () => {};
+  let atEnd = true;
+  const onScroll = () => {
+    atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_END;
+  };
+  // a resize does not fire `scroll`, so `atEnd` still says where the
+  // person was BEFORE the area changed
+  const observer = new ResizeObserver(() => {
+    if (atEnd) el.scrollTop = el.scrollHeight;
+  });
+  el.addEventListener('scroll', onScroll, { passive: true });
+  observer.observe(el);
+  return () => {
+    el.removeEventListener('scroll', onScroll);
+    observer.disconnect();
+  };
+}
+
 export function Thread({ platformItems = [], platformItemRenderers = {}, notices = [] }: Props) {
   const state = useThreadState();
   const sections = useSections();
@@ -34,11 +56,16 @@ export function Thread({ platformItems = [], platformItemRenderers = {}, notices
     end.current?.scrollIntoView?.({ block: 'end' });
   }, [items.length, state.items]);
 
+  // when the visible area shrinks (the keyboard opens, the message field
+  // grows) what was at the bottom stays at the bottom
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => keepBottomOnResize(box.current), []);
+
   const renderers: Record<string, ComponentType<ItemProps<unknown>>> = { ...platformItemRenderers };
   for (const section of sections) Object.assign(renderers, section.itemRenderers);
 
   return (
-    <main className="min-h-0 flex-1 overflow-y-auto px-3" aria-live="polite">
+    <main ref={box} className="min-h-0 flex-1 overflow-y-auto px-3" aria-live="polite">
       {items.length === 0 ? <Greeting /> : null}
       <ol className="flex flex-col gap-3 py-3">
         {items.map((item, index) => {
