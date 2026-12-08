@@ -184,3 +184,19 @@ itself is not edited; this section is the record.
 | "¿Cuántos discos de house tengo?" / "¿Y de techno?" answered zero | the model filtered `genre=House`; on Discogs house and techno are styles (genre Electronic) | `filter_records` evaluates the value on the sibling attribute when it exists there and not here, and says so |
 | "Mover estos a una carpeta" produced no plan card, so there was nothing to let expire | replay 7's rule working as intended: no folder named ⇒ the chat asks which one. The check's wording must name the folder | none (checklist wording) |
 | Every reply ended with "la información está desactualizada, te recomiendo sincronizar" | the per-turn reminder itself asked for it, on top of each tool result's warning | the reminder now says the header already shows it; mention it only when asked or when it explains the answer (a prompt instruction — not verified against the live model) |
+
+## 12. Owner replay 9 (2026-12-08) — add during a sync
+
+| Seen | Cause | Fix |
+|---|---|---|
+| After a sync with an add in the middle: "La sincronización se cortó en 409 de 409 · Retomar", header "410 discos · sincronización incompleta" | two things in one run: release 96023 could not be read (Discogs throttling after 8 backoffs — scan, chat and sync shared the rate budget) ⇒ the sync ended incomplete; and the add came in meanwhile (an incomplete result stays incomplete, 028 addendum 4). State and header were right; the line's wording was not — nothing was cut | a sync that went through every record and is still incomplete reads "La sincronización llegó al final, pero quedaron discos sin completar. Retomala para terminar." |
+
+## 13. Owner replay 10 (2026-12-08) — the cross-cutting checks on the phone
+
+| Reported | Cause | Fix |
+|---|---|---|
+| A long question scrolled sideways in a one-line field instead of wrapping | the composer was a single-line input | a field that grows to about five lines, then scrolls; with a keyboard Enter sends and Shift+Enter breaks the line; on a touch screen Enter breaks the line and the button sends; a name search stays one line |
+| Opening the keyboard often left the latest messages hidden behind it | the thread only scrolled to the end when an item was added, not when its visible area shrank | the thread keeps the end in view on any resize if the person was reading the end; a place further up is kept (`thread/Thread.tsx::keepBottomOnResize`) |
+
+Checked by tests only — neither was seen on a real screen (T083 note stands).
+| "Algunos discos de los 2000": the reply listed ten records with their Discogs links above the same ten cards | two instructions at once: the 028 format reminder ("for lists use '- ' lines, include URLs bare") was sent together with 030's "do not enumerate" | v1 turns send only the app's instruction; and lines carrying a record page URL are removed from the reply when the turn has record cards (enforcement, 013→014 precedent) |

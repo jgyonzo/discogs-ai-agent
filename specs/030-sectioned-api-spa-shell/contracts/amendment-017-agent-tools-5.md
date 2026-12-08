@@ -98,3 +98,16 @@ shows that state at all times. The reply mentions it only when the user
 asks or when it is the likely reason for the answer (a record not found,
 a question about recent additions) — still in everyday words. Caveats
 about the answer itself (cut-off list, records left out) are unchanged.
+
+## Owner replay 11 (2026-12-08) — the reply repeated the cards
+
+1. **Per-turn reminder replaces the 028 format reminder** for v1 turns
+   (it used to be appended to it). The 028 text invites plain '- ' lists
+   and bare URLs, which contradicted "do not enumerate"; the v1 reminder
+   now carries its own plain-text rule. The legacy `/api/chat` turns keep
+   the 028 reminder unchanged.
+2. **`without_listing`** (`api/chat/language.py`, web API only): when a
+   turn has a `records` block, reply lines carrying a record page URL are
+   dropped — in the turn's answer and in the history. No records block, no
+   such line, or nothing left ⇒ the text is untouched. The transcript and
+   the model's context keep the original text.

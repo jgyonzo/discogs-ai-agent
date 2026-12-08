@@ -13,7 +13,7 @@ direction B: ONE conversation thread, no tabs, Spanish). Two halves:
 package `api/`; ZERO edits under `scan/` and to `web/server.py`; ZERO
 pre-existing test files modified; zero new Python deps; ONE new Settings
 field `COLLECTION_AGENT_WEB_APP_DIR`, default `<repo>/collection-web/dist`;
-134 new tests, 805→939): `api/compose.py::mount_sectioned_api` is called
+135 new tests, 805→940): `api/compose.py::mount_sectioned_api` is called
 from `tenancy/context.py::UserContext.web_app()` right after the unchanged
 `create_web_app`, so every user context serves it and 029's isolation
 holds. The legacy endpoint FUNCTIONS are re-registered under
@@ -46,7 +46,7 @@ collection-api-v1.openapi.json` (16 paths, snapshot-tested; regenerate
 with `python -m collection_agent.api.openapi`) and
 `catno-normalization.vectors.json` (run by both components).
 (2) **NEW fifth component `collection-web/`** (React 18 + Vite 5 + TS +
-Tailwind 3, `vite-plugin-pwa`, Vitest + Testing Library + MSW; 202 tests;
+Tailwind 3, `vite-plugin-pwa`, Vitest + Testing Library + MSW; 207 tests;
 `npm run check` = schema-drift check + typecheck + tests, `npm run
 build`): `platform/` (generated API types, error wording, the ONE text
 catalog `i18n/es.ts`, registry, events/commands, status store, shell

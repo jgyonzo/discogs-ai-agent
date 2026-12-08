@@ -112,26 +112,40 @@ id and the records used.
   *(Owner, 2026-12-08: a plan card was voided by the next message, nothing
   written. The second-device half — confirming a card that went old — was
   NOT run; accepted by the owner on the automated tests.)*
-- [ ] **Sync single-occupancy.** Tap "Sincronizar" during a sync (second
+- [x] **Sync single-occupancy.** Tap "Sincronizar" during a sync (second
   device) and ask the chat to sync → "ya hay una en curso" both ways.
-- [ ] **Add mid-sync.** Start a sync, add a record while it runs → the
+  *(Owner, 2026-12-08: the chat refused a second sync while one ran. The
+  button half cannot be run by hand — it is disabled while a sync runs,
+  on every device; the server's refusal is covered by the automated tests.)*
+- [x] **Add mid-sync.** Start a sync, add a record while it runs → the
   header never says "al día" for that run; a second sync brings it current
   and the chat finds the record.
-- [ ] **Reload.** Reload mid-conversation with a pending plan → messages,
+  *(Owner, 2026-12-08, session `20261208-031120Z`: release 8565098 added
+  during a sync; that run ended "sincronización incompleta", never "al día"
+  (it also had one unreadable release); "Retomar" brought it to 410,
+  current, and the chat found the record.)*
+- [x] **Reload.** Reload mid-conversation with a pending plan → messages,
   rows and the card return; this session's scanned records show as a session
   card.
+  *(Owner, 2026-12-08, on the owner's word.)*
 - [ ] **No local copy.** (Optional; needs moving `data/snapshot.json` aside.)
   The thread says there is no local copy and offers to sync.
 
 **Transversal (SC-003, SC-007)**
 
-- [ ] No internal term or error code seen anywhere during the above.
-- [ ] Every button named its action; nothing was written to Discogs without
+- [x] No internal term or error code seen anywhere during the above.
+  *(Owner, 2026-12-08 — after the ones found on the way were fixed: "stale",
+  "tool budget", parity-audit §5 and §8.)*
+- [x] Every button named its action; nothing was written to Discogs without
   a tap on a button naming it.
-- [ ] From tapping the home-screen icon (or opening the address) to the
+  *(Owner, 2026-12-08.)*
+- [x] From tapping the home-screen icon (or opening the address) to the
   camera being one tap away: under 5 seconds on the LAN (SC-010).
-- [ ] Usable one-handed, with the keyboard open, and with a long thread
+  *(Owner, 2026-12-08.)*
+- [x] Usable one-handed, with the keyboard open, and with a long thread
   (do J5 with thirty records at least once — SC-010).
+  *(Owner, 2026-12-08, after replay 10: the message field wraps over
+  several lines and the thread stays at the end when the keyboard opens.)*
 
 **Home screen (FR-043 — as far as plain HTTP allows)**
 
