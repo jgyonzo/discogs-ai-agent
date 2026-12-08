@@ -27,6 +27,11 @@ over the owner's live Discogs collection. Four components:
   (the LLM can only *propose*). Also hosts `collection_matcher`, an
   offline batch matcher (messy DJ record lists → confident Discogs
   matches against the published DuckDB).
+- **`collection-web/`** — the collection agent's phone/browser app
+  (React + Vite + TypeScript, installable to the home screen): one
+  conversation thread where you scan records, ask about your collection
+  and move records between folders. Built separately; the collection
+  agent serves the built files at `/app/`.
 
 The components meet at **explicit contract boundaries, and nowhere else**:
 
@@ -39,7 +44,12 @@ The components meet at **explicit contract boundaries, and nowhere else**:
   [`.specify/memory/constitution.md`](.specify/memory/constitution.md).
 - **`frontend` ↔ `agent`** — coupled only through the agent's HTTP API plus a
   single CORS allowance (`http://localhost:5173`).
-- **`collection-agent` ↔ everything else** — nothing. It talks to the live
+- **`collection-web` ↔ `collection-agent`** — coupled only through the
+  collection agent's versioned HTTP API
+  (`/api/{platform,scan,chat,collection}/v1/…`) and the two published files
+  in `collection-agent/contracts/`; same origin, no CORS (statically
+  enforced by `collection-web/tests/guards/`).
+- **`collection-agent` ↔ the other three** — nothing. It talks to the live
   Discogs API and its own local snapshot; it imports no code from, and needs
   no process of, any other component (statically enforced by
   `collection-agent/tests/unit/test_no_cross_imports.py`).
@@ -101,6 +111,7 @@ conversational speed. See
 ├── agent/                # Agent component (FastAPI + LangGraph + sandbox)
 ├── frontend/             # Frontend component (React + Vite + TypeScript SPA)
 ├── collection-agent/     # Collection agent (terminal CLI over live Discogs) + offline matcher
+├── collection-web/       # Collection agent's phone/browser app (React + Vite + TypeScript, PWA)
 ├── specs/                # Spec Kit feature specs — one NNN-name dir per feature (SDD source of truth)
 ├── docs/                 # Original design notes (pre-Spec Kit)
 ├── data/                 # Gitignored runtime data (raw, staging, clean, published…)
@@ -275,13 +286,17 @@ cd agent && pytest tests/golden/
 # Agent — docker-compose smoke (gated, burns OpenAI credit)
 cd agent && AGENT_DOCKER_SMOKE=1 pytest tests/integration/test_docker_smoke.py
 
-# Collection agent — unit + integration (~106 tests, no live API calls)
+# Collection agent — unit + integration (940 tests, no live API calls)
 cd collection-agent && pytest
+
+# Collection app — contract drift check + typecheck + tests (207), then build
+cd collection-web && npm run check && npm run build
 ```
 
 Component-specific test details live in
 [`etl/README.md`](etl/README.md), [`agent/README.md`](agent/README.md),
-and [`collection-agent/README.md`](collection-agent/README.md).
+[`collection-agent/README.md`](collection-agent/README.md) and
+[`collection-web/README.md`](collection-web/README.md).
 
 ---
 

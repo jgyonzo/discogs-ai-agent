@@ -214,6 +214,8 @@ def _record_from_instance(item: dict[str, Any]) -> CollectionRecord:
             if l.get("name")
         ],
         formats=_flatten_formats(basic.get("formats", [])),
+        # 030: address only, from data this listing already carries
+        thumb_url=basic.get("thumb") or None,
         genres=list(basic.get("genres", []) or []),
         styles=list(basic.get("styles", []) or []),
     )

@@ -42,6 +42,13 @@ class AttributeSpec:
     unknown_label: str = "unknown"
     description: str = ""  # one-liner for the prompt's attribute block
     normalize_value: Callable[[str], str] | None = None  # user value → canonical
+    # names people shorten ("Charly" for "Charly Garcia"): when an `eq`
+    # finds no exact value anywhere, filters fall back to a partial match
+    partial_names: bool = False
+    # the attribute people confuse this one with (genre ↔ style: "house" is
+    # a Discogs STYLE, its genre is Electronic): when an `eq` finds nothing
+    # here but the value exists there, filters evaluate it there and say so
+    sibling: str | None = None
 
     @property
     def ops(self) -> tuple[str, ...]:
@@ -131,6 +138,16 @@ def matches(spec: AttributeSpec, record: CollectionRecord, op: str, value: Any) 
     raise UnsupportedOp(f"unhandled op {op!r} for kind {spec.kind!r}")
 
 
+def matches_partial_name(spec: AttributeSpec, record: CollectionRecord, value: Any) -> bool:
+    """Folded substring match on any of the record's values for `spec`."""
+    extracted = spec.extract(record)
+    if extracted is None or extracted == []:
+        return False
+    values = extracted if isinstance(extracted, list) else [extracted]
+    target = fold(str(value))
+    return bool(target) and any(target in fold(str(v)) for v in values)
+
+
 # --- derived extractors -------------------------------------------------------
 
 
@@ -188,12 +205,16 @@ def build_registry(settings: Settings) -> AttributeRegistry:
         AttributeSpec(
             "genre", ("género", "genero", "genres", "géneros", "generos"),
             "categorical", lambda r: r.genres or None, multi=True,
-            unknown_label="unknown genre", description="Discogs genre(s)",
+            unknown_label="unknown genre",
+            description="Discogs genre(s) — the broad ones (Electronic, Rock, Jazz…); "
+            "house, techno, disco, punk… are STYLES",
+            sibling="style",
         ),
         AttributeSpec(
             "style", ("estilo", "estilos", "styles"),
             "categorical", lambda r: r.styles or None, multi=True,
             unknown_label="unknown style", description="Discogs style(s), finer than genre",
+            sibling="genre",
         ),
         AttributeSpec(
             "year", ("año", "anio", "ano", "years"),
@@ -204,13 +225,16 @@ def build_registry(settings: Settings) -> AttributeRegistry:
             "decade", ("década", "decada", "decades", "décadas", "decadas"),
             "categorical", _decade,
             unknown_label="unknown decade",
-            description='release decade derived from year ("1990s"; accepts "90s", "los 90")',
+            description='release decade derived from year ("1990s"; accepts "90s", "los 90"). '
+            '"los 2000" / "the 2000s" / "de los 80" name a DECADE — use this, '
+            "never year (year is for one single year)",
             normalize_value=_normalize_decade_value,
         ),
         AttributeSpec(
             "label", ("sello", "sellos", "labels", "discográfica", "discografica"),
             "categorical", lambda r: [l.name for l in r.labels] or None, multi=True,
             unknown_label="unknown label", description="record label(s)",
+            partial_names=True,
         ),
         AttributeSpec(
             "country", ("país", "pais", "países", "paises", "countries"),
@@ -221,6 +245,7 @@ def build_registry(settings: Settings) -> AttributeRegistry:
             "artist", ("artista", "artistas", "artists"),
             "categorical", lambda r: r.artists or None, multi=True,
             unknown_label="unknown artist", description="credited artist(s)",
+            partial_names=True,
         ),
         AttributeSpec(
             "title", ("título", "titulo", "titles", "títulos", "titulos"),

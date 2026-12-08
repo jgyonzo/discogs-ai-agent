@@ -110,6 +110,16 @@ class Settings(BaseSettings):
         alias="COLLECTION_AGENT_USERS_DIR",
     )
 
+    # --- New web app (030) ---
+    # BUILD OUTPUT directory of the `collection-web` component, served at
+    # /app/ when it contains an index.html; absent ⇒ nothing is mounted and
+    # the server behaves exactly as before (contracts/web-app.md §2).
+    # Deployment configuration, not a per-user value.
+    web_app_dir: Path = Field(
+        default=_REPO_ROOT / "collection-web" / "dist",
+        alias="COLLECTION_AGENT_WEB_APP_DIR",
+    )
+
     # --- Phone record scan (022) ---
     # vision-capable model for photo evidence extraction; separate knob from
     # the chat loop's collection_agent_model so each can be repointed alone
