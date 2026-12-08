@@ -50,3 +50,27 @@ def test_the_turn_instruction_does_not_ask_for_the_sync_reminder_every_time():
     assert "do NOT recommend syncing" in STRUCTURED_REMINDER
     assert "The only exceptions" in STRUCTURED_REMINDER
     assert "never 'stale', 'snapshot' or 'partial'" in STRUCTURED_REMINDER
+
+
+def test_lines_that_repeat_the_cards_are_dropped_from_the_reply():
+    """Owner replay 11 (2026-12-08): the reply listed ten records with their
+    page links above the same ten cards."""
+    from collection_agent.api.chat.language import without_listing
+    from collection_agent.api.chat.models import RecordsBlock
+
+    reply = (
+        "Encontré 268 discos de los 2000; acá van algunos.\n\n"
+        "- Bomb The Bass - Butterfingers (2008), https://www.discogs.com/release/1535394\n"
+        "- Bobby Peru - War Games (2000), https://www.discogs.com/release/2023\n\n"
+        "Si querés ver más, decime."
+    )
+    cards = [RecordsBlock(count=268, truncated=True, rows=[])]
+    assert without_listing(reply, cards) == (
+        "Encontré 268 discos de los 2000; acá van algunos.\n\nSi querés ver más, decime."
+    )
+    # no cards on this turn: the text is the only place the links exist
+    assert without_listing(reply, []) == reply
+    # nothing to drop, or nothing would be left: untouched
+    assert without_listing("Tenés 405 discos.", cards) == "Tenés 405 discos."
+    only = "- A, https://www.discogs.com/release/1"
+    assert without_listing(only, cards) == only

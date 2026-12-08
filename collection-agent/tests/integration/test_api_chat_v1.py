@@ -41,6 +41,9 @@ def test_the_instruction_is_sent_with_v1_turns_only_and_never_stored(settings):
 
     sx.client.post("/api/chat/v1/messages", json={"text": "one"})
     assert any(STRUCTURED_REMINDER in t for t in _system_texts(sx.chat_llm.requests[0]))
+    # the app's instruction stands in place of the 028 one, which invites
+    # plain lists and bare URLs (owner replay 11)
+    assert not any("Include URLs bare" in t for t in _system_texts(sx.chat_llm.requests[0]))
     assert sx.web_chat.agent.format_reminder == base
 
     sx.client.post("/api/chat", json={"text": "two"})

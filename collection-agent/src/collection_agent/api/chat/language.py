@@ -83,3 +83,21 @@ def plain_reply(reply: str, user_text: str) -> str:
     if reply != TOOL_BUDGET_REPLY:
         return reply
     return _GAVE_UP[detect(user_text) or "es"]
+
+
+def without_listing(reply: str, blocks) -> str:
+    """Drop the lines of `reply` that repeat, record by record, what the
+    app already shows as cards (owner replay 11, 2026-12-08: a ten-line
+    list with page links above the same ten cards). Enforcement, not
+    steering: a line goes only when the turn HAS a records block and the
+    line carries a record page URL — every such URL is one the cards
+    already link. Anything else is left exactly as written."""
+    if not any(getattr(block, "type", None) == "records" for block in blocks or []):
+        return reply
+    kept = [line for line in reply.split("\n") if "/release/" not in line]
+    if len(kept) == len(reply.split("\n")):
+        return reply
+    text = "\n".join(kept).strip()
+    while "\n\n\n" in text:
+        text = text.replace("\n\n\n", "\n\n")
+    return text or reply

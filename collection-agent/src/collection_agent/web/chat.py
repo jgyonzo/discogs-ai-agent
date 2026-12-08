@@ -106,9 +106,11 @@ class WebChat:
         self, text: str, *, turn_reminder: str | None = None
     ) -> ChatResponse:
         """`turn_reminder` (030, delta 16): one transient instruction for
-        THIS turn only — appended to the agent's standing format reminder
-        for the duration of the turn and restored afterwards, never
-        persisted. None ⇒ byte-identical to 028."""
+        THIS turn only — it stands IN PLACE OF the agent's format reminder
+        for the duration of the turn (that one invites plain lists and bare
+        URLs, which the app's cards make redundant — owner replay 11) and
+        the agent's own is restored afterwards. Never persisted.
+        None ⇒ byte-identical to 028."""
         if not self._lock.acquire(blocking=False):
             raise ChatBusyError
         # the agent's reminder is touched ONLY when a turn reminder was
@@ -116,11 +118,7 @@ class WebChat:
         base_reminder = self.agent.format_reminder if turn_reminder else None
         try:
             if turn_reminder:
-                self.agent.format_reminder = (
-                    f"{base_reminder}\n\n{turn_reminder}"
-                    if base_reminder
-                    else turn_reminder
-                )
+                self.agent.format_reminder = turn_reminder
             session = self.agent.session
             if (
                 session.pending_plan is not None

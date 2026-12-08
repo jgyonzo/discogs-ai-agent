@@ -18,7 +18,7 @@ from collection_agent.api.chat.from_scans import (
     resolve_destination,
     resolve_scans,
 )
-from collection_agent.api.chat.language import language_rule, plain_reply
+from collection_agent.api.chat.language import language_rule, plain_reply, without_listing
 from collection_agent.api.chat.models import (
     ChatEntryV1,
     HistoryResponseV1,
@@ -51,9 +51,13 @@ PREFIX = "/api/chat/v1"
 # Transient, per turn, never stored (agent-tools delta 16). A formatting
 # instruction only — no catalog or attribute prose (Constitution VII(b)).
 STRUCTURED_REMINDER = (
+    "This answer renders as plain text in a chat bubble: no markdown (no "
+    "**bold**, no headings, no tables, no backticks, no [text](url)). "
     "The app shows the records of your last listing, and any play links, as "
-    "its own cards right below your reply. Do NOT enumerate the records or "
-    "paste links in your text. In one or two sentences say what the list is "
+    "its own cards right below your reply — cover, title, year, folder and "
+    "the link to each record's page. So your text must NOT list the records "
+    "(no titles one per line, no bullet list) and must NOT contain any "
+    "record URL. In one or two sentences say what the list is "
     "— the criterion you used and how many records it has — and add any "
     "caveat the tool reported about THIS answer (a cut-off list, records "
     "left out for missing data). "
@@ -124,10 +128,11 @@ def mount_chat(
                 f"That turn failed and was not kept: {exc}. Try again.",
             )
         extras.stamp(len(web_chat.transcript))
+        blocks = extras.turn_blocks()
         return MessageResponseV1(
-            reply=plain_reply(result.reply, text),
+            reply=without_listing(plain_reply(result.reply, text), blocks),
             pending_plan=pending_plan_v1(web_chat),
-            blocks=extras.turn_blocks(),
+            blocks=blocks,
         )
 
     def history() -> HistoryResponseV1:
@@ -144,7 +149,9 @@ def mount_chat(
             entries.append(
                 ChatEntryV1(
                     kind=entry.kind,
-                    text=plain_reply(entry.text, asked)
+                    text=without_listing(
+                        plain_reply(entry.text, asked), extras.blocks_at(index)
+                    )
                     if entry.kind == "assistant"
                     else entry.text,
                     moves=entry.moves,
