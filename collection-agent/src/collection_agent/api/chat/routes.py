@@ -55,9 +55,15 @@ STRUCTURED_REMINDER = (
     "its own cards right below your reply. Do NOT enumerate the records or "
     "paste links in your text. In one or two sentences say what the list is "
     "— the criterion you used and how many records it has — and add any "
-    "caveat the tool reported. Use everyday words: never say 'stale', "
-    "'snapshot' or 'partial' — say the collection data is out of date and "
-    "can be synced."
+    "caveat the tool reported about THIS answer (a cut-off list, records "
+    "left out for missing data). "
+    "The app's header already shows, at all times, whether the collection "
+    "data is out of date: do NOT mention that and do NOT recommend syncing "
+    "in your reply. The only exceptions: the user asks about it, or it is "
+    "the likely reason for this answer (a record they ask for is not found, "
+    "or they ask about records added recently) — then say it once, in "
+    "everyday words: never 'stale', 'snapshot' or 'partial', but that the "
+    "collection data is out of date and can be synced."
 )
 # The request's LAST words say which language to answer in
 # (`language.language_rule`) — after this instruction, which is in English.

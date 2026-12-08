@@ -40,3 +40,13 @@ def test_not_enough_to_tell(text):
 def test_rules_name_the_language():
     assert "SPANISH" in language_rule("cuántos tengo")
     assert "ENGLISH" in language_rule("how many do I have")
+
+
+def test_the_turn_instruction_does_not_ask_for_the_sync_reminder_every_time():
+    """Owner replay 8 (2026-12-08): every reply ended recommending a sync —
+    the instruction itself asked for it, and the header already shows it."""
+    from collection_agent.api.chat.routes import STRUCTURED_REMINDER
+
+    assert "do NOT recommend syncing" in STRUCTURED_REMINDER
+    assert "The only exceptions" in STRUCTURED_REMINDER
+    assert "never 'stale', 'snapshot' or 'partial'" in STRUCTURED_REMINDER
