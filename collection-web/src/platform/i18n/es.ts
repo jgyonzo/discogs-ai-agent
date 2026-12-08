@@ -147,6 +147,7 @@ export const es = {
   'coll.syncingStart': 'Sincronizando…',
   'coll.syncingReading': 'Sincronizando · buscando tus discos en Discogs…',
   'coll.line.interrupted': 'La sincronización se cortó en {done} de {total}.',
+  'coll.line.unfinished': 'La sincronización llegó al final, pero quedaron discos sin completar. Retomala para terminar.',
   'coll.line.interruptedNoCount': 'La sincronización se cortó antes de terminar.',
   'coll.line.changed': 'Entró un cambio mientras sincronizaba, así que puede faltar algo.',
   'coll.line.missing': 'Para responder sobre tus discos primero tengo que traer tu colección de Discogs.',

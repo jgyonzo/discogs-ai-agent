@@ -18,10 +18,12 @@ export function SyncLine({ item }: ItemProps<LineData>) {
     text = t('coll.line.changed');
     action = t('coll.syncAgain');
   } else {
-    text =
-      done != null && total != null && total > 0
-        ? t('coll.line.interrupted', { done, total })
-        : t('coll.line.interruptedNoCount');
+    const counted = done != null && total != null && total > 0;
+    // it went through every record and still is not complete (one could
+    // not be read, or the collection changed meanwhile): nothing was "cut"
+    if (counted && done >= total) text = t('coll.line.unfinished');
+    else if (counted) text = t('coll.line.interrupted', { done, total });
+    else text = t('coll.line.interruptedNoCount');
     action = t('coll.resume');
   }
   return (

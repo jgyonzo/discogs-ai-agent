@@ -79,6 +79,14 @@ describe('collection status in the header', () => {
     expect(screen.getAllByText(/La sincronización se cortó/)).toHaveLength(1);
   });
 
+  it('a sync that reached the end but is not complete does not say it was cut', async () => {
+    statuses(status({ state: 'incomplete' }, { state: 'partial', done: 409, total: 409, finished_at: 't1' }));
+    await renderApp();
+    expect(await screen.findByText(/llegó al final, pero quedaron discos sin completar/)).toBeInTheDocument();
+    expect(screen.queryByText(/se cortó/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Retomar' })).toBeInTheDocument();
+  });
+
   it('a change that came in during the sync offers to sync again', async () => {
     statuses(status({ state: 'changed_during_sync' }, { state: 'stale', finished_at: 't1' }));
     await renderApp();
