@@ -1,6 +1,6 @@
 import { useSections } from '../platform/app-context';
 import { t } from '../platform/i18n/es';
-import { BackIcon, IconButton } from '../platform/ui';
+import { BackIcon, Button, IconButton } from '../platform/ui';
 
 interface Props {
   onClose: () => void;
@@ -24,6 +24,13 @@ export function Account({ onClose }: Props) {
             <Block key={`${section.id}-${index}`} />
           )),
         )}
+        {/* opened from the home screen there is no browser bar to reload with */}
+        <div className="mt-auto pt-3">
+          <Button full onClick={() => window.location.reload()}>
+            {t('account.reload')}
+          </Button>
+          <p className="mt-2 text-sm text-muted">{t('account.reloadHint')}</p>
+        </div>
       </div>
     </div>
   );

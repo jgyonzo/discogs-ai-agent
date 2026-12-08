@@ -11,8 +11,8 @@ export const PWA_OPTIONS = {
   injectRegister: null,
   includeAssets: ['icon-180.png', 'icon-192.png', 'icon-512.png'],
   manifest: {
-    name: 'Mi colección de discos',
-    short_name: 'Colección',
+    name: 'Discogs AI',
+    short_name: 'Discogs AI',
     lang: 'es',
     start_url: '/app/',
     scope: '/app/',

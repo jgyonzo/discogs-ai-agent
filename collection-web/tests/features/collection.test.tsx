@@ -54,6 +54,8 @@ describe('collection status in the header', () => {
     await user.click(screen.getByRole('button', { name: 'Abrir mi cuenta' }));
     const account = await screen.findByRole('dialog', { name: 'Cuenta' });
     expect(within(account).getByText('Conectada como ana_dj')).toBeInTheDocument();
+    // opened from the home screen there is no browser bar: the app offers its own reload
+    expect(within(account).getByRole('button', { name: 'Recargar la app' })).toBeInTheDocument();
     expect(await within(account).findByText('Sin categoría')).toBeInTheDocument(); // scan folder, by name
     expect(await within(account).findByRole('link', { name: 'Ver mi colección en Discogs' })).toHaveAttribute(
       'href', 'https://www.discogs.com/user/ana_dj/collection',

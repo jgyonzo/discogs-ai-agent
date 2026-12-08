@@ -15,6 +15,8 @@ export const es = {
   'header.account': 'Abrir mi cuenta',
   'account.title': 'Cuenta',
   'account.back': 'Volver',
+  'account.reload': 'Recargar la app',
+  'account.reloadHint': 'Vuelve a cargar la pantalla. Tu conversación y tus discos no se pierden.',
 
   'thread.greeting.title': 'Hola. ¿Qué hacemos con tu colección?',
   'thread.greeting.body': 'Podés escanear un disco, hacerme una pregunta o pedirme que ordene.',
