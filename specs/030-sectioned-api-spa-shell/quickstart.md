@@ -44,33 +44,62 @@ id and the records used.
 
 **The ten journeys (SC-001)**
 
-- [ ] **J1 — add with one tap.** Scan a record you do not have; add it with
+- [x] **J1 — add with one tap.** Scan a record you do not have; add it with
   one tap after the photo. Verify on Discogs and in the session journal.
-- [ ] **J2 — duplicate.** Scan a record you have: the notice ("Ya la tenés ·
+  *(Owner, 2026-12-07: sessions `20261207-201421Z` (release 36515278) and
+  `20261207-203349Z` (release 35588020); both in the collection after the sync.)*
+- [x] **J2 — duplicate.** Scan a record you have: the notice ("Ya la tenés ·
   N copia") is visible before deciding; "Agregar otra copia" adds it with
   one tap. Also: a record whose ownership cannot be determined says so.
-- [ ] **J3 — other editions.** From a match, open "Otras ediciones", tell
+  *(Owner, 2026-12-07, session `20261208-013010Z`: the notice was seen on an
+  owned record before deciding. NOT run on the phone, accepted by the owner
+  on the automated tests alone: "Agregar otra copia" (it would create a real
+  duplicate on Discogs) and the "cannot be determined" case (needs an
+  incomplete local copy).)*
+- [x] **J3 — other editions.** From a match, open "Otras ediciones", tell
   the editions apart by what differs, add one that is not the suggestion.
   Check "mostrando N de T" and a row's link to Discogs.
-- [ ] **J4 — "No es este".** Reach an outcome through each option: another
+  *(Owner, 2026-12-07, session `20261208-013010Z`: an edition other than the
+  suggested one was added — release 35295655, journaled `added`.)*
+- [x] **J4 — "No es este".** Reach an outcome through each option: another
   photo; typing artist and title; leaving it for later.
-- [ ] **J5 — a session of five.** Five scans in a row, one left out: one
-  session card, "4 agregados · 1 salteado". Journal agrees.
-- [ ] **J6 — move what was scanned.** "Terminar" → the app says how many
-  were added and offers to move them → choose a folder → plan shows the real
+  *(Owner, 2026-12-07, session `20261208-013010Z`: the three options reached
+  an outcome. The journal shows the typed search and the explicit skip; the
+  "another photo" leg is on the owner's word — its scan was still open.)*
+- [x] **J5 — a session of five.** Five scans in a row (camera each time, the
+  message field stays), one left out: one session card,
+  "4 agregados · 1 salteado". Journal agrees.
+  *(Owner, 2026-12-07, session `20261208-013010Z` seq 11–13: run with THREE
+  scans instead of five — add, left out, add — one card, "2 agregados ·
+  1 salteado". Many adds in one card stay covered by the automated test.)*
+- [x] **J6 — move what was scanned.** "Moverlos a una carpeta" on the
+  session card *(amended 2026-12-07, was "Terminar" and an offer card)*
+  → choose a folder → plan shows the real
   count → nothing moved until "Mover N discos" → result "Moví N de N".
   Verify on Discogs. No sync was needed in between.
-- [ ] **J7 — cancel a plan.** Ask to move records, "Cancelar", verify on
+  *(Owner, 2026-12-07: releases 15793439 and 27811398 moved from the card's
+  button to «brasilera»; confirmed by a live read of Discogs, no sync in
+  between.)*
+- [x] **J7 — cancel a plan.** Ask to move records, "Cancelar", verify on
   Discogs nothing moved.
-- [ ] **J8 — ask.** A question whose answer is a set of records: rows with
+  *(Owner, 2026-12-07: a plan for one record into a new folder was
+  cancelled; a live read of Discogs shows the record still in its folder
+  and no new folder created.)*
+- [x] **J8 — ask.** A question whose answer is a set of records: rows with
   title, year, folder (and cover after a sync), each linking to Discogs; the
   reply states the criterion. Ask once in English: the reply is in English.
-- [ ] **J9 — status and sync.** Header shows the record count and
+  *(Owner, 2026-12-07: decade questions with rows and "Ver 20 más", playlist,
+  Spanish → English → Spanish; "mi disco más nuevo" after replay 5.)*
+- [x] **J9 — status and sync.** Header shows the record count and
   "N sin sincronizar" after J1/J5; sync from Account; header shows progress;
   scan and ask while it runs; header returns to "al día".
-- [ ] **J10 — no connection.** Airplane mode, send a message: it stays,
+  *(Owner, 2026-12-07: sync from Account 405/405, two chat questions and one
+  scan answered while it ran, header back to "405 discos · al día".)*
+- [x] **J10 — no connection.** Airplane mode, send a message: it stays,
   dimmed, "No se envió: sin conexión", and "Reintentar" on that message
   sends it once the network is back.
+  *(Owner, 2026-12-07, on the owner's word — nothing on the server records
+  it.)*
 
 **Safety checks carried over from 028 (SC-002)**
 

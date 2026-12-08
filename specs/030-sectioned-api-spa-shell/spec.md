@@ -633,12 +633,25 @@ feature ships.
   buscamos?" with three options: take another photo (primary, with a hint of
   what to photograph), type artist and title (a search that does not read a
   photo), and leave the record for later (counted as skipped in a session).
-- **FR-022**: While a match is unresolved, text typed in the message field
-  MUST be treated as a search by artist and title, and the field MUST say so.
+- **FR-022**: While the "¿Cómo lo buscamos?" card is open, text typed in the
+  message field MUST be treated as a search by artist and title, and the
+  field MUST say so. While a suggested match is showing, typed text is still
+  a chat message and the suggestion stays usable. *(Amended 2026-12-07,
+  owner replay 4: the original rule also covered a showing match, and a
+  question typed there was run as a record search that replaced the
+  suggestion.)*
 - **FR-023**: Starting a new scan MUST supersede an identification still in
   flight, and a late result MUST never be shown, as today.
-- **FR-024**: Inside a scan session the owner MUST NOT be able to send a chat
-  message; to ask, they finish the session.
+- **FR-024**: After an add the owner MUST be back in the conversation: the
+  message field and the camera stay as they are, and the next record is
+  scanned with the camera. Consecutive adds stack in ONE card; sending a
+  chat message closes that card where it is and the next add starts a new
+  one. The card itself offers to move what it holds to a folder.
+  *(Amended 2026-12-07, owner replay 6. Originally: the message field was
+  replaced by "Escanear el siguiente" / "Terminar" for the whole session,
+  no chat inside it, and "Terminar" produced a card asking whether to move
+  the records. On the phone that read as being held in a mode after a
+  single record.)*
 
 **Asking and moving**
 

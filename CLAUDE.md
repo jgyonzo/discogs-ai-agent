@@ -13,7 +13,7 @@ direction B: ONE conversation thread, no tabs, Spanish). Two halves:
 package `api/`; ZERO edits under `scan/` and to `web/server.py`; ZERO
 pre-existing test files modified; zero new Python deps; ONE new Settings
 field `COLLECTION_AGENT_WEB_APP_DIR`, default `<repo>/collection-web/dist`;
-126 new tests, 805→931): `api/compose.py::mount_sectioned_api` is called
+132 new tests, 805→937): `api/compose.py::mount_sectioned_api` is called
 from `tenancy/context.py::UserContext.web_app()` right after the unchanged
 `create_web_app`, so every user context serves it and 029's isolation
 holds. The legacy endpoint FUNCTIONS are re-registered under
@@ -46,7 +46,7 @@ collection-api-v1.openapi.json` (16 paths, snapshot-tested; regenerate
 with `python -m collection_agent.api.openapi`) and
 `catno-normalization.vectors.json` (run by both components).
 (2) **NEW fifth component `collection-web/`** (React 18 + Vite 5 + TS +
-Tailwind 3, `vite-plugin-pwa`, Vitest + Testing Library + MSW; 203 tests;
+Tailwind 3, `vite-plugin-pwa`, Vitest + Testing Library + MSW; 202 tests;
 `npm run check` = schema-drift check + typecheck + tests, `npm run
 build`): `platform/` (generated API types, error wording, the ONE text
 catalog `i18n/es.ts`, registry, events/commands, status store, shell
@@ -65,8 +65,8 @@ Governance: Constitution v1.2.2 (PATCH — Principle VI lists five
 components), roadmap §3.8 + D2 amended with dated notes, READMEs updated.
 Recorded deviations (`specs/030-sectioned-api-spa-shell/parity-audit.md`
 §3): the "new app at /app/" startup notice prints to STDERR (stdout banner
-is pinned by 029's characterization test); an unrecognized photo INSIDE a
-session is a retryable row, not the "¿Cómo lo buscamos?" card; T083's
+is pinned by 029's characterization test); (withdrawn by owner replay 6: an unfound
+photo inside a session now shows the "¿Cómo lo buscamos?" card too); T083's
 accessibility pass was done on source/tests, not on a real screen (owner
 checklist). Not carried over, accepted: raw sync warnings and per-line
 skipped/not-found session entries are not shown in the new app. Out of

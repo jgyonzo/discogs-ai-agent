@@ -47,3 +47,38 @@ Every existing payload is unchanged when none of the cases below applies.
 4. **Prompt**: the `decade` attribute's registry description says a named
    decade is never a single year; `system.md` says to count with
    `filter_records.count` and never to add up aggregation buckets.
+
+## Owner replay 5 (2026-12-07) — `top_n` gains recency bases
+
+Additive; the three existing bases and their payloads are unchanged.
+
+1. **`top_n.basis`** also accepts `newest` / `oldest` (by release `year`;
+   records with no year are excluded and counted in
+   `excluded_missing_data`; within one year the copy added last goes first)
+   and `recently_added` (by `date_added`, compared as instants — Discogs
+   sends local-offset timestamps — most recent first; records with no date
+   excluded and counted). Items carry `date_added` verbatim.
+2. **`ties_note`** (string, `newest`/`oldest` only, present only when
+   records of the last listed year are left out): how many, so the answer
+   never presents one of several same-year records as THE newest.
+3. **Prompt**: `system.md` names the three bases for "newest / latest /
+   último / más nuevo" questions and forbids repeating a tool call with the
+   same arguments.
+4. **Give-up answer**: `agent.TOOL_BUDGET_REPLY` (text unchanged, now a
+   named constant) is reworded by the web API only
+   (`api/chat/language.py::plain_reply`) into the reader's language and
+   without the internal term, in both the turn's answer and the history.
+
+This closes the recorded `date_added` recency gap (028 live validation,
+2026-07-13). No sync is needed: the date is already in every snapshot.
+
+## Owner replay 7 (2026-12-07) — "estos" after a ranking; no invented folder
+
+1. **`top_n` records the session's last listing** (the instance ids of the
+   items it returned), like `filter_records` already did, so
+   `use_last_listing=true` in `playlist_links` / `media_links` /
+   `propose_moves` resolves right after a ranking. Payload unchanged.
+2. **`propose_moves.target_folder_name`** description and `system.md` rule 5:
+   the destination must be a folder the user named; with none named the
+   model asks instead of calling the tool, and never proposes creating a
+   folder nobody asked for. Schema unchanged.

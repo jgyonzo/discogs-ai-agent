@@ -110,7 +110,7 @@ No other extra was found.
 | 2 | Reopening "Otras ediciones" listed one edition, said there were no more, and the button went from (23) to (1) | The app asked again; the server never sends an edition twice for one search (026), so the second answer was empty and replaced the first | Editions are fetched once per search and kept on the card; reopening shows them without a request |
 | 3 | A 200-record answer filled the thread | Every row of the block was rendered | A list shows 5 rows and "Ver 20 más"; a playlist shows 3 parts and "Ver las N partes" |
 | 4 | Coming back from YouTube, the finished session card was at the bottom | The phone reloaded the page; the rebuilt thread put the conversation first and the session last | Chat history entries carry `at` (chat-api-v1 §2, additive); the rebuilt thread is ordered by time |
-| 5 | "Sincronizando · 1 de 5", then a jump to the full count | The first sync phase counts pages of the listing | That phase reads "Sincronizando · leyendo tu colección…"; only records are counted |
+| 5 | "Sincronizando · 1 de 5", then a jump to the full count | The first sync phase counts pages of the listing | That phase reads "Sincronizando · buscando tus discos en Discogs…"; only records are counted |
 
 Not changed, recorded: after a completed sync, the next one fetches the
 details of every record again (several minutes for ~400) even when one
@@ -141,3 +141,38 @@ returns 268, "Charly" returns the Charly Garcia record. Contract:
 `contracts/amendment-017-agent-tools-5.md` (owner replay 3).
 
 | 5 | "Muéstrame discos de los 2000" → right records (decade, 268), reply in English | the generic "same language" rule, even stated last, lost to the English instructions and tool result around it | the server guesses the message's language (`api/chat/language.py`, no dependency) and the request's last words name it: "…in SPANISH… Respondé en español."; unsure ⇒ the generic rule |
+
+## 7. Owner replay 4 (2026-12-07) — typing with a suggestion open
+
+| Reported | Cause | Fix |
+|---|---|---|
+| With a suggested match showing, the question "cuales son mis discos de los 2000?" produced "Leí la foto pero no encontré el disco en Discogs" and the suggestion was gone | FR-022 as written sent ANY typed text to the name search while a match was unresolved; the search superseded the open scan (journaled `skipped`) and found nothing | FR-022 amended: the message field searches only while "¿Cómo lo buscamos?" is open; with a match showing it stays a chat message and the match stays (`features/scan/index.ts`, `howtofind.test.tsx`, `reducer/core.test.ts`) |
+| The same card claimed a photo had been read after a typed search | one wording for "nothing found" whatever the source | new reason `searchEmpty`: "Busqué por nombre pero no encontré el disco en Discogs. ¿Cómo lo buscamos?" |
+| Header "Sincronizando · leyendo tu colección…" was not understood | wording | "Sincronizando · buscando tus discos en Discogs…" |
+
+## 8. Owner replay 5 (2026-12-07) — "mi disco más nuevo"
+
+| Reported | Cause (from the traces) | Fix |
+|---|---|---|
+| "Cuál es mi disco más nuevo?" answered "I could not complete that request within the tool budget — please rephrase." | No tool ranks by year or by date added; the model called `top_n most_expensive` eight times and the turn ended on a fixed English sentence | `top_n` bases `newest`, `oldest`, `recently_added`; prompt rule against repeating a call; the fixed sentence reworded for the app in the reader's language (`amendment-017-agent-tools-5.md`, replay 5) |
+| Earlier: "el último disco" answered one arbitrary record of 2023, with "1 de 10" under it | same gap (the model filtered a guessed year with `limit=1`); the footer counted matches the answer did not list | same tool fix; footer now reads "Hay N discos más que coinciden y no están en esta lista." / "Mostrando N de T" |
+
+## 9. Owner replay 6 (2026-12-07) — after an add, back to the conversation
+
+| Reported | Cause | Fix |
+|---|---|---|
+| After ONE scanned record the bottom bar became "Escanear el siguiente" / "Terminar" instead of the chat | FR-024 as designed (UX brief §4.2: the message field is replaced for the whole session) | FR-024 amended: the composer never changes after an add; adds stack in one card until a chat message is sent; the card carries "Moverlo / Moverlos a una carpeta", which opens the folder picker directly (`chat/moveScanned` command, registered by the chat section; no cross-section import). Removed: `SessionComposer`, `finishSession`, the `moveOffer` card and its texts |
+| "Dejarlos donde están" for one record | one wording for any count | gone with the offer card; the button is "Moverlo" for one, "Moverlos" for several |
+
+This departs from the UX brief (direction B, journey 2 step 2). The brief
+itself is not edited; this section is the record.
+
+| In a session, a 1966 record with no barcode showed "Foto sin reconocer · Reintentar" inside the card and "2 salteados"; no way to search it by name | the deviation recorded in §3 (an unfound photo inside a session was a retryable row) — and the photo HAD been read (artist and title), only Discogs returned nothing (session `20261208-013010Z`, seq 10) | that deviation is withdrawn: an unfound record shows "¿Cómo lo buscamos?" in a session like anywhere (another photo / type artist and title / leave it); it counts as left out only when the person moves on without resolving it |
+| After a reload the rebuilt card read "2 agregados · 8 salteados" and had no "Moverlos a una carpeta" | the count was every non-added line of the server's session log (all discarded tries since it started); the button asked once, at first draw, whether the chat section offered the move | the rebuilt card counts adds only, and any card omits "0 salteados"; command availability is observable (`platform/commands.ts::onChange`, `useCommandAvailable`) so a card drawn early gets the button when the section arrives (cause inferred, not reproduced in tests) |
+
+## 10. Owner replay 7 (2026-12-07) — from the traces of J7
+
+| Seen in the traces | Cause | Fix |
+|---|---|---|
+| "Armar una playlist con estos" right after "mis discos más raros" answered that it could not, blaming an out-of-date collection | `playlist_links(use_last_listing)` found "no previous listing": only `filter_records` recorded one, a `top_n` ranking did not; the model then gave a wrong reason | `top_n` records the listing it returned |
+| "Mover estos a una carpeta" proposed creating a folder «Discos Más Raros» nobody asked for (cancelled by the owner; nothing was created — live read) | the model reused the name it had suggested for the playlist | prompt rule 5 + the argument's description: no folder named ⇒ ask |

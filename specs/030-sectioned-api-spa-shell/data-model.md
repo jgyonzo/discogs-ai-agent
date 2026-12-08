@@ -173,9 +173,9 @@ Composer mode rules (from the prototype's state machine):
 
 | Situation | Mode | Composer shows |
 |---|---|---|
-| No open session, no unresolved match | `text` | camera + "Preguntá o pedí algo…" |
-| Unresolved match or "¿Cómo lo buscamos?", no open session | `search` | camera + "O escribí artista y título…" |
-| Open session | `session` | "Escanear el siguiente" + "Terminar" |
+| No open session, no "¿Cómo lo buscamos?" card (a showing match included — amended 2026-12-07) | `text` | camera + "Preguntá o pedí algo…" |
+| "¿Cómo lo buscamos?" open, no open session | `search` | camera + "O escribí artista y título…" |
+| *(amended 2026-12-07: an open session no longer changes the composer; the `session` mode stays in the type, unused)* | | |
 
 Transitions (normative; each is a reducer test):
 
@@ -183,12 +183,12 @@ Transitions (normative; each is a reducer test):
 |---|---|
 | photo chosen | append `photo` + `progress`; a previous unresolved `match` becomes skipped (in a session: `skipped += 1`) |
 | scan result with candidates | replace `progress` with `match` |
-| scan result without candidates | replace `progress` with `howToFind` (in a session: add an `unrecognized` row) |
-| add succeeded | match removed; row appended to the open `session` (opening one if none); mode → `session` |
+| scan result without candidates | replace `progress` with `howToFind` (in a session too — amended 2026-12-07; the `unrecognized` row is gone) |
+| add succeeded | match removed; row appended to the open `session` (opening one if none); mode stays `text` |
 | add answered `needs_duplicate_confirmation` | match → `needsDuplicateConfirm` |
 | add/skip answered `superseded` | match → `expired` |
 | "Dejar para después" | server skip; in a session `skipped += 1`; otherwise a short agent line |
-| "Terminar" | session closed; unresolved match skipped; `moveOffer` appended when `rows` has adds; mode → `text` |
+| chat message sent, or the card's "Moverlo/Moverlos a una carpeta" | session closed where it is; an unresolved match stays; the button opens the folder picker directly (no `moveOffer` item) — amended 2026-12-07 |
 | message sent offline / failed | `user` item → `failed`, retry re-sends the same text |
 | turn returned a plan | append `plan`; any earlier `plan` item becomes `planCancelled` |
 | new message while a plan is proposed | plan item → `planCancelled` |

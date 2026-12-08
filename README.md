@@ -286,10 +286,10 @@ cd agent && pytest tests/golden/
 # Agent — docker-compose smoke (gated, burns OpenAI credit)
 cd agent && AGENT_DOCKER_SMOKE=1 pytest tests/integration/test_docker_smoke.py
 
-# Collection agent — unit + integration (931 tests, no live API calls)
+# Collection agent — unit + integration (937 tests, no live API calls)
 cd collection-agent && pytest
 
-# Collection app — contract drift check + typecheck + tests (203), then build
+# Collection app — contract drift check + typecheck + tests (202), then build
 cd collection-web && npm run check && npm run build
 ```
 
