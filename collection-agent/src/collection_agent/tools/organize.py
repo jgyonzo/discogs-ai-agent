@@ -54,7 +54,10 @@ class ProposeMovesArgs(BaseModel):
     use_last_listing: bool = Field(
         default=False, description="Move the records from the last listing."
     )
-    target_folder_name: str = Field(description="Destination folder name.")
+    target_folder_name: str = Field(
+        description="Destination folder name, in the user's own words. If the "
+        "user did not name a folder, do NOT call this tool: ask which folder."
+    )
     create_if_missing: bool = Field(
         default=False,
         description="Create the folder if it does not exist (after user confirmation).",

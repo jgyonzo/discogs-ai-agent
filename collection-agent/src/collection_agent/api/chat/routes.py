@@ -18,7 +18,7 @@ from collection_agent.api.chat.from_scans import (
     resolve_destination,
     resolve_scans,
 )
-from collection_agent.api.chat.language import language_rule
+from collection_agent.api.chat.language import language_rule, plain_reply
 from collection_agent.api.chat.models import (
     ChatEntryV1,
     HistoryResponseV1,
@@ -119,7 +119,7 @@ def mount_chat(
             )
         extras.stamp(len(web_chat.transcript))
         return MessageResponseV1(
-            reply=result.reply,
+            reply=plain_reply(result.reply, text),
             pending_plan=pending_plan_v1(web_chat),
             blocks=extras.turn_blocks(),
         )
@@ -130,12 +130,17 @@ def mount_chat(
         entries = []
         transcript = list(web_chat.transcript)
         extras.stamp(len(transcript))
+        asked = ""
         for index, entry in enumerate(transcript):
+            if entry.kind == "user":
+                asked = entry.text
             target = extras.plan_target_at(index)
             entries.append(
                 ChatEntryV1(
                     kind=entry.kind,
-                    text=entry.text,
+                    text=plain_reply(entry.text, asked)
+                    if entry.kind == "assistant"
+                    else entry.text,
                     moves=entry.moves,
                     blocks=extras.blocks_at(index),
                     plan_result=PlanResultInfo(target_folder=target)

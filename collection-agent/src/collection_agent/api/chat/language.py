@@ -65,3 +65,21 @@ _RULES = {
 
 def language_rule(text: str) -> str:
     return _RULES.get(detect(text) or "", _GENERIC)
+
+
+# The agent's "ran out of rounds" answer is fixed English text with an
+# internal term in it. The app's reader gets it in their language, in plain
+# words (owner replay 5, 2026-12-07).
+_GAVE_UP = {
+    "es": "No pude resolver ese pedido. Probá decirlo de otra manera.",
+    "en": "I could not work that one out. Try asking it another way.",
+}
+
+
+def plain_reply(reply: str, user_text: str) -> str:
+    """`reply` as the person should read it; only the fixed text changes."""
+    from collection_agent.agent import TOOL_BUDGET_REPLY
+
+    if reply != TOOL_BUDGET_REPLY:
+        return reply
+    return _GAVE_UP[detect(user_text) or "es"]
