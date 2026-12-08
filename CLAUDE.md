@@ -13,7 +13,7 @@ direction B: ONE conversation thread, no tabs, Spanish). Two halves:
 package `api/`; ZERO edits under `scan/` and to `web/server.py`; ZERO
 pre-existing test files modified; zero new Python deps; ONE new Settings
 field `COLLECTION_AGENT_WEB_APP_DIR`, default `<repo>/collection-web/dist`;
-132 new tests, 805→937): `api/compose.py::mount_sectioned_api` is called
+134 new tests, 805→939): `api/compose.py::mount_sectioned_api` is called
 from `tenancy/context.py::UserContext.web_app()` right after the unchanged
 `create_web_app`, so every user context serves it and 029's isolation
 holds. The legacy endpoint FUNCTIONS are re-registered under

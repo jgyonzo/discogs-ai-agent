@@ -230,7 +230,7 @@
 ---
 
 **Implementation notes (2026-12-07).** T001–T085 and T087 done; T086 is the
-owner's. Totals: backend 937 tests (805 pre-existing unmodified + 132 new),
+owner's. Totals: backend 939 tests (805 pre-existing unmodified + 134 new),
 app 202 tests. Deviations from the task text are listed in
 `parity-audit.md` §3 (startup notice on stderr, in-session unrecognized
 photo, move-offer wording, 404 for a missing built file, test-file layout,

@@ -176,3 +176,11 @@ itself is not edited; this section is the record.
 |---|---|---|
 | "Armar una playlist con estos" right after "mis discos más raros" answered that it could not, blaming an out-of-date collection | `playlist_links(use_last_listing)` found "no previous listing": only `filter_records` recorded one, a `top_n` ranking did not; the model then gave a wrong reason | `top_n` records the listing it returned |
 | "Mover estos a una carpeta" proposed creating a folder «Discos Más Raros» nobody asked for (cancelled by the owner; nothing was created — live read) | the model reused the name it had suggested for the playlist | prompt rule 5 + the argument's description: no folder named ⇒ ask |
+
+## 11. Owner replay 8 (2026-12-08) — during the plan-expiry check
+
+| Seen | Cause | Fix |
+|---|---|---|
+| "¿Cuántos discos de house tengo?" / "¿Y de techno?" answered zero | the model filtered `genre=House`; on Discogs house and techno are styles (genre Electronic) | `filter_records` evaluates the value on the sibling attribute when it exists there and not here, and says so |
+| "Mover estos a una carpeta" produced no plan card, so there was nothing to let expire | replay 7's rule working as intended: no folder named ⇒ the chat asks which one. The check's wording must name the folder | none (checklist wording) |
+| Every reply ended with "la información está desactualizada, te recomiendo sincronizar" | the per-turn reminder itself asked for it, on top of each tool result's warning | the reminder now says the header already shows it; mention it only when asked or when it explains the answer (a prompt instruction — not verified against the live model) |

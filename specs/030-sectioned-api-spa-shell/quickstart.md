@@ -103,10 +103,15 @@ id and the records used.
 
 **Safety checks carried over from 028 (SC-002)**
 
-- [ ] **Busy.** Second device sends a message during a turn → clear busy
+- [x] **Busy.** Second device sends a message during a turn → clear busy
   refusal; conversation intact.
-- [ ] **Plan expiry.** With a plan card showing, send another message → card
+  *(Owner, 2026-12-08, on the owner's word — a refused turn leaves no trace
+  on the server.)*
+- [x] **Plan expiry.** With a plan card showing, send another message → card
   cleared, nothing written; a stale card (second device) is refused.
+  *(Owner, 2026-12-08: a plan card was voided by the next message, nothing
+  written. The second-device half — confirming a card that went old — was
+  NOT run; accepted by the owner on the automated tests.)*
 - [ ] **Sync single-occupancy.** Tap "Sincronizar" during a sync (second
   device) and ask the chat to sync → "ya hay una en curso" both ways.
 - [ ] **Add mid-sync.** Start a sync, add a record while it runs → the

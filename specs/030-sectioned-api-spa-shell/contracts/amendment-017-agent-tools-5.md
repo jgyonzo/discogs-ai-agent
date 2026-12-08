@@ -82,3 +82,19 @@ This closes the recorded `date_added` recency gap (028 live validation,
    the destination must be a folder the user named; with none named the
    model asks instead of calling the tool, and never proposes creating a
    folder nobody asked for. Schema unchanged.
+
+## Owner replay 8 (2026-12-08) — a style asked as a genre
+
+`AttributeSpec.sibling` (set on `genre` ↔ `style`): an `eq` whose value no
+record carries on the named attribute but some record carries on its
+sibling is evaluated on the sibling; `criteria_applied[i].attribute` names
+the one really used and `criteria_notes` says so. A value present on the
+named attribute, or on neither, is untouched. The `genre` description now
+says house/techno/disco/punk are styles.
+
+**Per-turn reminder (web only), same replay.** The transient reminder no
+longer asks for the out-of-date caveat on every answer: the app's header
+shows that state at all times. The reply mentions it only when the user
+asks or when it is the likely reason for the answer (a record not found,
+a question about recent additions) — still in everyday words. Caveats
+about the answer itself (cut-off list, records left out) are unchanged.
