@@ -22,6 +22,7 @@ from collection_agent.registry import (
     UnsupportedOp,
     build_registry,
     matches,
+    matches_partial_name,
 )
 from collection_agent.settings import Settings
 from collection_agent.snapshot.store import SnapshotStore
@@ -102,6 +103,127 @@ def _display(
     return entry
 
 
+_ANY_OF_OPS = ("eq", "in")
+
+
+def _build_tests(
+    resolved: list[tuple[Any, str, Any]],
+    applied: list[dict[str, Any]],
+    records: list[CollectionRecord],
+    notes: list[str],
+    registry: AttributeRegistry | None = None,
+) -> list[tuple[Any, Any]]:
+    """One (spec, predicate) per criterion — or per GROUP of criteria.
+
+    Two deterministic repairs of what the LLM commonly sends (owner replay
+    2026-12-07; 013→014 precedent, enforcement over prompt steering):
+
+    * several eq/in criteria on the same SINGLE-valued attribute
+      (year=2000, year=2001, …) can never all hold, so they are read as
+      any-of. Multi-valued attributes keep AND (genre=House AND
+      genre=Techno is a real question).
+    * an `eq` on a name attribute (artist, label) that no record carries
+      exactly falls back to a partial match ("Charly" → "Charly Garcia").
+      An exact match anywhere in the collection always wins.
+    * an `eq` on genre (or style) whose value no record carries there but
+      some record carries on the other one ("house" asked as a genre — it
+      is a style) is evaluated on the other one (owner replay 8: "¿cuántos
+      discos de house tengo?" answered zero).
+
+    `applied` is updated in place to say what was really evaluated."""
+    by_attr: dict[str, list[int]] = {}
+    for index, (spec, op, _value) in enumerate(resolved):
+        if not spec.multi and op in _ANY_OF_OPS:
+            by_attr.setdefault(spec.name, []).append(index)
+    grouped = {name: idx for name, idx in by_attr.items() if len(idx) > 1}
+
+    tests: list[tuple[Any, Any]] = []
+    done: set[int] = set()
+    for index, (spec, op, value) in enumerate(resolved):
+        if index in done:
+            continue
+        members = grouped.get(spec.name)
+        if members:
+            parts = [resolved[i] for i in members]
+            done.update(members)
+            for i in members:
+                applied[i]["combined"] = "any-of"
+            notes.append(
+                f"{len(parts)} criteria on {spec.name!r} were read as any-of "
+                "(one record cannot have several values of it)"
+            )
+            tests.append((
+                spec,
+                lambda rec, parts=parts: any(matches(s, rec, o, v) for s, o, v in parts),
+            ))
+            continue
+        if (
+            spec.partial_names
+            and op == "eq"
+            and value not in (None, "")
+            and not any(matches(spec, rec, op, value) for rec in records)
+        ):
+            applied[index]["op"] = "contains"
+            notes.append(
+                f"no {spec.name} is named exactly {value!r}; matched every "
+                f"{spec.name} whose name contains it — name the ones found"
+            )
+            tests.append((
+                spec,
+                lambda rec, spec=spec, value=value: matches_partial_name(spec, rec, value),
+            ))
+            continue
+        other = registry.resolve(spec.sibling) if registry and spec.sibling else None
+        if (
+            other is not None
+            and op == "eq"
+            and value not in (None, "")
+            and not any(matches(spec, rec, op, value) for rec in records)
+            and any(matches(other, rec, op, value) for rec in records)
+        ):
+            applied[index]["attribute"] = other.name
+            notes.append(
+                f"{value!r} is not a {spec.name} in this collection but it is a "
+                f"{other.name}: filtered by {other.name} instead — say so"
+            )
+            tests.append((
+                other,
+                lambda rec, other=other, op=op, value=value: matches(other, rec, op, value),
+            ))
+            continue
+        tests.append((
+            spec,
+            lambda rec, spec=spec, op=op, value=value: matches(spec, rec, op, value),
+        ))
+    return tests
+
+
+def _decade_hints(
+    resolved: list[tuple[Any, str, Any]],
+    records: list[CollectionRecord],
+    registry: AttributeRegistry,
+) -> list[str]:
+    """A lone year=<round year> is how "los 2000" gets misread as the single
+    year 2000. Say both counts at the decision point so the answer can be
+    about what the user meant."""
+    decade = registry.resolve("decade")
+    years = [(s, v) for s, o, v in resolved if s.name == "year" and o == "eq"]
+    if decade is None or len(years) != 1:
+        return []
+    try:
+        year = int(float(years[0][1]))
+    except (TypeError, ValueError):
+        return []
+    if year % 10:
+        return []
+    in_decade = sum(1 for rec in records if matches(decade, rec, "eq", f"{year}s"))
+    return [
+        f"year={year} is the single year {year}. If the user said 'los "
+        f"{year}' / 'the {year}s' they mean the decade: filter decade="
+        f"'{year}s' instead ({in_decade} records)"
+    ]
+
+
 def make_browse_tools(
     settings: Settings,
     store: SnapshotStore,
@@ -169,17 +291,17 @@ def make_browse_tools(
                 "no criteria given",
             })
 
-        matched: list[CollectionRecord] = []
-        for rec in ctx.snapshot.records:
-            try:
-                if all(matches(spec, rec, op, value) for spec, op, value in resolved):
-                    matched.append(rec)
-            except UnsupportedOp as exc:
-                return with_warnings(ctx, {
-                    "criteria_applied": applied,
-                    "unsupported_criteria": unsupported + [{"reason": str(exc)}],
-                    "matches": [], "count": 0, "truncated": False,
-                })
+        records = ctx.snapshot.records
+        notes: list[str] = []
+        try:
+            tests = _build_tests(resolved, applied, records, notes, registry)
+            matched = [rec for rec in records if all(test(rec) for _, test in tests)]
+        except UnsupportedOp as exc:
+            return with_warnings(ctx, {
+                "criteria_applied": applied,
+                "unsupported_criteria": unsupported + [{"reason": str(exc)}],
+                "matches": [], "count": 0, "truncated": False,
+            })
 
         limit = args.limit or settings.filter_result_limit
         folder_names = _folder_names(ctx.snapshot)
@@ -195,16 +317,18 @@ def make_browse_tools(
         }
         if len(matched) > limit:
             payload["truncation_note"] = f"showing {limit} of {len(matched)} matches"
+        notes.extend(_decade_hints(resolved, records, registry))
+        if notes:
+            payload["criteria_notes"] = notes
         if not matched:
             # FR-009/FR-011 (018): at the zero-match decision point the LLM
             # follows this note over the standing prompt — with a text
             # criterion it must point toward the near-misses, not "not found".
-            has_text = any(spec.kind == "text" for spec, _, _ in resolved)
-            non_text = [(s, o, v) for s, o, v in resolved if s.kind != "text"]
+            has_text = any(spec.kind == "text" for spec, _ in tests)
+            non_text = [test for spec, test in tests if spec.kind != "text"]
             if has_text and non_text:
                 fallback = [
-                    rec for rec in ctx.snapshot.records
-                    if all(matches(spec, rec, op, value) for spec, op, value in non_text)
+                    rec for rec in records if all(test(rec) for test in non_text)
                 ]
                 shown_fb = fallback[:limit]
                 payload["fallback_matches"] = [

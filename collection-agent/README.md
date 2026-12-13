@@ -192,6 +192,58 @@ because Discogs limits requests per source IP.
 Design and guarantees: `specs/029-user-context-tenancy-seam/`
 (`contracts/user-context.md`).
 
+### Sectioned API + the new app (030)
+
+`serve` now also answers a **versioned API, one section each** —
+`/api/platform/v1/…`, `/api/scan/v1/…`, `/api/chat/v1/…`,
+`/api/collection/v1/…` — next to the existing addresses, which keep working
+unchanged (the tabbed page at `/` uses them). Both sets drive the **same**
+scan session, conversation and sync, so the page and the new app can be
+open at once.
+
+The new app (`../collection-web/`, one conversation thread in Spanish) is a
+separate component. Build it once and `serve` hands it out at `/app/`:
+
+```bash
+cd ../collection-web && npm install && npm run build
+cd ../collection-agent && python -m collection_agent serve
+# existing page:  http://<lan-ip>:8022/
+# new app:        http://<lan-ip>:8022/app/
+```
+
+At startup `serve` says (on stderr) where the new app is, or that it is not
+built. Without a build nothing is mounted and nothing else changes.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `COLLECTION_AGENT_WEB_APP_DIR` | `<repo>/collection-web/dist` | Directory with the built app to serve at `/app/` |
+
+What the versioned API adds over the existing endpoints (existing response
+fields are unchanged):
+
+- `GET /api/platform/v1/me` — the user, the enabled sections, the API
+  versions; `GET /api/platform/v1/status` — the collection's state in five
+  plain states plus how many scanned records are not synced yet.
+- A disabled section answers `403 section_disabled` (all three are enabled
+  for the local user).
+- `POST /api/scan/v1/skip` refuses a scan id the server never issued
+  (`409 unknown_scan`, nothing journaled). The old `/api/skip` is unchanged.
+- Chat answers carry `blocks`: record rows and playlist cards built by the
+  server from tool results — never from the model's text.
+- `POST /api/chat/v1/plan/from-scans` builds a move plan for the records a
+  scan session just added (no sync needed); it is confirmed through the same
+  gate as any plan.
+- `GET /api/collection/v1/folders` — the live folder list.
+- Records gain an optional `thumb_url` in the snapshot, filled by the next
+  sync.
+
+The machine-readable description lives in `contracts/` (published — the
+only files another component may read). After changing a versioned route or
+model: `python -m collection_agent.api.openapi >
+contracts/collection-api-v1.openapi.json`. Contracts and design:
+`specs/030-sectioned-api-spa-shell/`. The container image (027) does not
+include the new app yet.
+
 ### Record scan (022)
 
 The Scan tab (phone-first: it is the default tab).

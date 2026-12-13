@@ -310,6 +310,20 @@ collection-web/src/
   them** — a per-user capability list that lets the owner roll a reworked
   section out to themselves first.
 
+> **Amended 2026-12-07 (feature 030, `specs/030-sectioned-api-spa-shell/`).**
+> The app is **one conversation thread, not tabs**
+> (`docs/ux/collection_app_ux_brief_d2.md`, direction B). The section registry
+> therefore does not drive a navigation: a section is registered with **what it
+> contributes to the thread** — the kinds of items it renders and their reducer,
+> composer actions, suggestions, a header slot, Account blocks, overlays and the
+> events/commands it answers. "id, label, icon, route" above is superseded by
+> that shape; lazy loading per section, the required capability, "features do
+> not import each other" (a test guard rather than a lint rule) and the
+> generated API types stand as written. `account/` and `admin/` are not built
+> in D2; Account is a platform screen filled by the enabled sections. As built,
+> `/me` returns the user, the enabled sections, the mode and the API versions;
+> approval, connection and usage fields arrive with D3/D5/D6 (additive).
+
 The result: a change to one section touches its router, its contract document
 and its feature folder, and nothing else. Micro-frontends were considered and
 rejected as far too heavy for this scale.
@@ -395,6 +409,15 @@ the platform layer, the section registry and the Scan, Chat and Collection
 features at parity with today's tabbed page, installable as a PWA.
 *Done when:* the owner completes the 028 validation checklist from the new app
 on the LAN, in local mode.
+
+> **Amended 2026-12-07 (feature 030).** "At parity" means **functional**
+> parity, not the same screens: the new app does everything the tabbed page
+> does, presented as one thread, with the UX brief's stated differences (one
+> tap to add, scan sessions, answers with record rows, Spanish). *Done when*
+> is the checklist in `specs/030-sectioned-api-spa-shell/quickstart.md` (the
+> brief's ten journeys plus the safety checks), run on the phone on the LAN,
+> with the existing page still working unchanged beside it. Home-screen
+> install is validated only as far as plain HTTP allows; the rest is D4.
 
 D1 and D2 are independent and can proceed in parallel.
 

@@ -137,7 +137,7 @@
 - [X] T032 [P] Add a short "User contexts" section to `collection-agent/README.md`: what the implicit local user is, that `data/users/` is reserved for other users and unused today, the `COLLECTION_AGENT_USERS_DIR` setting, and that nothing changes in how the owner runs the tool.
 - [X] T033 [P] Update `CLAUDE.md` (single-PR convention): 029 as the feature in flight / most recent, summarizing the seam, the zero-diff in `scan/` and `web/`, the effective-settings view and its fail-closed property, the shared budget, the new setting, the test count, and that the informal "029 candidate" (`date_added` recency) takes a later number.
 - [X] T034 Final verification: full suite green; record the new test count under "Task notes"; `git diff --stat main -- collection-agent/tests` shows only added files (SC-001); `git diff --stat main -- collection-agent/src` touches only `tenancy/`, `discogs/client.py`, `discogs/ratelimit.py`, `settings.py`, `cli.py`; no new entry in `pyproject.toml` dependencies; every SC in spec.md mapped to a passing test or a quickstart item under "Task notes".
-- [ ] T035 **Owner-only** live validation: run the quickstart checklist (SC-001, SC-002 a–f, token gate, container) on the real collection and record dates and observations in `specs/029-user-context-tenancy-seam/quickstart.md`.
+- [X] T035 **Owner-only** live validation: run the quickstart checklist (SC-001, SC-002 a–f, token gate, container) on the real collection and record dates and observations in `specs/029-user-context-tenancy-seam/quickstart.md`.
 
 ---
 
@@ -168,6 +168,7 @@
 Implementation 2026-11-29.
 
 - **Test counts**: baseline 639 (T001) → 805 final (T034), +166. No live API calls.
+- **T035 (2026-12-01)**: live validation closed on the owner's laptop — every quickstart item recorded in `quickstart.md`, the phone scan-and-add included (release 35955010). The live token gate was not run (it would require editing `.env`); `test_characterization_token_gate.py` covers it. One pre-existing finding recorded there: `POST /api/skip` with an unissued `scan_id` journals a fabricated `no_match` line.
 - **FR-007**: zero pre-existing test files modified (`git diff --name-status main -- collection-agent/tests` lists only additions). No exception was needed; the secrets audit passes unmodified.
 - **Plan deviations (T024/T027/T029)**: none. Every two-user, occupancy, failure and shared-budget test passed against `tenancy/` as first written; nothing under `scan/`, `web/`, `snapshot/` or `tools/` was edited (`git diff --stat main` for those paths is empty).
 - **Source touched**: `tenancy/` (new), `discogs/client.py`, `discogs/ratelimit.py`, `settings.py`, `cli.py`. No dependency added.

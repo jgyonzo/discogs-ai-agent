@@ -1,32 +1,28 @@
 <!--
 SYNC IMPACT REPORT
-- Version change: 1.2.0 → 1.2.1
-- Bump rationale: PATCH — wording only. Principle VI's prose said the
-  repository hosts "two independently deployable components"; the repo
-  has hosted four since 017-discogs-collection-agent merged (etl, agent,
-  frontend, collection-agent). This amendment was recommended by 008's
-  plan ("two" → "two or more") and re-recommended by 017's plan; the
-  principle's operational rules already accommodated additional
-  components, so no rule changes — the prose and the component list are
-  brought up to date, and the Repository layout constraint drops the
-  stale "working names etl/ and agent/" parenthetical. No principle
-  added, removed, or redefined.
+- Version change: 1.2.1 → 1.2.2
+- Bump rationale: PATCH — wording only. 030-sectioned-api-spa-shell adds
+  a fifth component, `collection-web` (the phone/browser app of the
+  collection agent). Principle VI already says "two or more"; this
+  amendment brings its component list and the Repository layout
+  constraint up to date and names the contract that couples the new
+  component. No principle added, removed, or redefined; no rule changed.
 - Modified principles:
-  * VI. Components & Contracts (renamed from "Two Components, One
-    Contract"; rules unchanged — component list updated to four,
-    coupling rules restated component-neutrally)
+  * VI. Components & Contracts (component list: four → five; coupling
+    sentence names the collection agent's sectioned HTTP API)
 - Added sections: none
 - Removed sections: none
 - Templates requiring updates:
-  * .specify/templates/plan-template.md          ✅ aligned (Constitution
-    Check is a generic placeholder resolved per-feature)
+  * .specify/templates/plan-template.md          ✅ aligned
   * .specify/templates/spec-template.md          ✅ aligned
   * .specify/templates/tasks-template.md         ✅ aligned
   * .specify/templates/checklist-template.md     ✅ aligned
   * CLAUDE.md                                    ✅ aligned
-  * README.md                                    ✅ aligned (four-component
-    description + v1.2.1 reference)
+  * README.md                                    ✅ aligned (five-component
+    description)
 - Prior history:
+  * 1.2.1 (2026-07-05) — PATCH: Principle VI prose "two" → "two or more",
+    component list brought to four (frontend, collection-agent).
   * 1.2.0 (2026-05-04) — added Principle VII (Implementation Discipline)
     after the 006-bugfix-postmortem.
   * 1.1.0 (2026-04-25) — added Principle VI (Two Components, One Contract)
@@ -121,7 +117,7 @@ property, not a stylistic one.
 ### VI. Components & Contracts
 
 This repository hosts two or more independently deployable components —
-four as of 017-discogs-collection-agent:
+five as of 030-sectioned-api-spa-shell:
 
 - **`etl`** — a local-first batch tool that produces the published DuckDB
   artifact from Discogs XML dumps. Runs on a developer laptop.
@@ -136,6 +132,11 @@ four as of 017-discogs-collection-agent:
   it consumes the live Discogs API and a component-local snapshot. Its
   offline sibling package `collection_matcher` reads the published DuckDB
   read-only under the same table contracts as `agent`.
+- **`collection-web`** — the phone/browser app of the collection agent
+  (added by 030). Coupled to `collection-agent` only through its published
+  sectioned HTTP API (`/api/{platform,scan,chat,collection}/v1/…`) and the
+  two published files under `collection-agent/contracts/`. Holds no secret
+  and never touches Discogs, the snapshot or any data file directly.
 
 Components are coupled **only** through explicitly documented contracts —
 the published DuckDB artifact and the table contracts of Principle V for
@@ -257,7 +258,8 @@ not stylistic preferences.
 ### Repository layout
 
 - The repo is a monorepo. Each component lives under its own top-level
-  directory (`etl/`, `agent/`, `frontend/`, `collection-agent/`). Each
+  directory (`etl/`, `agent/`, `frontend/`, `collection-agent/`,
+  `collection-web/`). Each
   directory owns its dependency manifest, its tests, and its packaging.
 - `data/` (raw, staging, clean, analytics, published, manifests, logs) is
   shared between components but is gitignored except for any small
@@ -333,4 +335,4 @@ lives in `CLAUDE.md` and the active feature plan under `specs/<feature>/`.
 Those documents MUST be consistent with this constitution; on conflict, this
 constitution prevails.
 
-**Version**: 1.2.1 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-07-05
+**Version**: 1.2.2 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-12-07

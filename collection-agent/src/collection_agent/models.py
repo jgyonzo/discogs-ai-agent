@@ -44,6 +44,9 @@ class CollectionRecord(BaseModel):
     year: int | None = None  # Discogs 0 → None
     labels: list[LabelRef] = Field(default_factory=list)
     formats: list[str] = Field(default_factory=list)
+    # 030 (snapshot-schema delta 3): cover thumbnail ADDRESS from the
+    # listing's basic_information.thumb — optional, None on older snapshots
+    thumb_url: str | None = None
 
     # enrichment pass (GET /releases/{id}); null/[] until enriched
     genres: list[str] = Field(default_factory=list)

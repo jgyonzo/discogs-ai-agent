@@ -32,6 +32,7 @@ from collection_agent.scan.session import ScanSession
 from collection_agent.settings import Settings
 from collection_agent.snapshot.store import SnapshotStore
 from collection_agent.tenancy.ids import LOCAL_USER_ID, user_dir
+from collection_agent.api.compose import mount_sectioned_api
 from collection_agent.web.agent_factory import build_web_agent
 from collection_agent.web.chat import WebChat
 from collection_agent.web.server import create_web_app
@@ -284,6 +285,20 @@ class UserContext:
                 username=self.username,
                 web_chat=web_chat,
                 sync_runner=sync_runner,
+            )
+            # 030: the sectioned, versioned API on the SAME app — per-user
+            # values are handed over here, so nothing under api/ reads them
+            mount_sectioned_api(
+                app,
+                store=self.store,
+                scan_session=session,
+                web_chat=web_chat,
+                sync_runner=sync_runner,
+                username=self.username,
+                scan_folder_id=settings.scan_target_folder_id,
+                client_factory=self.new_discogs_client,
+                web_app_dir=settings.web_app_dir,
+                user_id=self.user_id,
             )
             self.scan_session = session
             self.sync_runner = sync_runner

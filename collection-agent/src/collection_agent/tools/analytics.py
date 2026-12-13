@@ -12,6 +12,7 @@ missing data (FR-006/008/010; system prompt relays it).
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime, timezone
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -35,14 +36,40 @@ class AggregateArgs(BaseModel):
 
 
 class TopNArgs(BaseModel):
-    basis: Literal["community_rating", "most_expensive", "rarest"] = Field(
-        description="Ranking basis: community_rating (top rated), most_expensive (price of cheapest listed copy), rarest (scarcity signals)."
+    basis: Literal[
+        "community_rating",
+        "most_expensive",
+        "rarest",
+        "newest",
+        "oldest",
+        "recently_added",
+    ] = Field(
+        description="Ranking basis: community_rating (top rated), most_expensive "
+        "(price of cheapest listed copy), rarest (scarcity signals), newest / "
+        "oldest (by RELEASE YEAR — 'mi disco más nuevo / más viejo'), "
+        "recently_added (by the date the owner ADDED it to the collection — "
+        "'el último que agregué / compré', 'my latest addition')."
     )
     n: int = Field(default=10, ge=1, le=50, description="How many records to return.")
 
 
 class _NoArgs(BaseModel):
     pass
+
+
+def _added_at(rec: CollectionRecord) -> datetime | None:
+    """When the owner added this copy; Discogs sends local-offset ISO
+    timestamps, so they are compared as instants, never as strings."""
+    if not rec.date_added:
+        return None
+    try:
+        parsed = datetime.fromisoformat(rec.date_added)
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+_EPOCH = datetime.min.replace(tzinfo=timezone.utc)
 
 
 def _display(rec: CollectionRecord, settings: Settings) -> dict[str, Any]:
@@ -115,11 +142,12 @@ def make_analytics_tools(
 
     # -- top_n -------------------------------------------------------------------
 
-    def top_n(_s: AgentSession, args: TopNArgs) -> dict[str, Any]:
+    def top_n(session: AgentSession, args: TopNArgs) -> dict[str, Any]:
         ctx = load_for_serving(store)
         if ctx.blocked:
             return ctx.blocked
         records = ctx.snapshot.records
+        extra_note: str | None = None
 
         if args.basis == "community_rating":
             eligible = [r for r in records if r.community_rating_avg is not None]
@@ -156,6 +184,46 @@ def make_analytics_tools(
                 "price of the cheapest copy currently listed on Discogs (owner "
                 "currency) — an availability signal, not an appraisal; records "
                 f"with no copies for sale ({no_copies}) have no price signal"
+            )
+
+        elif args.basis in ("newest", "oldest"):
+            newest = args.basis == "newest"
+            eligible = [r for r in records if r.year]
+            # same year ⇒ the copy added last goes first (a stable, stated order)
+            eligible.sort(key=lambda r: _added_at(r) or _EPOCH, reverse=True)
+            eligible.sort(key=lambda r: r.year, reverse=newest)
+            shown = eligible[: args.n]
+            items = [
+                {**_display(r, settings), "date_added": r.date_added} for r in shown
+            ]
+            basis = (
+                f"release year, {'newest' if newest else 'oldest'} first — the year "
+                "of THIS edition as listed on Discogs (a reissue carries its own "
+                "year), not the date it was added to the collection"
+            )
+            if shown:
+                edge = shown[-1].year
+                tied = sum(1 for r in eligible if r.year == edge) - sum(
+                    1 for r in shown if r.year == edge
+                )
+                if tied:
+                    extra_note = (
+                        f"{tied} more record(s) are also from {edge} and are not "
+                        "listed — say so; within one year the order is by date added"
+                    )
+
+        elif args.basis == "recently_added":
+            dated = [(when, r) for r in records if (when := _added_at(r)) is not None]
+            dated.sort(key=lambda pair: pair[0], reverse=True)
+            eligible = [r for _, r in dated]
+            items = [
+                {**_display(r, settings), "date_added": r.date_added}
+                for r in eligible[: args.n]
+            ]
+            basis = (
+                "date the owner added each copy to the Discogs collection, most "
+                "recent first (as of the last sync — a record added after it is "
+                "not here yet)"
             )
 
         else:  # rarest
@@ -195,6 +263,11 @@ def make_analytics_tools(
                 f"{settings.rarity_min_have} to avoid small-sample noise); both → 'very rare'"
             )
 
+        # a ranking is a listing too: "make a playlist with these" / "move
+        # these" right after it must resolve to the ranked records
+        if items:
+            session.last_listing_instance_ids = [i["instance_id"] for i in items]
+
         if args.basis == "rarest":
             excluded = missing_data
             payload_extra = {
@@ -219,6 +292,7 @@ def make_analytics_tools(
                     else None
                 ),
                 **payload_extra,
+                **({"ties_note": extra_note} if extra_note else {}),
             },
         )
 
@@ -253,7 +327,9 @@ def make_analytics_tools(
         ToolDef(
             name="top_n",
             description="Ranked records: top rated (community average + votes), "
-            "most expensive (cheapest listed copy), or rarest (scarcity signals). "
+            "most expensive (cheapest listed copy), rarest (scarcity signals), "
+            "newest / oldest by release year, or recently_added (the latest "
+            "additions to the collection). "
             "Always returns the ranking basis to state in the answer.",
             params_model=TopNArgs,
             fn=top_n,

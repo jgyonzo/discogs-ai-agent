@@ -1,0 +1,93 @@
+{
+  "description": "catalog-number normalization: strip the separators ' -./_' and casefold; a comma-joined value is compared part by part (any part equal = match)",
+  "normalize": [
+    {
+      "input": "SUB 15",
+      "normalized": "sub15"
+    },
+    {
+      "input": "sub-15",
+      "normalized": "sub15"
+    },
+    {
+      "input": "SUB15",
+      "normalized": "sub15"
+    },
+    {
+      "input": "SUB 150",
+      "normalized": "sub150"
+    },
+    {
+      "input": "FD 006",
+      "normalized": "fd006"
+    },
+    {
+      "input": "SFDB 006",
+      "normalized": "sfdb006"
+    },
+    {
+      "input": "D-216",
+      "normalized": "d216"
+    },
+    {
+      "input": "CRM.029",
+      "normalized": "crm029"
+    },
+    {
+      "input": "a_b/c 1",
+      "normalized": "abc1"
+    },
+    {
+      "input": "  K7 200 ",
+      "normalized": "k7200"
+    },
+    {
+      "input": "",
+      "normalized": ""
+    },
+    {
+      "input": "ABC-001, ABC-002",
+      "normalized": "abc001,abc002"
+    },
+    {
+      "input": "12\"-X.1",
+      "normalized": "12\"x1"
+    },
+    {
+      "input": "ÄB 7",
+      "normalized": "äb7"
+    }
+  ],
+  "matches": [
+    {
+      "searched": "SUB 15",
+      "candidate": "sub-15",
+      "match": true
+    },
+    {
+      "searched": "SUB 15",
+      "candidate": "SUB 150",
+      "match": false
+    },
+    {
+      "searched": "ABC 002",
+      "candidate": "ABC-001, ABC-002",
+      "match": true
+    },
+    {
+      "searched": "ABC 003",
+      "candidate": "ABC-001, ABC-002",
+      "match": false
+    },
+    {
+      "searched": "FD 006",
+      "candidate": "SFDB 006",
+      "match": false
+    },
+    {
+      "searched": "FD 006",
+      "candidate": "",
+      "match": false
+    }
+  ]
+}

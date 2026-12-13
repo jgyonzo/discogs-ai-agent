@@ -36,6 +36,11 @@ from collection_agent.registry import AttributeRegistry, render_attribute_block
 
 _PROMPT_PATH = Path(__file__).parent / "prompts" / "system.md"
 MAX_TOOL_ROUNDS = 8
+# what a turn answers when the rounds run out (the terminal shows it as is;
+# the web API rewords it for the person — api/chat/language.py)
+TOOL_BUDGET_REPLY = (
+    "I could not complete that request within the tool budget — please rephrase."
+)
 
 # 020 replay finding 7: rule 4 (mirror the user's language) kept losing to
 # the Spanish-heavy attribute aliases when it lived only in the standing
@@ -186,7 +191,7 @@ class Agent:
                 )
 
         # safety valve: too many rounds
-        text = "I could not complete that request within the tool budget — please rephrase."
+        text = TOOL_BUDGET_REPLY
         self.session.messages.append({"role": "assistant", "content": text})
         return text
 
