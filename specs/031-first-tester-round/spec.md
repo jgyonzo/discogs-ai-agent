@@ -17,7 +17,11 @@ added, and moving records to a folder worked every time. Two things went
 badly enough to make the app untrustworthy for a new person:
 
 - **The chat said the collection was empty** while the header showed four,
-  then seven records — before a sync and after it.
+  then seven records — before a sync and after it. Reproduced since: on a
+  healthy collection, with the default model, "Dame lista" and "Mostrame
+  todos mis discos" answer "no tenés discos" every time, and the app's own
+  suggestion "¿Cuántos discos tengo?" half the time. The chat cannot ask for
+  the whole collection, so it asks for a folder that does not exist.
 - **The app proposed wrong records with full confidence.** A clearly printed
   title and catalog number produced a country CD; the label of the same
   record produced a digital file by another artist, with the line "Coincide
@@ -59,10 +63,12 @@ collection, whatever earlier answers in the same conversation said.
 person, in the first minutes. The header beside it showed the true number.
 Nothing else in the app matters if its answers cannot be believed.
 
-**Independent Test**: With an empty local copy and four pending records, ask
-the count: the answer mentions the four pending records and does not say the
-collection is empty. Sync, ask again in the same conversation: the answer
-gives the synced count.
+**Independent Test**: On a collection with records, ask "¿Cuántos discos
+tengo?", "Dame lista" and "Mostrame todos mis discos" in fresh conversations:
+each answer gives the true count or shows the records. With an empty local
+copy and four pending records, ask the count: the answer mentions the four
+pending records and does not say the collection is empty. Sync, ask again in
+the same conversation: the answer gives the synced count.
 
 **Acceptance Scenarios**:
 
@@ -81,6 +87,13 @@ gives the synced count.
 5. **Given** a non-empty local copy with pending records, **When** the person
    asks for the count, **Then** the answer gives the synced count and mentions
    the pending ones once.
+6. **Given** a local copy with records, **When** the person asks for all of
+   them without naming any condition ("dame lista", "mostrame todos mis
+   discos"), **Then** the answer shows the records (up to the usual limit,
+   saying how many there are in total) and never says there are none.
+7. **Given** a local copy with records, **When** the person asks about "all
+   folders", "the whole collection" or similar, **Then** that is understood
+   as every record, not as a folder by that name.
 
 ---
 
@@ -347,7 +360,18 @@ longer offers the move.
   conversation MUST NOT be reused for a later question once the local copy
   has changed.
 - **FR-004**: The rule that stops the chat from repeating an identical lookup
-  MUST apply within one answer only.
+  MUST apply within one answer only. (A precaution: the reproduction did not
+  show this rule causing a wrong answer.)
+- **FR-004a**: A request for the collection with no condition MUST return
+  every record (subject to the usual list limit, with the true total), and a
+  count of the whole collection MUST be obtainable from any lookup the chat
+  can use for listing. Asking with no condition MUST never yield "no
+  records" on a collection that has records.
+- **FR-004b**: Words that mean "everything" where a folder is expected —
+  "all", "todas", the name of Discogs' catch-all folder — MUST be understood
+  as every record. A folder name that does not exist MUST be reported as an
+  unknown folder, with the folders that do exist, never as an empty
+  collection.
 - **FR-005**: A record count stated by the chat MUST match the header's count
   for the same moment, or the answer MUST name the difference.
 - **FR-006**: The fix for FR-001 to FR-005 MUST NOT rely on the model's
@@ -472,6 +496,10 @@ longer offers the move.
   pending records and none says the collection is empty.
 - **SC-002**: After a sync, the first question in the same conversation gets
   the synced count, in 10 out of 10 runs against the live model.
+- **SC-002a**: On a collection with records, "¿Cuántos discos tengo?", "Dame
+  lista" and "Mostrame todos mis discos" are each answered correctly in 10
+  out of 10 fresh conversations against the default model (measured before
+  this feature: 2 of 4, 0 of 4 and 0 of 4).
 - **SC-003**: For the tester's cases S1 and S2, replayed from recorded search
   results, the app presents no suggestion that contradicts the title read:
   0 confident wrong suggestions out of the replayed cases.
@@ -518,6 +546,9 @@ longer offers the move.
 - **The tabbed page** is not edited; it shows whatever the shared search
   returns. Its own wording for a missing suggestion is whatever it shows today
   for "no candidates".
+- **The chat failure was measured with the default model.** The owner runs
+  a different model and did not meet it in 030's validation; a new person
+  gets the default. The success criteria are measured on the default.
 - **Local mode, one user**, as in 030. Nothing here depends on sign-in,
   hosting or per-user Discogs connections.
 - **The 429 back-off that never escalates** (recorded in 029, seen again in

@@ -23,7 +23,31 @@ five, including creating the folder.
 | # | Observed | Cause |
 |---|---|---|
 | C1 | Header "4 discos · 4 sin sincronizar"; "¿Cuántos discos tengo?" → "Tienes 0 discos en tu colección". Repeated for every question. | **Confirmed.** With zero records in the local copy every chat tool answers "empty collection" and stops, before the "out of date" warning is attached — the records added by scanning are never mentioned. |
-| C2 | After a sync, header "7 discos · al día hace 3 min"; four questions in a row still answered "no hay discos en tu colección". | **Inferred.** The conversation keeps the earlier tool results, and the standing instructions say never to call the same tool twice with the same arguments — a rule written to stop loops inside one answer, but not limited to one. The model most likely reuses the pre-sync result. Could not be reproduced without the model. |
+| C2 | After a sync, header "7 discos · al día hace 3 min"; four questions in a row still answered "no hay discos en tu colección". | **Confirmed** with the live model (default model, 2026-12-25; see below). The chat has no way to ask for the whole collection: the listing tool returns zero records when it is given no criterion, and the model, needing one, invents a folder ("all", "*", "none", "lista", "mis discos") that matches nothing. It then reports the zero as "no tenés discos". |
+
+### C2 reproduced (2026-12-25)
+
+Fake Discogs account, real model, the app's own chat route.
+
+- **The tester's sequence** (empty collection → questions → sync brings five
+  records → same questions): after the sync the model *did* look again, and
+  the lookup returned zero. Two of three runs answered "0 discos" on the first
+  question after the sync.
+- **A healthy five-record collection, a fresh conversation each time, no
+  sync involved**:
+
+  | Question | Correct |
+  |---|---|
+  | "¿Cuántos discos tengo?" (one of the app's own suggestions) | 2 of 4 |
+  | "Dame lista" | 0 of 4 |
+  | "Mostrame todos mis discos" | 0 of 4 |
+
+  The count is right only when the model happens to pick the status lookup
+  instead of the listing one.
+
+So C2 is not specific to an empty collection or to a sync. An earlier reading
+of this case — that the model reused results from before the sync — is not
+what the reproduction showed and is withdrawn.
 
 ## Scan — identification
 

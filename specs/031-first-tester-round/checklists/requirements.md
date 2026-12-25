@@ -32,9 +32,11 @@
 ## Notes
 
 - The evidence behind every story is in `tester-feedback.md`, with each cause
-  marked confirmed, read from the screen, or inferred. Only C1 was reproduced
-  against the code. C2 and the search-side cases are inferred; the spec says
-  so and makes their requirements conditional on the planning replay
+  marked confirmed, read from the screen, or inferred. C1 was reproduced
+  against the code and C2 against the live model (2026-12-25); the
+  reproduction replaced the first, inferred reading of C2 and added FR-004a,
+  FR-004b and SC-002a. The search-side cases are still inferred; the spec
+  says so and makes their requirements conditional on the planning replay
   (Assumptions, "Search-side decisions need real results").
 - No [NEEDS CLARIFICATION] markers. Four scope choices were made as recorded
   assumptions, for the owner to confirm or change:
