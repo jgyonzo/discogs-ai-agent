@@ -33,6 +33,15 @@ doing: what it read, why a reading failed, what it wants to be shown. The
 tester wrote a record's details by hand, photographed the note, was told the
 record was not found, and concluded the handwriting had not been read. It had.
 
+The cases were replayed on 2026-12-25 against the live Discogs search and
+the default reading model (results in `tester-feedback.md`). With a perfect
+reading the search finds every one of the tester's records. What breaks it is
+a reading that is slightly off — a catalog number with one wrong letter, a
+name with one wrong letter — combined with a search that accepts the first
+thing a catalog lookup returns and gives up when an exact lookup returns
+nothing. In every failing run the title had been read correctly and was never
+used.
+
 This feature fixes those. It does not add ways in (barcode mode, QR codes);
 those are a separate feature.
 
@@ -207,6 +216,47 @@ were read; "Escribir artista y título" opens with them already in the field.
 
 ---
 
+### User Story 4b - One wrong letter does not end the search (Priority: P2)
+
+A person photographs a record, or a note with its details, and one of the
+values is read slightly wrong. Instead of "no lo encontré", the app looks
+again with less: the title alone, the title with the label, the artist alone.
+What it finds that way is shown as a short list of possibilities to choose
+from — not as its suggestion — together with what it read.
+
+**Why this priority**: Replayed, the tester's handwritten note and shop
+sticker each failed on a single letter while the artist or the title had been
+read correctly; searching by that one value returns the record. It ranks
+below US2 because nothing wrong is added to the collection: the person is
+only left without an answer.
+
+**Independent Test**: With a reading whose artist is one letter off and whose
+title and label are right (the tester's sticker), the scan ends with a list
+that contains the right record, presented as possibilities.
+
+**Acceptance Scenarios**:
+
+1. **Given** a reading with artist and title where the exact search finds
+   nothing, **When** the scan continues, **Then** the app searches with the
+   title alone, with the title and the label, and with the artist alone, and
+   shows what those find.
+2. **Given** results found that way, **When** the card is shown, **Then**
+   they are a list to choose from under a plain heading saying the exact
+   record was not found, no result is pre-selected for a one-tap add, and the
+   values read are shown (US4).
+3. **Given** results found that way that agree with every value read except
+   one, **When** the list is ordered, **Then** those come first.
+4. **Given** the looser searches also find nothing, **When** the card is
+   shown, **Then** it is the "¿Cómo lo buscamos?" card with what was read.
+5. **Given** a name typed by the person that finds nothing, **When** the
+   search continues, **Then** the same looser searches are tried on its
+   words, and the outcome is shown the same way.
+6. **Given** any scan, **When** looser searches are used, **Then** their
+   number is bounded and the person is not kept waiting noticeably longer
+   than a scan that fails today.
+
+---
+
 ### User Story 5 - A failed reading says why, once, and is recorded (Priority: P2)
 
 When the app cannot read a photo, the person sees one card that tells them
@@ -294,7 +344,9 @@ longer offers the move.
 1. **Given** search results that include other pressings of the suggestion's
    master and releases of other masters, **When** the list is opened,
    **Then** the other pressings are shown as editions and the rest, if shown
-   at all, under a separate plain heading.
+   at all, under a separate plain heading. (The tester's case is S4: eight
+   different records of one label listed as "Otras ediciones". Releases of
+   the same master on other labels are editions and stay in the list.)
 2. **Given** a list row, **When** it is marked as matching the photo,
    **Then** the mark means the same as on the match card (US2), not merely
    that it came from the same search.
@@ -425,6 +477,27 @@ longer offers the move.
   be shortened or omitted.
 - **FR-021**: No internal term or field name is shown (030's rule).
 
+**Looser searches (US4b)**
+
+- **FR-021a**: When every exact way of searching finds nothing, or everything
+  it found was discarded by FR-007, and a title or an artist was read, the
+  app MUST search again with fewer values — at least the title alone, the
+  title with the label, and the artist alone — before reporting that nothing
+  was found.
+- **FR-021b**: Results of a looser search MUST be presented as possibilities
+  to choose from, never as the suggestion, with no result pre-selected for a
+  one-tap add.
+- **FR-021c**: Among those results, the ones that agree with more of what was
+  read MUST come first.
+- **FR-021d**: The same looser searches MUST apply to a name the person
+  typed.
+- **FR-021e**: The number of additional searches per scan MUST be bounded and
+  settings-sourced, and each one counts against the shared Discogs budget
+  like any other request.
+- **FR-021f**: A label value MUST NOT narrow a catalog search when it is not
+  confirmed as a label by the results; a catalog search that finds nothing
+  with the label MUST be tried without it.
+
 **Reading failures (US5)**
 
 - **FR-022**: A failed reading MUST produce exactly one card in the thread.
@@ -470,8 +543,10 @@ longer offers the move.
   to every surface that uses the search (the new app, the tabbed page, the
   eval), from one shared place.
 - **FR-037**: The tester's cases in `tester-feedback.md` that this feature
-  addresses (C1, C2, S1–S4, S8, R1, R2, I1, I3) MUST each be covered by an
-  automated test built from a recorded or reconstructed input.
+  addresses (C1, C2, S1–S4, S8–S10, R1, R2, I1, I3) MUST each be covered by
+  an automated test built from a recorded input: the readings and the Discogs
+  results captured in the 2026-12-25 replay, as text. The tester's images are
+  not added to the repository.
 
 ### Key Entities
 
@@ -504,6 +579,11 @@ longer offers the move.
   results, the app presents no suggestion that contradicts the title read:
   0 confident wrong suggestions out of the replayed cases.
 - **SC-004**: For case S3, the suggestion is the vinyl release.
+- **SC-004a**: On the five frames of the 2026-12-25 replay, three runs each
+  with the default reading model: no run presents a wrong record as the
+  suggestion (measured before: 6 of 15), and the right record is the
+  suggestion or in the offered list in at least 12 of 15 runs (measured
+  before: 3 of 15).
 - **SC-005**: Replaying the owner's most recent identification eval through
   the changed search loses no previously correct identification because of
   this feature (0 hit-to-miss changes attributable to it), and the count of
@@ -525,18 +605,17 @@ longer offers the move.
   choosing the destination folder before a session (roadmap D5 makes the scan
   folder editable); preferring regular pressings over test pressings, white
   labels or unofficial releases (S6 — one case, and a person may well own the
-  test pressing); making the name search tolerant of typing mistakes (S9 —
-  to be decided on real Discogs results, see below); the reading model and
-  its instructions.
-- **Search-side decisions need real results.** Whether Discogs holds the
-  tester's records at all, and what each search returned, is not known: the
-  tester's session records were not available. Planning replays the cases
-  against the live Discogs search, from the text visible in the recordings.
-  If that shows a different cause for a case, the case's requirement is
-  revised before implementation.
-- **The typing-mistake case (S9)** is expected to be addressed by US4: the
-  name field starts from what was read, so the person edits rather than
-  retypes. Tolerant search stays out unless the replay shows it is needed.
+  test pressing); correcting spelling by similarity (fuzzy matching) — the
+  looser searches of US4b use fewer values, they do not guess at spellings;
+  the reading model and its instructions.
+- **The search-side requirements rest on the 2026-12-25 replay**, not on the
+  tester's session records, which were not available. The replay used frames
+  cut from the recordings, which are lower resolution than the original
+  photos; the readings it produced reproduced two of the tester's wrong
+  suggestions exactly, which is the basis for treating it as representative.
+- **Looser searches were out of scope in the first draft** and came in after
+  the replay showed two cases (S8, S10) failing on one letter with a correct
+  artist or title available.
 - **The reading failures (R1) are not diagnosed by this feature**, only made
   diagnosable. Their cause is unknown.
 - **Changing suggestions changes the eval's numbers.** That is intended and

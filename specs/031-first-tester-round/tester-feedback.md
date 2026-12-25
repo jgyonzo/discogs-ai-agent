@@ -59,12 +59,65 @@ what the reproduction showed and is withdrawn.
 | S4 | A label's generic house sleeve (only the label's name and logo) | Suggested one release of that label as "Creo que es esta edición · Coincide el sello de tu foto"; "Otras ediciones (8)" listed eight other records of the label | **Read from the screen.** A label-only match is presented with the same confidence as a catalog match, and other search results are presented as editions. |
 | S5 | Back cover of a CD compilation | Suggested an unofficial CD of an unrelated artist; the tester tapped "No es este" | **Read from the screen.** Not analysed further. |
 | S6 | A label reading two artist names and the series name | Suggested the test pressing rather than the regular release | **Read from the screen.** |
-| S7 | A white label with a sticker carrying the catalog number | Correct record; "Otras ediciones" mixed its real editions with unrelated releases, all but two marked "coincide con tu foto" | **Read from the screen.** |
+| S7 | A white label with a sticker carrying the catalog number | Correct record. "Otras ediciones" listed releases on other labels | **Replayed: not a defect.** They are versions of the same master on Discogs. The first reading of this case was wrong. |
 | S8 | Handwritten note: artist, title, label, catalog number, year | "Leí la foto pero no encontré el disco en Discogs" | **Read from the screen.** The note was read; the search found nothing. The card did not show what had been read, and the tester concluded the handwriting had not been interpreted at all. |
 | S9 | The same record typed by hand; the phone's autocorrect changed one word of the title | "Busqué por nombre pero no encontré el disco en Discogs" | **Inferred.** The name search needs every word to match. |
 | S10 | A record shop's printed sticker: artist, title, year, label | "Leí la foto pero no encontré" | Same as S8. |
 | S11 | A sticker with a QR code | "No pude reconocer este disco" | The app does not decode QR codes. |
 | S12 | A white label with almost no text (twice); a label side that is only a drawing | "No pude reconocer este disco" | Expected. |
+
+## Scan — replayed on 2026-12-25
+
+Two replays, both against the live Discogs search, read-only, with a test
+account.
+
+**1. The search alone, given what is legible in the recordings** (typed by
+hand, so the reading is perfect):
+
+| Case | Result |
+|---|---|
+| S1, catalog "UAR 020" | The right record is first and second (two pressings). |
+| S2, catalog read as "VAR 020" | "Sam Ball – Lip Service · Var 020 · File, WAV" first — exactly what the tester saw. |
+| S3 | Three digital releases first, the vinyl fourth — exactly what the tester saw. |
+| S8, the handwritten note | Found, by artist and title. |
+| S10, the shop sticker | Found, by artist and title. |
+| S9, the typed name with one word mangled | Nothing. The artist alone returns the record third. |
+| Title alone, "Detroit On The Move Vol. 2" | The right record is first and second. |
+
+So with a perfect reading the search finds every one of these records. The
+failures come from the reading being slightly off, and from the search having
+no tolerance for that.
+
+**2. The whole pipeline on frames cut from the recordings** (real reading
+with the default model, three runs each; the frames are lower resolution than
+the original photos):
+
+| Frame | What was read | What was suggested |
+|---|---|---|
+| S1 back sleeve | Title right 3 of 3. Catalog split into label "UAR" + number "020" (2 runs) or label "UAR" + "UAR 020" (1 run) | A Chinese-language LP (2 runs); the country CD the tester saw, "UARCD 1020" (1 run). Wrong 3 of 3. |
+| S2 label | Title right 3 of 3. Catalog read "URR 020" | "Code-20 – Progressiv Attack · URR 020". Wrong 3 of 3, each with an exact catalog match. |
+| S3 front | Artist and title right 3 of 3; label and catalog vary | Digital release (1 run); the vinyl (2 runs — only because a misread label made the catalog search fail). |
+| S8 note | Artist right 3 of 3; title "Da Kingpe D'mazda" in 2 runs (one letter) | Nothing in 2 runs; the right record in 1. |
+| S10 sticker | Artist "Pavel Iuding" 3 of 3 (one letter); title and label right | Nothing, 3 of 3. |
+
+Over the 15 runs: a confident wrong record 6 times, a wrong edition once,
+nothing 5 times, the right record 3 times.
+
+What the replays establish:
+
+- **The title was read correctly in every failing run and never used.** A
+  catalog search that returns anything ends the search, whatever the title
+  says.
+- **One wrong letter in one value ends the search.** Each way of searching
+  needs all of its values to match exactly; nothing is tried with fewer.
+- **A label value that is really a fragment of the catalog number** narrows
+  the catalog search onto unrelated releases (S1).
+- **Digital releases come first** when they share the catalog number (S3).
+- A side observation on the open question from 029: the first authenticated
+  request made with a brand-new token reported 51 of 60 requests already used
+  in the window. That fits a limit counted per source address, shared with
+  whatever else leaves from the same address. It is one observation, not a
+  test.
 
 ## Scan — reading failures
 
@@ -88,7 +141,8 @@ what the reproduction showed and is withdrawn.
 - For a photo, tell the person what to photograph: the label first, the cover
   second — covers of different pressings look alike, labels do not.
 - Read shop stickers when the record itself is a white label.
-- Read handwriting (see S8: it was read; the search is what failed).
+- Read handwriting (see S8 and the replay: it was read, with one letter
+  wrong in two runs of three, and that one letter was enough to find nothing).
 - The tester believed the app compares the photo with the pictures Discogs
   has. It does not; it reads text. The app never says so.
 - A photo taken at an angle was not recognised (not in the recordings).

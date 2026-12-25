@@ -35,13 +35,15 @@
   marked confirmed, read from the screen, or inferred. C1 was reproduced
   against the code and C2 against the live model (2026-12-25); the
   reproduction replaced the first, inferred reading of C2 and added FR-004a,
-  FR-004b and SC-002a. The search-side cases are still inferred; the spec
-  says so and makes their requirements conditional on the planning replay
-  (Assumptions, "Search-side decisions need real results").
+  FR-004b and SC-002a. The search-side cases were replayed the same day
+  against live Discogs, with and without the real reading model; that
+  confirmed S1–S3, corrected S7 (not a defect), and brought looser searches
+  into scope (US4b, FR-021a–f, SC-004a).
 - No [NEEDS CLARIFICATION] markers. Four scope choices were made as recorded
   assumptions, for the owner to confirm or change:
   1. Barcode-only entry and QR decoding are out, as a separate feature.
-  2. Tolerant name search is out unless the replay shows US4 is not enough.
+  2. Looser searches (fewer values) are in, after the replay; spelling
+     correction by similarity stays out.
   3. Regular pressing over test pressing / white label / unofficial is out
      (one case; a person may own the unusual pressing).
   4. The 429 back-off fix is out.
