@@ -13,6 +13,7 @@ from typing import Any
 from fastapi import Depends, FastAPI
 
 from collection_agent.api.chat.extras import ThreadExtras
+from collection_agent.api.chat.facts import facts_line
 from collection_agent.api.chat.from_scans import (
     build_plan,
     resolve_destination,
@@ -96,8 +97,24 @@ def mount_chat(
     scan_folder_id: int,
     client_factory: Callable[[], Any],
     capabilities: CapabilityProvider,
+    collection_facts: Callable[[], Any] | None = None,
 ) -> None:
+    """`collection_facts` returns the platform's collection state — the
+    one the header shows; the composition root hands it in."""
     gate = [Depends(require_section("chat", capabilities))]
+
+    def _turn_reminder(text: str) -> str:
+        # order matters: the language rule must be the request's last words
+        parts = [STRUCTURED_REMINDER]
+        if collection_facts is not None:
+            try:
+                facts = facts_line(collection_facts())
+            except Exception:  # the facts are a help, never a reason to fail a turn
+                facts = ""
+            if facts:
+                parts.append(facts)
+        parts.append(language_rule(text))
+        return "\n\n".join(parts)
 
     def _busy():
         return error_response(
@@ -113,7 +130,7 @@ def mount_chat(
         try:
             result = web_chat.run_turn(
                 text,
-                turn_reminder=f"{STRUCTURED_REMINDER}\n\n{language_rule(text)}",
+                turn_reminder=_turn_reminder(text),
             )
         except ChatBusyError:
             return error_response(

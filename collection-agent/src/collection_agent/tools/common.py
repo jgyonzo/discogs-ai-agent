@@ -38,6 +38,24 @@ def load_for_serving(store: SnapshotStore) -> ServeContext:
                 "Discogs and takes minutes.",
             },
         )
+    if (
+        snap.meta.instance_count == 0 or not snap.records
+    ) and snap.meta.completeness == Completeness.STALE:
+        # 031 (agent-tools delta 21): empty when it was synced, changed
+        # since — reporting "empty" would deny records the user just added
+        return ServeContext(
+            snapshot=snap,
+            blocked={
+                "error": "pending_only",
+                "detail": "The synced copy of the collection holds 0 records, "
+                "but the collection changed after it was taken: records were "
+                "added (for example by scanning) and are not in the synced "
+                "copy yet. Do NOT say the collection is empty. Say that the "
+                "records added since the last sync cannot be listed or "
+                "analyzed until the collection is synced again, and offer to "
+                "sync (start_sync).",
+            },
+        )
     if snap.meta.instance_count == 0 or not snap.records:
         return ServeContext(
             snapshot=snap,

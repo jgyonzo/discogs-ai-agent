@@ -23,6 +23,7 @@ from collection_agent.api.platform.capabilities import (
     install_gate,
 )
 from collection_agent.api.platform.routes import mount_platform
+from collection_agent.api.platform.status import collection_state
 from collection_agent.api.scan.routes import mount_scan
 from collection_agent.api.static import mount_web_app
 from collection_agent.scan.session import ScanSession
@@ -75,6 +76,10 @@ def mount_sectioned_api(
         scan_folder_id=scan_folder_id,
         client_factory=client_factory,
         capabilities=provider,
+        # 031: the header's status, said to the model on every turn
+        collection_facts=lambda: collection_state(
+            store, scan_session, sync_runner.status().state
+        ),
     )
     mount_collection(
         app,

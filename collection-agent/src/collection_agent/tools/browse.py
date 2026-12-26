@@ -45,7 +45,10 @@ class FilterCriterion(BaseModel):
 
 class FilterArgs(BaseModel):
     criteria: list[FilterCriterion] = Field(
-        description="Criteria to AND together, e.g. genre=House AND decade=1990s."
+        default_factory=list,
+        description="Criteria to AND together, e.g. genre=House AND decade=1990s. "
+        "Leave EMPTY to list the whole collection ('all my records', 'dame "
+        "lista', 'cuántos tengo'): never invent a folder or a value for that.",
     )
     limit: int | None = Field(
         default=None, ge=1, le=200,
@@ -65,6 +68,33 @@ class FilterArgs(BaseModel):
 
 def _folder_names(snapshot: Snapshot) -> dict[int, str]:
     return {f.folder_id: f.name for f in snapshot.folders}
+
+
+# 031 (agent-tools delta 20): what the model sends as a "folder" when the
+# user asked for everything. Not folders — the criterion is dropped.
+EVERYTHING_WORDS = frozenset({
+    "all", "all folders", "all records", "any", "everything", "*",
+    "todas", "todos", "todo", "toda", "todas las carpetas", "cualquiera",
+    "general",
+})
+#: Discogs' catch-all folder: every record is "in" it, none is filed there
+CATCH_ALL_FOLDER_ID = 0
+
+
+def _resolve_folder(snapshot: Snapshot, value: Any) -> tuple[str, Any]:
+    """What a folder criterion's value refers to: ("everything", None) |
+    ("folder", "<id>") | ("unknown", value). A folder is named by its id
+    or, as people do, by its name."""
+    text = "" if value is None else str(value).strip()
+    key = text.casefold()
+    if not key or key in EVERYTHING_WORDS:
+        return "everything", None
+    for folder in snapshot.folders:
+        if key in (str(folder.folder_id), folder.name.strip().casefold()):
+            if folder.folder_id == CATCH_ALL_FOLDER_ID:
+                return "everything", None
+            return "folder", str(folder.folder_id)
+    return "unknown", value
 
 
 # attributes every listing entry already carries — never duplicated as extras
@@ -239,6 +269,7 @@ def make_browse_tools(
         applied: list[dict[str, Any]] = []
         unsupported: list[dict[str, Any]] = []
         resolved: list[tuple[Any, str, Any]] = []
+        notes: list[str] = []
         for crit in args.criteria:
             spec = registry.resolve(crit.attribute)
             if spec is None:
@@ -258,7 +289,41 @@ def make_browse_tools(
                      f"for {spec.kind}; valid ops: {list(spec.ops)}"}
                 )
                 continue
-            resolved.append((spec, op, crit.value))
+            value = crit.value
+            if spec.name == "folder" and op in ("eq", "in"):
+                # 031 (delta 20): "all" is not a folder, and a folder that
+                # does not exist is not an empty collection
+                asked = value if isinstance(value, list) else [value]
+                outcomes = [_resolve_folder(ctx.snapshot, v) for v in asked]
+                unknown = [v for kind, v in outcomes if kind == "unknown"]
+                if any(kind == "everything" for kind, _ in outcomes):
+                    notes.append(
+                        f"folder {crit.value!r} was read as the whole "
+                        "collection — no folder filter was applied"
+                    )
+                    continue
+                if unknown:
+                    return with_warnings(ctx, {
+                        "criteria_applied": [],
+                        "unsupported_criteria": [],
+                        "matches": [],
+                        "count": 0,
+                        "truncated": False,
+                        "unknown_folder": True,
+                        "folders": [
+                            f.name for f in ctx.snapshot.folders
+                            if f.folder_id != CATCH_ALL_FOLDER_ID
+                        ],
+                        "note": f"there is no folder named {unknown[0]!r} — "
+                        "this says NOTHING about how many records the "
+                        "collection has. If the user asked for all their "
+                        "records, call filter_records again with NO criteria. "
+                        "Otherwise say the folder does not exist and name the "
+                        "folders that do.",
+                    })
+                ids = [fid for _, fid in outcomes]
+                value = ids if op == "in" else ids[0]
+            resolved.append((spec, op, value))
             applied.append({"attribute": spec.name, "op": op, "value": crit.value})
 
         # listing extras: user-requested attributes, plus criterion attributes
@@ -279,7 +344,7 @@ def make_browse_tools(
                 extras.setdefault(spec.name, spec)
         extra_specs = list(extras.values())
 
-        if not resolved:
+        if not resolved and unsupported:
             return with_warnings(ctx, {
                 "criteria_applied": [],
                 "unsupported_criteria": unsupported,
@@ -287,12 +352,17 @@ def make_browse_tools(
                 "count": 0,
                 "truncated": False,
                 "note": "no evaluable criteria — tell the user which parts were "
-                "not applicable and what attributes exist" if unsupported else
-                "no criteria given",
+                "not applicable and what attributes exist",
             })
 
         records = ctx.snapshot.records
-        notes: list[str] = []
+        if not resolved:
+            # 031 (delta 19): no criteria = the whole collection. It used
+            # to answer zero, and "how many records do I have" came out 0.
+            notes.append(
+                "no criteria: this is the whole collection — count is its "
+                "total number of records"
+            )
         try:
             tests = _build_tests(resolved, applied, records, notes, registry)
             matched = [rec for rec in records if all(test(rec) for _, test in tests)]
@@ -361,6 +431,8 @@ def make_browse_tools(
             name="filter_records",
             description="List the records matching AND-combined attribute criteria "
             "(genre, decade, label, country, artist, format, rating, scarcity, …). "
+            "With NO criteria it lists the whole collection and count is the "
+            "total number of records. "
             "Entries carry artist/title/year/country/link by default; pass "
             "'include' for extra attributes the user asks to see (format, folder, "
             "…). Returns count, truncation, and names any criteria it could not "
