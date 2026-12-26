@@ -148,6 +148,13 @@ class Candidate(BaseModel):
     # only for model additivity. master_page_url is non-None iff master_id.
     release_page_url: str | None = None
     master_page_url: str | None = None
+    # 031 (contracts/scan-matching.md): computed by the server next to the
+    # verbatim fields. `agrees`: a barcode, a title, an artist or a track
+    # read from the photo fits this release; `unverified`: nothing that was
+    # read could confirm it — the person should check before adding.
+    agreement: Literal["agrees", "unverified"] = "unverified"
+    # the release exists only as files
+    digital_only: bool = False
     duplicate: DuplicateStatus
 
 
@@ -168,6 +175,10 @@ class ScanCycleOutcome(BaseModel):
     # FR-021 (addendum 1): compact extracted evidence values (photo) or
     # {"q": ...} (manual search); never the image
     evidence: dict[str, object] | None = None
+    # 031 (amendment-022-scan-journal-2 §2): how the match was reached —
+    # what each search returned, what was dropped and why, requests spent.
+    # Absent on lines written before 031 and on scans that never searched.
+    search: dict[str, object] | None = None
 
 
 # -- API wire models (contracts/scan-api.md) ---------------------------------
@@ -185,6 +196,11 @@ class ScanResponse(BaseModel):
     candidates: list[Candidate] = Field(default_factory=list)
     more_matches: bool = False
     message: str | None = None
+    # 031 (amendment-scan-api §3): releases to choose from when no
+    # suggestion could be made — never a suggestion, never pre-selected.
+    # Non-empty only when `candidates` is empty.
+    possibilities: list[Candidate] = Field(default_factory=list)
+    possibilities_kind: Literal["looser_search", "label_only"] | None = None
 
 
 class VersionsResponse(BaseModel):

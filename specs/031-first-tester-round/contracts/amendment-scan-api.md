@@ -66,7 +66,7 @@ are reported as before.
 
 | Variable | Default |
 |---|---|
-| `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` | 7 |
+| `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` | 8 |
 | `COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX` | 1 |
 
 ## 7. The tabbed page

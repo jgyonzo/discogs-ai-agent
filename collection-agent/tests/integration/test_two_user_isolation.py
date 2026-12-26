@@ -18,7 +18,9 @@ from tests.fixtures.tenancy import ALICE, BOB, USERNAMES, make_two_users
 
 ALICE_RELEASES = {101, 102, 103, 104}
 BOB_RELEASES = {201, 202, 203}
-EVIDENCE = json.dumps({"artist": "Some Artist", "title": "Some Title"})
+# 031: the reading names the record the fixtures return (it used to name
+# another one, which no longer counts as a match)
+EVIDENCE = json.dumps({"artist": "Test Artist", "title": "Test Record"})
 
 
 def _sync(users, user) -> SnapshotStore:
@@ -99,10 +101,10 @@ def test_interleaved_scans_and_adds_stay_in_their_owners_files(settings, tmp_pat
         settings, tmp_path, vision={ALICE: [EVIDENCE], BOB: [EVIDENCE]}
     )
     users.fakes[ALICE].search_responses["artist_title"] = payloads.search_page(
-        [payloads.search_result(301, title="Alice Find")]
+        [payloads.search_result(301, title="Test Artist - Test Record (Alice Find)")]
     )
     users.fakes[BOB].search_responses["artist_title"] = payloads.search_page(
-        [payloads.search_result(401, title="Bob Find")]
+        [payloads.search_result(401, title="Test Artist - Test Record (Bob Find)")]
     )
     alice_store, bob_store = _sync(users, ALICE), _sync(users, BOB)
     alice, bob = users.client(ALICE), users.client(BOB)

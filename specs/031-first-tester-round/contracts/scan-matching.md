@@ -11,37 +11,38 @@ of `candidates[0]`.
 
 One function, used for every comparison in this contract:
 
-1. Unicode compatibility decomposition; combining marks and non-ASCII
-   characters dropped.
+1. Unicode compatibility decomposition; combining marks dropped (accents).
+   Letters of every script are kept.
 2. Case-folded.
-3. Discogs artist disambiguation removed: `(n)` and `*`.
-4. Every run of characters other than letters and digits becomes one space.
-5. Split into tokens.
-6. For title and artist comparisons, format words are dropped: `ep`, `lp`,
-   `12`, `7`, `10`, `inch`, `vinyl`, `single`, `album`.
+3. Record sizes written as a format marker are removed: `12"`, `12”`,
+   `7 inch`, `10″`. A bare number ("Vol. 12", "7 Seconds") is kept.
+4. Discogs artist disambiguation removed: `(n)` and `*`.
+5. Every run of characters other than letters and digits becomes one space.
+6. Split into tokens; `ep` and `lp` are dropped unless nothing else would
+   remain.
 
 A search result's `title` is split on the first `" - "`: the left part is its
-artist, the right part its title; with no separator the whole is the title.
+artist, the right part its title; with no separator the whole is the title
+and the result has no artist to compare.
 
 ## §2 Comparing two values
 
 | Condition, in this order | Result |
 |---|---|
-| The value read has no tokens | unclear |
-| The result's value has no tokens (for example another script) | contradicts |
-| Both have numeric tokens and the sets differ | contradicts |
+| Either value has no tokens | unclear |
+| Both have numeric tokens and share none | contradicts |
 | One token set contains the other | agrees |
 | Similarity of the token strings ≥ 0.80 | agrees |
 | Similarity < 0.50 and token overlap (intersection ÷ union) < 0.34 | contradicts |
 | Otherwise | unclear |
 
 Similarity is the standard library's sequence-matching ratio. The three
-thresholds and the format-word list are constants of the matching module.
+thresholds are constants of the matching module.
 
 An artist that normalizes to `various`, `various artists` or `va`, on either
 side, is never compared: the artist comparison is unclear.
 
-Examples that the implementation MUST satisfy:
+Examples that the implementation MUST satisfy (each is a test row):
 
 | Read | Result's value | Result |
 |---|---|---|
@@ -54,7 +55,8 @@ Examples that the implementation MUST satisfy:
 | "Breakout" | "Was Ist Das" | contradicts |
 | "Days Gone By" | a title in Cyrillic or Chinese characters | contradicts |
 | "Pavel Iuding" (artist) | "Pavel Iudin" | agrees |
-| "Various Artists" (artist) | "Jerry Hanlon" | unclear |
+| "Smoke Vol. 2" | "Smoke Vol. 2 (2019 Remaster)" | agrees |
+| "Marc Houle Breakout" | "Breakout 12”" | agrees |
 
 ## §3 Verdict for one search result
 
@@ -62,98 +64,139 @@ Examples that the implementation MUST satisfy:
 |---|---|---|
 | The result came from the barcode search | agrees | 9 |
 | The title contradicts and the artist does not agree | contradicts | — |
-| No title was read and the artist contradicts | contradicts | — |
 | Otherwise | agrees if points > 0, else unverified | title agrees 2 + artist agrees 1 |
 
-The label is not part of the verdict.
+**Only a title can make a result a different record.** The label is not part
+of the verdict, and an artist alone never rules a result out: the reading
+puts the label, or one track's artist, in that field often enough. An
+agreeing artist keeps a result whose title differs — on a 12" the "title"
+read is often a track.
 
-Two rules specific to the catalog search:
+**Partial catalog hit.** On a catalog search, a result whose catalog number
+is not an exact match (024's normalized equality) and whose points are 0 is
+kept but marked partial: it is never the suggestion (§6).
 
-- **Partial hits.** A result whose catalog number is not an exact match
-  (024's normalized equality) and whose points are 0 is discarded.
-- **Track-list check.** Before an **exact** catalog match is discarded as
-  contradicting, the release is fetched and each of the title and the tracks
-  read from the photo is compared (§2) with each title in its track list. If
-  any agrees, the verdict is agrees with 2 points and basis `tracks`. At most
-  `COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX` releases are fetched per scan;
-  beyond that the result is discarded.
+**Track-list check.** When no result of a search agrees yet, a contradicted
+result is looked up before being treated as another record: its release is
+fetched and each of the title and the tracks read from the photo is compared
+(§2) with each title in its track list. If any agrees, the verdict is agrees
+with 2 points and basis `tracks`. It applies to exact catalog matches, and to
+the first contradicted result of a search built from the words read. At most
+`COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX` releases are fetched per scan;
+a verdict is shared by results with the same title or the same master, so
+sibling pressings are not fetched again. A failed fetch is no rescue and
+never a scan failure.
 
-## §4 Order of the results that are kept
+## §4 Order of the results that fit
 
 Stable sort on, in order: points, descending; exact catalog match before
 not; physical before digital-only (§5); the search's own order.
 
-`candidates[0]` is the suggestion. It is never a contradicted result.
+`candidates[0]` is the suggestion. It is never a contradicted result and
+never a partial catalog hit.
 
 ## §5 Digital-only
 
 A result is digital-only when its format list contains `File` and none of:
 `Vinyl`, `CD`, `CDr`, `Cassette`, `Shellac`, `Lathe Cut`, `Acetate`,
 `Flexi-disc`, `Box Set`, `DVD`, `SACD`, `Minidisc`, `Reel-To-Reel`. Any other
-format name counts as physical.
+format name counts as physical. A master version's single comma-joined
+format string is split on commas first.
 
 ## §6 The ladder
 
 Searches run in this order; each is one request for one page:
 
-| Rung | Sent to Discogs | Runs when |
-|---|---|---|
-| `barcode` | barcode | a barcode was read |
-| `catno` | catalog number + label | both were read |
-| `catno_no_label` | catalog number | a catalog number was read and the previous rung left nothing |
-| `artist_title` | artist + title | both were read |
-| `text` | free text of artist, title (or the lead track) | it would not repeat `artist_title`'s words |
+| Rung | Kind | Sent to Discogs | Runs when |
+|---|---|---|---|
+| `barcode` | barcode | barcode | a barcode was read |
+| `catno` | catalog | catalog number, with the label if one was read | a catalog number was read |
+| `catno_no_label` | catalog | catalog number | a label was read and the previous rung left nothing |
+| `artist_title` | words | artist + title | both were read |
+| `text` | words | free text: artist, title (or the lead track), label — as since 022 | any of them was read |
 
-An artist read as "Various Artists" is sent as "Various".
+An artist read as "Various Artists" is sent as "Various" and left out of the
+free text.
 
-A rung **leaves nothing** when it returns no results or every result is
-discarded under §3. The ladder then continues. The first rung that leaves
-something ends the ladder: what it left, ordered by §4 and cut to the
-candidate cap, is `candidates`.
+What happens to a rung's results depends on its kind:
 
-## §7 Looser searches
+- **barcode** — all agree.
+- **catalog** — the query did not contain the title, so results that
+  contradict it are **dropped** (after the track-list check). Results that
+  fit are ordered by §4; partial hits follow them in the search's order.
+- **words** — the query was built from the words read, so nothing Discogs
+  returned for them is dropped: results that fit are ordered by §4 and the
+  contradicted ones follow in the search's order, marked `unverified`.
 
-When the ladder ends with nothing and a title or an artist was read:
+A rung **leaves a suggestion** when at least one of its results fits (is
+neither contradicted nor a partial hit). The first rung that does ends the
+ladder; its list, cut to the candidate cap, is `candidates`. A rung that does
+not is remembered — its unconfirmed results (words) or partial hits (catalog)
+— and the ladder continues.
 
-| Rung | Sent | Runs when |
-|---|---|---|
-| `title_label` | title + label | both were read |
-| `title` | title | a title was read |
-| `artist` | artist | an artist was read and is not "Various" |
+Catalog rungs fetch the catalog depth (024); the other rungs fetch the
+candidate cap, as before 031.
 
-The first that returns anything ends the sequence. Its results are ordered by
-similarity to what was read (title weighted twice the artist), cut to the
-candidate cap, and returned as `possibilities` with kind `looser_search`.
-They are never placed in `candidates`.
+## §7 When no rung leaves a suggestion
 
-The name the person types follows the same rule: when the free-text search
-returns nothing, it is retried with fewer of its words, and what is found is
-returned as `possibilities`.
+In this order; the first that has something ends the scan, and what it has
+is returned as `possibilities` with kind `looser_search`, never in
+`candidates`:
+
+1. **What the words read found** and could not be confirmed, in the
+   search's own order.
+2. **Looser searches** — the same values, fewer at a time; the first that
+   returns anything stops:
+
+   | Rung | Sent | Runs when |
+   |---|---|---|
+   | `title_label` | title + label | both were read |
+   | `title` | title | a title was read |
+   | `artist` | artist | an artist was read and is not "Various" |
+
+   Its results are ordered by similarity to what was read (title weighted
+   twice the artist). Looser searches fetch the catalog depth so the order
+   is decided before the cap.
+3. **Partial catalog hits** no search could back up, in the search's order.
+
+Otherwise the scan found nothing.
 
 ## §8 Label only
 
 A reading that has a label and no barcode, catalog number, title, artist or
-track goes straight to one search by the label's name; its results are
-`possibilities` with kind `label_only`.
+track makes one search by the label's name; its results are `possibilities`
+with kind `label_only`.
 
 ## §9 Budget
 
-One scan makes at most `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` Discogs
-requests, track-list fetches included. When the budget is reached the scan
-returns what it has. A scan whose first search leaves a result makes exactly
-one request.
+One scan makes at most `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` Discogs requests
+(default 8), track-list fetches included. When the budget is reached the scan
+returns what it has. A scan whose first search leaves a result that agrees
+makes exactly one request.
 
 ## §10 Invariants (normative)
 
-1. No contradicted result is ever in `candidates`.
+1. `candidates[0]` is never a contradicted result nor a partial catalog hit.
+   A contradicted result is in `candidates` only behind a result that fits,
+   and only when both came from the same search built from the words read.
 2. `candidates` and `possibilities` are never both non-empty.
 3. `possibilities` are registered for adding exactly like `candidates`; the
    server never adds one without the person's tap.
-4. With a reading for which the first search leaves results that all agree,
-   the result is the pre-031 result reordered by §4 — and identical to it
-   when no result is digital-only and none has more points than another.
-5. A barcode match is never discarded.
+4. With a reading whose first search returns results that all agree, the
+   answer is the pre-031 answer reordered by §4, from one request.
+5. A barcode match is never dropped.
 6. The number of Discogs requests per scan never exceeds the budget.
 7. Every Discogs field shown to the person is still copied verbatim from the
    search result (019/022 discipline); matching reads fields, it does not
    rewrite them.
+8. Nothing Discogs returned for the words read, and no partial catalog hit,
+   is withheld from the person: it is in `candidates`, behind what fits, or
+   in `possibilities`. Only results of a catalog search that contradict the
+   title read are dropped.
+
+## §11 The eval's seam
+
+`find_candidates` returns the releases a person could pick: `candidates`
+when there are any, otherwise `possibilities`. The eval therefore measures
+whether the right record was offered. Its `rung` is the last search tried,
+which for possibilities is a looser search.

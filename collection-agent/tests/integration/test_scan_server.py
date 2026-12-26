@@ -519,9 +519,10 @@ class TestManualSearchFlow:
         body = client.get("/api/search", params={"q": "simple things"}).json()
         assert body["source"] == "manual_search"
         assert body["evidence_summary"]["kinds"] == ["text"]
+        # 031: + the list of possibilities and why they are only that
         assert set(body.keys()) == {
             "scan_id", "source", "evidence_summary", "candidates",
-            "more_matches", "message",
+            "more_matches", "message", "possibilities", "possibilities_kind",
         }
         candidate = body["candidates"][0]
         # identical candidate shape incl. the duplicate overlay (release 1
@@ -612,7 +613,11 @@ class TestReplayRound1:
         )
         body = post_photo(client).json()
         assert discogs.searches[0]["q"] == "Crosstown Rebels"
-        assert [c["release_id"] for c in body["candidates"]] == [602]
+        # 031 (FR-010): a label names hundreds of records — what it finds
+        # is a list to choose from, never the suggestion
+        assert body["candidates"] == []
+        assert [c["release_id"] for c in body["possibilities"]] == [602]
+        assert body["possibilities_kind"] == "label_only"
 
     def test_no_match_journal_carries_evidence_values(self, settings, store):
         client, _, session = make_client(
@@ -623,7 +628,8 @@ class TestReplayRound1:
             session.journal.path.read_text(encoding="utf-8").splitlines()[-1]
         )
         assert line["outcome"] == "no_match"
-        assert line["evidence_kinds"] == ["barcode", "text"]  # rungs tried
+        # rungs tried — 031: incl. the looser search by artist before giving up
+        assert line["evidence_kinds"] == ["barcode", "text", "artist"]
         assert line["evidence"]["artist"] == "dj silversurfer"
         assert line["evidence"]["barcode"] == "8182411306"
         assert line["evidence"]["label"] == "CROSSTOWNREBELS"

@@ -1,0 +1,52 @@
+# Pre-existing tests changed by 031
+
+Every test that existed before this feature and was edited, with the reason.
+No test was deleted, skipped or loosened beyond the expectation named here
+(SC-009). Tests written by this feature and later updated by it (the
+characterization files) are listed at the end.
+
+## Changed expectations — behavior this feature corrects
+
+| File · test | Before | After | Why |
+|---|---|---|---|
+| `tests/unit/test_scan_search.py` · `TestLadder::test_zero_result_rung_falls_through` | rungs `barcode, catno, artist_title` | `barcode, catno, catno_no_label, artist_title` | FR-021f: the catalog search is retried without the label |
+| `tests/unit/test_scan_search.py` · `TestLadder::test_all_rungs_empty_returns_no_candidates` | rungs end at `text` | + `catno_no_label`, `title_label`, `title`, `artist` | FR-021a: looser searches before giving up |
+| `tests/unit/test_scan_search.py` · `TestComposedFallback::test_all_rungs_including_text_empty` | rungs end at `text` | + `title`, `artist` | FR-021a |
+| `tests/integration/test_scan_server.py` · `TestReplayRound1::test_no_match_journal_carries_evidence_values` | journaled rungs `barcode, text` | + `artist` | FR-021a; the journal lists the rungs tried |
+| `tests/integration/test_scan_server.py` · `TestReplayRound1::test_cycle_1_label_only_now_queries_discogs` | the label's results are `candidates` | they are `possibilities`, kind `label_only`; `candidates` empty | FR-010: a label alone is never a suggestion |
+| `tests/integration/test_scan_server.py` · `TestManualSearchFlow::test_response_shape_parity_with_scan` | six response keys | + `possibilities`, `possibilities_kind` | additive response fields |
+
+## Changed fixture values — the test's intent is unchanged
+
+These tests check ladder order, isolation between users or the barcode gate.
+Their fixtures paired a reading with a search result that named a different
+record, which did not matter before and now means "not the match". The
+result (or the reading) was changed to name the same record; what each test
+asserts is the same. (025 T016 precedent.)
+
+| File · test | Value changed |
+|---|---|
+| `tests/unit/test_scan_search.py` · `TestLadder::test_zero_result_rung_falls_through` | result title → "Alex Smoke - Simple Things" (the reading's) |
+| `tests/unit/test_scan_search.py` · `TestLadder::test_implausible_barcode_never_reaches_the_wire` | result → title "Cybotron - Enter", catalog "D-216" (the reading's) |
+| `tests/integration/test_eval_harness.py` · `TestReplayRun::test_gate_applies_through_rematerialization` | same result values as above |
+| `tests/integration/test_tenancy_plugins.py` · the mocked `/database/search` answer | result title → "Some Artist - Some Title" (the reading's) |
+| `tests/integration/test_two_user_failures.py`, `test_two_user_gates.py`, `test_two_user_isolation.py`, `test_two_user_occupancy.py` · `EVIDENCE` | reading → artist "Test Artist", title "Test Record" (the fixtures' default result) |
+| `tests/integration/test_two_user_isolation.py` · `test_interleaved_scans_and_adds_stay_in_their_owners_files` | result titles "Alice Find" / "Bob Find" → "Test Artist - Test Record (Alice Find)" / "(Bob Find)" |
+
+## Test helpers
+
+| File | Change |
+|---|---|
+| `tests/fixtures/fake_client.py` | `get_release` returns `None` for a release the fixture does not hold (it raised `KeyError`): the scan now looks releases up, and an unknown id is a release Discogs does not have. New optional `search_handler` to tell searches apart by their parameters. |
+
+## Regenerated
+
+`collection-agent/contracts/collection-api-v1.openapi.json` — two fields on
+`Candidate` (`agreement`, `digital_only`), two on `ScanResponse`
+(`possibilities`, `possibilities_kind`), one on the session entry (`search`).
+
+## This feature's own characterization, updated by its fixes
+
+| File | First pinned | Now |
+|---|---|---|
+| `tests/integration/test_tester_round_matching.py` | the tester's 15 readings: 3 right, 7 wrong, 5 nothing (commit `86fe9a7`) | 9 right, 5 right record first among the possibilities, 1 not offered, 0 wrong |

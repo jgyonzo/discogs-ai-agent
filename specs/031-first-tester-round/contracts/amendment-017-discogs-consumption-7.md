@@ -16,8 +16,9 @@ Two existing reads are used in new ways.
 `type=release` stays forced. Each call is one request for page 1. Looser
 searches and the catalog searches use the catalog depth
 (`COLLECTION_AGENT_SCAN_CATNO_SEARCH_DEPTH`) as `per_page`, so that results
-can be ordered by agreement before the candidate cap is applied; the other
-rungs keep the candidate cap.
+can be ordered before the candidate cap is applied; the barcode,
+artist + title and free-text searches keep the candidate cap, so their
+requests are byte-identical to before.
 
 Fields consumed are unchanged; `title`, `format` and `catno` are now also
 read to judge agreement and to tell digital-only releases.
@@ -25,8 +26,8 @@ read to judge agreement and to tell digital-only releases.
 ## 2. `GET /releases/{id}` — a new caller
 
 The scan fetches a release to compare the title and tracks read from a photo
-with its track list, only before discarding an exact catalog match whose
-title contradicts, and at most
+with its track list, only when nothing in a search fits yet and a result
+whose title contradicts would otherwise be set aside, and at most
 `COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX` times per scan. Field consumed:
 `tracklist[].title`. Nothing from this response is shown or stored.
 
@@ -36,7 +37,7 @@ title contradicts, and at most
 |---|---|
 | First search leaves a result that is kept | 1 (unchanged) |
 | Typical recovery (a rung discarded, the next one finds it) | 2–4 |
-| Worst case | `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` (default 7) |
+| Worst case | `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` (default 8) |
 
 Every request goes through the governed client and the shared rate budget
 (029). A scan stops searching when its budget is reached and returns what it

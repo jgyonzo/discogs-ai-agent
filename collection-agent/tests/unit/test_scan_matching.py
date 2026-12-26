@@ -144,15 +144,15 @@ def test_barcode_is_agreement_by_itself():
          "Pavel Iudin - Days Gone By", "words", False, "agrees", 3, None),
         # nothing comparable was read
         ({"catno": "DECO002"}, "Someone - Smoke EP", "catalog", True, "unverified", 0, None),
-        # ...and then a merely partial catalog hit is noise
-        ({"catno": "016"}, "Someone - Something", "catalog", False,
-         "contradicts", 0, "partial_catno"),
         # a title that agrees keeps a partial catalog hit
         ({"title": "Breakout", "catno": "030"}, "Marc Houle - Breakout 12”",
          "catalog", False, "agrees", 2, None),
-        # no title read, and the artist is someone else
+        # no title read: an artist alone never rules a result out
         ({"artist": "Marc Houle", "catno": "X 1"}, "Someone Else - Whatever",
-         "catalog", True, "contradicts", 0, "artist"),
+         "catalog", True, "unverified", 0, None),
+        # a title that is neither close nor far, and another artist: open
+        ({"artist": "Marc Houle", "title": "Days Gone By"},
+         "Someone Else - Days Go By Slowly", "words", False, "unverified", 0, None),
         # the artist agrees, the "title" read is probably a track
         ({"artist": "Pavel Iudin", "title": "Continental", "catno": "QV011"},
          "Pavel Iudin - Soho EP", "catalog", True, "agrees", 1, None),
@@ -171,13 +171,28 @@ def test_judge(evidence, title, kind, exact, verdict, points, reason):
     assert (v.verdict, v.points, v.reason) == (verdict, points, reason)
 
 
+def test_a_partial_catalog_hit_with_nothing_else_agreeing_is_marked():
+    """Kept, but never as the suggestion (the ladder shows it behind)."""
+    v = judge(ScanEvidence(catno="016"), result("Someone - Something"),
+              rung_kind="catalog", exact_catno=False)
+    assert (v.verdict, v.partial_catno) == ("unverified", True)
+    exact = judge(ScanEvidence(catno="016"), result("Someone - Something"),
+                  rung_kind="catalog", exact_catno=True)
+    assert (exact.verdict, exact.partial_catno) == ("unverified", False)
+    with_title = judge(ScanEvidence(title="Breakout", catno="030"),
+                       result("Marc Houle - Breakout 12”"),
+                       rung_kind="catalog", exact_catno=False)
+    assert (with_title.verdict, with_title.partial_catno) == ("agrees", False)
+    words = judge(ScanEvidence(catno="016"), result("Someone - Something"),
+                  rung_kind="words")
+    assert words.partial_catno is False
+
+
 def test_the_label_read_as_the_artist_is_not_held_against_the_record():
     """022's finding: the reading sometimes puts the label in `artist`."""
     ev = ScanEvidence(artist="Crosstown Rebels", catno="CRM 045")
-    hit = result("Jamie Jones - Summertime", label=["Crosstown Rebels", "Some Pressing Plant"])
+    hit = result("Jamie Jones - Summertime", label=["Crosstown Rebels"])
     assert judge(ev, hit, rung_kind="catalog", exact_catno=True).verdict == "unverified"
-    other = result("Jamie Jones - Summertime", label=["Another Label"])
-    assert judge(ev, other, rung_kind="catalog", exact_catno=True).verdict == "contradicts"
 
 
 def test_the_label_never_decides():

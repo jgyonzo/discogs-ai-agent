@@ -21,7 +21,9 @@ from tests.fixtures import discogs_payloads as payloads
 from tests.fixtures.fake_client import FakeDiscogsClient
 from tests.fixtures.tenancy import ALICE, BOB, USERNAMES, make_two_users
 
-EVIDENCE = json.dumps({"artist": "Some Artist", "title": "Some Title"})
+# 031: the reading names the record the fixtures return (it used to name
+# another one, which no longer counts as a match)
+EVIDENCE = json.dumps({"artist": "Test Artist", "title": "Test Record"})
 
 
 class RejectedAccount(FakeDiscogsClient):

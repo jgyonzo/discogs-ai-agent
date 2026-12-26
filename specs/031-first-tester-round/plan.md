@@ -32,7 +32,7 @@ session) and `collection-web` (scan feature, texts). `etl/`, `agent/`,
 **Testing**: `cd collection-agent && pytest` (940 today; about +80), `cd collection-web && npm run check` (207 today; about +35). No live calls in either suite; fixtures recorded as text from the 2026-12-25 replay.
 **Target Platform**: unchanged — local mode, one user, phone on the home LAN
 **Project Type**: backend component + web app component, coupled by the published API description
-**Performance Goals**: a scan whose first search agrees makes one Discogs request, as today; worst case bounded by a settings-sourced budget (default 7); chat unchanged
+**Performance Goals**: a scan whose first search agrees makes one Discogs request, as today; worst case bounded by a settings-sourced budget (default 8); chat unchanged
 **Constraints**: additive API; `candidates[0]` keeps 026's meaning; tabbed page untouched; every write keeps its gate; no tester image in the repository; pre-existing tests changed only with a listed reason
 **Scale/Scope**: 1 new backend module, about 10 edited backend modules, 2 new settings; 1 new app component kind (possibilities list) and edits in the scan feature and the text catalog; 6 contract documents
 

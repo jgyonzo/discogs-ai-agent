@@ -188,6 +188,33 @@ a spaced catalog number ("DFTD 356" for "DFTD356", 024's case).
 - *Fix the reading prompt.* Out of scope, and the next model will misread
   something else; the search has to tolerate it.
 
+### R6a — What changed while building it (2026-12-26)
+
+Running the rules against the existing suite and the recorded answers
+changed five things. `contracts/scan-matching.md` is the as-built text.
+
+1. **Other scripts are compared, not emptied.** Normalization keeps letters
+   of every script, so a Cyrillic or Chinese title contradicts an English one
+   by the ordinary rule and a reading in another script still compares.
+2. **Only a title rules a result out.** "No title read and the artist
+   differs" was dropped as a reason: it was not needed by any recorded case
+   and it would have discarded exact catalog matches whenever the reading
+   put the label in the artist field (022's finding).
+3. **Partial catalog hits are kept behind, not dropped.** With the fix in 1
+   the rule was no longer needed to stop the wrong suggestions, and dropping
+   them would have changed 024's ordering tests and removed results a person
+   could pick before.
+4. **Results of the words read are never dropped.** The query contained
+   those words, so what Discogs returned is related by construction; results
+   that do not fit go behind the ones that do, or become possibilities.
+   Their requests stay byte-identical to before 031.
+5. **The track-list check runs only when nothing fits yet**, so a clean
+   match still costs one request.
+
+Result on the recorded readings, as built: 9 right suggestions, 5 right
+record first in the possibilities, 1 not offered, 0 wrong suggestions; every
+control right, with one request (two for the one that needs the track list).
+
 ## R7 — Request budget
 
 **Finding.** The prototype used 1–3 requests for the readings that work today
@@ -196,7 +223,9 @@ looser searches).
 
 **Decision.** Two settings (Constitution VII(a)):
 
-- `COLLECTION_AGENT_SCAN_SEARCH_BUDGET`, default 7 — hard cap on Discogs
+- `COLLECTION_AGENT_SCAN_SEARCH_BUDGET`, default 8 (the handwritten note
+  needs all eight: two catalog searches, one track-list check, two searches
+  by the words, three looser ones) — hard cap on Discogs
   requests for one scan; when reached, the scan returns what it has.
 - `COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX`, default 1.
 

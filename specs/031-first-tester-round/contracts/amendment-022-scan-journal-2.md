@@ -31,8 +31,8 @@ Present on lines written for a photo or a typed search from this feature on:
 "search": {
   "requests": 3,
   "rungs": [
-    {"rung": "catno", "results": 8, "discarded": {"title": 8}},
-    {"rung": "text", "results": 5, "kept": 2}
+    {"rung": "catno", "results": 18, "discarded": {"title": 18}},
+    {"rung": "text", "results": 8, "kept": 4, "unconfirmed": {"title": 4}}
   ],
   "from": "candidates"
 }
@@ -40,9 +40,12 @@ Present on lines written for a photo or a typed search from this feature on:
 
 | Key | Meaning |
 |---|---|
-| `requests` | Discogs requests the scan made |
-| `rungs[]` | In order: the rung's name, how many results it returned, how many were kept, and how many were discarded by reason (`title`, `artist`, `partial_catno`) |
-| `from` | `candidates`, `possibilities` or `none` — where the outcome's release came from, or that nothing was offered |
+| `requests` | Discogs requests the scan made, track-list fetches included |
+| `rungs[]` | In order: the rung's name and how many results it returned; `kept` — how many fit; `discarded` — catalog-search results dropped, by reason (`title`); `unconfirmed` — results of the words read that did not fit and were kept behind, by reason; `partial` — partial catalog hits kept behind |
+| `from` | `candidates`, `possibilities` or `none` — where what was offered came from |
+
+Absent on lines written before this feature, on typed searches, and on a
+photo with nothing read.
 
 `evidence_kinds` keeps its meaning (the rungs tried) and now may also name
 `catno_no_label`, `title_label`, `title` and `artist`.

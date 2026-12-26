@@ -44,12 +44,15 @@ class TestLadder:
 
     def test_zero_result_rung_falls_through(self, settings):
         client = FakeDiscogsClient()  # barcode + catno rungs return empty
+        # 031: the result is the record that was read (it used to carry the
+        # fixture's default title, which no longer counts as a match), and
+        # the catalog search is retried without the label before moving on
         client.search_responses["artist_title"] = payloads.search_page(
-            [payloads.search_result(102)]
+            [payloads.search_result(102, title="Alex Smoke - Simple Things")]
         )
         candidates, _more, tried = find_candidates(client, settings, FULL)
         assert [c.release_id for c in candidates] == [102]
-        assert tried == ["barcode", "catno", "artist_title"]
+        assert tried == ["barcode", "catno", "catno_no_label", "artist_title"]
 
     def test_lower_rung_never_runs_when_evidence_absent(self, settings):
         # 025: fixture barcode must be plausible (8+ digits) to occupy a rung
@@ -62,8 +65,10 @@ class TestLadder:
         barcode sends no barcode= search; the catno rung fires first and
         rungs_tried reflects post-gate reality (no ghost rung)."""
         client = FakeDiscogsClient()
+        # 031: the result names the artist that was read (it used to carry
+        # the fixture's default "Test Artist", now a different record)
         client.search_responses["catno"] = payloads.search_page(
-            [payloads.search_result(17859)]
+            [payloads.search_result(17859, title="Cybotron - Enter", catno="D-216")]
         )
         evidence = ScanEvidence(
             artist="Cybotron", label="Fantasy", catno="D-216", barcode="3070"
@@ -78,7 +83,12 @@ class TestLadder:
             FakeDiscogsClient(), settings, FULL
         )
         assert candidates == [] and more is False
-        assert tried == ["barcode", "catno", "artist_title", "text"]
+        # 031: before giving up, the catalog search without the label and
+        # the looser searches (title + label, title, artist)
+        assert tried == [
+            "barcode", "catno", "catno_no_label", "artist_title", "text",
+            "title_label", "title", "artist",
+        ]
 
 
 class TestShaping:
@@ -323,7 +333,8 @@ class TestComposedFallback:
     def test_all_rungs_including_text_empty(self, settings):
         ev = ScanEvidence(artist="A", title="T", barcode="720642442524")
         _, _, tried = find_candidates(FakeDiscogsClient(), settings, ev)
-        assert tried == ["barcode", "artist_title", "text"]
+        # 031: then the looser searches (no label was read: title, artist)
+        assert tried == ["barcode", "artist_title", "text", "title", "artist"]
 
 
 class TestExactCatnoRerank:

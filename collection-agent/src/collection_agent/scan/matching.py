@@ -146,8 +146,12 @@ class Verdict:
     points: int = 0
     #: which values decided it: barcode | title | artist | tracks
     basis: tuple[str, ...] = ()
-    #: for a contradiction: title | artist | partial_catno
+    #: for a contradiction: title
     reason: str | None = None
+    #: a catalog number that merely contains the one read, with nothing
+    #: else agreeing: noise from Discogs' substring search more often than
+    #: not — never the suggestion, shown behind what fits
+    partial_catno: bool = False
 
     @property
     def contradicted(self) -> bool:
@@ -163,9 +167,12 @@ def judge(
 ) -> Verdict:
     """Does this raw search result fit what was read?
 
-    The label never decides. An artist that names nobody ("Various") or
-    that is really one of the result's labels (a known misreading) is not
-    compared."""
+    Only a title can make a result a different record: the label never
+    decides, and an artist alone never rules a result out (the reading
+    puts the label, or one track's artist, in that field often enough).
+    An agreeing artist does keep a result whose title differs — on a 12"
+    the "title" read is often a track. An artist that names nobody
+    ("Various") is not compared."""
     if rung_kind == "barcode":
         return Verdict("agrees", POINTS_BARCODE, ("barcode",))
 
@@ -178,14 +185,11 @@ def judge(
         and result_artist
         and not is_neutral_artist(evidence.artist)
         and not is_neutral_artist(result_artist)
-        and not _is_one_of_the_labels(evidence.artist, result.get("label"))
     ):
         artist = compare(evidence.artist, result_artist)
 
     if title == "contradicts" and artist != "agrees":
         return Verdict("contradicts", reason="title")
-    if title != "agrees" and artist == "contradicts":
-        return Verdict("contradicts", reason="artist")
 
     points = 0
     basis: list[str] = []
@@ -195,11 +199,12 @@ def judge(
     if artist == "agrees":
         points += POINTS_ARTIST
         basis.append("artist")
-    if rung_kind == "catalog" and not exact_catno and points == 0:
-        # a catalog number that merely contains the one read, with nothing
-        # else agreeing, is noise from Discogs' substring search
-        return Verdict("contradicts", reason="partial_catno")
-    return Verdict("agrees" if points else "unverified", points, tuple(basis))
+    return Verdict(
+        "agrees" if points else "unverified",
+        points,
+        tuple(basis),
+        partial_catno=rung_kind == "catalog" and not exact_catno and points == 0,
+    )
 
 
 def tracklist_agrees(evidence: ScanEvidence, track_titles: list[str]) -> bool:
@@ -216,13 +221,6 @@ def tracklist_agrees(evidence: ScanEvidence, track_titles: list[str]) -> bool:
 
 
 RESCUED_BY_TRACKS = Verdict("agrees", POINTS_TITLE, ("tracks",))
-
-
-def _is_one_of_the_labels(read_artist: str, labels: object) -> bool:
-    if not labels:
-        return False
-    names = labels if isinstance(labels, list) else [labels]
-    return any(compare(read_artist, str(name)) == "agrees" for name in names)
 
 
 # -- ordering (contract §4, §7) ----------------------------------------------

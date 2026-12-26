@@ -103,6 +103,15 @@
       "Candidate": {
         "description": "One release offered to the owner. Every display field verbatim from\na Discogs search-result item; absent source keys stay None/[].",
         "properties": {
+          "agreement": {
+            "default": "unverified",
+            "enum": [
+              "agrees",
+              "unverified"
+            ],
+            "title": "Agreement",
+            "type": "string"
+          },
           "catno": {
             "anyOf": [
               {
@@ -124,6 +133,11 @@
               }
             ],
             "title": "Country"
+          },
+          "digital_only": {
+            "default": false,
+            "title": "Digital Only",
+            "type": "boolean"
           },
           "discogs_uri": {
             "anyOf": [
@@ -1110,6 +1124,18 @@
             "title": "Scan Id",
             "type": "string"
           },
+          "search": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search"
+          },
           "seq": {
             "title": "Seq",
             "type": "integer"
@@ -1164,6 +1190,28 @@
             "default": false,
             "title": "More Matches",
             "type": "boolean"
+          },
+          "possibilities": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "title": "Possibilities",
+            "type": "array"
+          },
+          "possibilities_kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "looser_search",
+                  "label_only"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Possibilities Kind"
           },
           "scan_id": {
             "title": "Scan Id",

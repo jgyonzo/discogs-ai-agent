@@ -456,8 +456,11 @@ class TestReplayRun:
                           evidence={"barcode": "3070"}),
         ], run_id="20260711-222805Z-discogs")
         discogs = FakeDiscogsClient(instances=[], details={})
+        # 031: the result carries the catalog number that was read (it used
+        # to carry the fixture's default "TL-001" — a partial hit, which no
+        # longer counts as found by the catalog search)
         discogs.search_responses["catno"] = payloads.search_page(
-            [payloads.search_result(17859)]
+            [payloads.search_result(17859, title="Cybotron - Enter", catno="D-216")]
         )
         run_dir, summary = run_replay(
             discogs, settings, replay_of="20260711-222805Z-discogs"

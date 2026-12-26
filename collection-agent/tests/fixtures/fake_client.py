@@ -44,6 +44,10 @@ class FakeDiscogsClient:
         #   ladder tests can assert exactly which rungs fired (self.searches).
         self.search_responses: dict[str, dict[str, Any]] = {}
         self.searches: list[dict[str, Any]] = []
+        # 031: an optional callable(params) -> payload | None consulted
+        # first, for tests that tell searches apart more finely than by
+        # rung (with/without label, title alone, artist alone)
+        self.search_handler = None
         # add_failures: release_id -> Exception to raise from add_to_collection
         self.add_failures: dict[int, Exception] = {}
         self.adds: list[tuple[str, int, int]] = []  # (username, folder_id, release_id)
@@ -112,7 +116,9 @@ class FakeDiscogsClient:
         if failure == "5xx":
             raise DiscogsServerError(f"Discogs 5xx after retries: GET /releases/{release_id} -> 503")
         self.release_fetches.append(release_id)
-        return self._details[release_id]
+        # 031: the scan looks a release up to compare track lists; an id
+        # the fixture does not hold is a release Discogs does not have
+        return self._details.get(release_id)
 
     def download_image(self, uri: str) -> bytes | None:
         self.image_downloads.append(uri)
@@ -127,6 +133,10 @@ class FakeDiscogsClient:
 
     def search_releases(self, params: dict[str, Any]) -> dict[str, Any]:
         self.searches.append(dict(params))
+        if self.search_handler is not None:
+            scripted = self.search_handler(dict(params))
+            if scripted is not None:
+                return scripted
         if "barcode" in params:
             rung = "barcode"
         elif "catno" in params:

@@ -35,8 +35,8 @@ from collection_agent.scan.models import (
 )
 from collection_agent.scan.search import (
     candidates_from_versions,
-    find_candidates,
     find_candidates_text,
+    find_matches,
     snapshot_duplicate_checker,
 )
 from collection_agent.scan.session import ScanSession
@@ -79,6 +79,8 @@ class _CycleContext:
         self.evidence_fields = evidence_fields or {}
         self.titles: dict[int, str] = {}
         self.has_candidates = False
+        # 031: how the match was reached, journaled with the outcome
+        self.search: dict | None = None
         # 026: master ids of this cycle's served candidates — the gate input
         # for /api/master-versions (only a displayed master can be fetched)
         self.master_ids: set[int] = set()
@@ -141,6 +143,7 @@ def create_app(
                         ctx.source,
                         evidence_kinds=ctx.evidence_kinds,
                         evidence=ctx.evidence_fields,
+                        search=ctx.search,
                         detail="auto-closed: superseded by a new scan",
                     )
             return generation["current"]
@@ -238,6 +241,7 @@ def create_app(
                     session.record_outcome(
                         scan_id, "no_match", "photo", evidence_kinds=[],
                         evidence=ctx.evidence_fields,
+                        search=ctx.search,
                     )
                 except JournalWriteError as exc:
                     return _error(500, "journal_error", str(exc))
@@ -252,7 +256,7 @@ def create_app(
             )
 
         try:
-            candidates, more_matches, tried = find_candidates(
+            match = find_matches(
                 discogs_client, settings, evidence, _duplicate_checker()
             )
         except DiscogsError as exc:
@@ -263,17 +267,20 @@ def create_app(
             )
 
         # journal truth: the rungs actually attempted (incl. the FR-020
-        # free-text fallback), not just what was extracted
-        ctx.evidence_kinds = tried
+        # free-text fallback and 031's looser searches), not just what was
+        # extracted — and how each one went
+        ctx.evidence_kinds = match.rungs_tried
+        ctx.search = match.trace
         with state_lock:
             if gen != generation["current"]:
                 return _superseded_response()
             scan_id = session.next_scan_id()
             if retainer is not None:
                 retainer.assign(retained, scan_id)
-            _register(scan_id, ctx, candidates)
-            message = None
-            if not candidates:
+            # 031: possibilities are registered exactly like candidates —
+            # the person may add one, under the same gates
+            _register(scan_id, ctx, match.offered)
+            if not match.offered:
                 try:
                     session.record_outcome(
                         scan_id,
@@ -281,17 +288,21 @@ def create_app(
                         "photo",
                         evidence_kinds=ctx.evidence_kinds,
                         evidence=ctx.evidence_fields,
+                        search=ctx.search,
                     )
                 except JournalWriteError as exc:
                     return _error(500, "journal_error", str(exc))
-                message = NO_RESULTS_MESSAGE
         return ScanResponse(
             scan_id=scan_id,
             source="photo",
             evidence_summary=summary,
-            candidates=candidates,
-            more_matches=more_matches,
-            message=message,
+            candidates=match.candidates,
+            more_matches=match.more_matches,
+            # no suggestion: a client that does not know `possibilities`
+            # behaves as for "no results"
+            message=None if match.candidates else NO_RESULTS_MESSAGE,
+            possibilities=match.possibilities,
+            possibilities_kind=match.possibilities_kind,
         )
 
     @app.get("/api/search")
@@ -441,6 +452,7 @@ def create_app(
                         release_title=title,
                         detail=f"add failed: {exc}",
                         evidence=ctx.evidence_fields,
+                        search=ctx.search,
                     )
             except JournalWriteError as journal_exc:
                 return _error(500, "journal_error", str(journal_exc))
@@ -463,6 +475,7 @@ def create_app(
                     instance_id=instance_id,
                     duplicate_add=is_duplicate,
                     evidence=ctx.evidence_fields,
+                    search=ctx.search,
                 )
                 session.record_add(req.release_id)
         except JournalWriteError as exc:
@@ -504,6 +517,7 @@ def create_app(
                     if req.release_id
                     else None,
                     evidence=ctx.evidence_fields,
+                    search=ctx.search,
                 )
             except JournalWriteError as exc:
                 return _error(500, "journal_error", str(exc))

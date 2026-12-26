@@ -75,7 +75,11 @@ class MiniDiscogs:
             )
         if path == "/database/search":
             return httpx.Response(
-                200, json=payloads.search_page([payloads.search_result(301)])
+                # 031: the record that was read (EVIDENCE) — a result with
+                # another title is no longer taken as the match
+                200, json=payloads.search_page(
+                    [payloads.search_result(301, title="Some Artist - Some Title")]
+                )
             )
         release = re.fullmatch(r"/releases/(\d+)", path)
         if release:

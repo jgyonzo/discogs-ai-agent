@@ -1,4 +1,172 @@
 {
+ "release/10984168 {}": {
+  "id": 10984168,
+  "title": "Soho EP",
+  "tracklist": [
+   {
+    "title": "Continental"
+   },
+   {
+    "title": "Voyager"
+   },
+   {
+    "title": "Soho"
+   },
+   {
+    "title": "Flow"
+   }
+  ]
+ },
+ "release/147130 {}": {
+  "id": 147130,
+  "title": "Progressiv Attack",
+  "tracklist": [
+   {
+    "title": "Progressiv Attack (Hardtrance Mix)"
+   },
+   {
+    "title": "Progressiv Attack (House Mix)"
+   }
+  ]
+ },
+ "release/15457949 {}": {
+  "id": 15457949,
+  "title": "Demo 2018",
+  "tracklist": [
+   {
+    "title": "Condena"
+   },
+   {
+    "title": "Caos"
+   },
+   {
+    "title": "Darby Crash"
+   },
+   {
+    "title": "Descanse En Paz"
+   },
+   {
+    "title": "Venganza"
+   },
+   {
+    "title": "Puro Odio"
+   }
+  ]
+ },
+ "release/15677305 {}": {
+  "id": 15677305,
+  "title": "Nihilismo Es Infierno",
+  "tracklist": [
+   {
+    "title": "Intro Nihilismo Negro (A.Caraco)"
+   },
+   {
+    "title": "Al Enemigo, Guerra!"
+   },
+   {
+    "title": "Planes De Asesinato"
+   },
+   {
+    "title": "El Nihilismo Es El Infierno "
+   },
+   {
+    "title": "Sociedad De Mierda"
+   },
+   {
+    "title": "D-Beat A Morir!"
+   },
+   {
+    "title": "Armate Es El Final"
+   },
+   {
+    "title": "Entre La Niebla"
+   }
+  ]
+ },
+ "release/3377937 {}": {
+  "id": 3377937,
+  "title": "Censored Bodies - Human Fission",
+  "tracklist": [
+   {
+    "title": "Tough Mans Touch"
+   },
+   {
+    "title": "Toxicagent"
+   },
+   {
+    "title": "24-Hour Factory"
+   },
+   {
+    "title": "I Believe In Mother Nature"
+   }
+  ]
+ },
+ "release/7869493 {}": {
+  "id": 7869493,
+  "title": "Visions Of Apocalypse",
+  "tracklist": [
+   {
+    "title": "Sacrefixion"
+   },
+   {
+    "title": " When"
+   },
+   {
+    "title": "Sociopath"
+   },
+   {
+    "title": "Mortification"
+   },
+   {
+    "title": "Disillusioned"
+   },
+   {
+    "title": "Dread The Dawn"
+   },
+   {
+    "title": "Tired"
+   },
+   {
+    "title": "Blind"
+   },
+   {
+    "title": "Visions Of Apocalypse"
+   }
+  ]
+ },
+ "release/957830 {}": {
+  "id": 957830,
+  "title": "Autopuzzle",
+  "tracklist": [
+   {
+    "title": "Advert"
+   },
+   {
+    "title": "Fractflatfact"
+   },
+   {
+    "title": "Metron"
+   },
+   {
+    "title": "Let's Go"
+   },
+   {
+    "title": "Imix"
+   },
+   {
+    "title": "Oilflake"
+   },
+   {
+    "title": "To Lay Still"
+   },
+   {
+    "title": "Rebonddent"
+   },
+   {
+    "title": "Mucho Mistrust"
+   }
+  ]
+ },
  "search {\"artist\": \"Marc Houle\", \"per_page\": 8, \"release_title\": \"Breakout\"}": {
   "pagination": {
    "items": 1
@@ -29,6 +197,198 @@
    "items": 0
   },
   "results": []
+ },
+ "search {\"artist\": \"Those Norwegians\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 9
+  },
+  "results": [
+   {
+    "catno": "61868 42005 2 6",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 917430,
+    "label": [
+     "Pagan America",
+     "Zoo",
+     "EMI MFG."
+    ],
+    "master_id": 104561,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Kaminzky Park",
+    "uri": "/release/917430-Those-Norwegians-Kaminzky-Park",
+    "year": "1997"
+   },
+   {
+    "catno": "61",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM"
+    ],
+    "id": 43948,
+    "label": [
+     "Paper Recordings",
+     "Paper Recordings",
+     "Paper Recordings",
+     "Vital",
+     "Paper Publishing"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Kakao, Never Been To NY",
+    "uri": "/release/43948-Those-Norwegians-Kakao-Never-Been-To-NY",
+    "year": "2000"
+   },
+   {
+    "catno": "PAPLP001",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 66700,
+    "label": [
+     "Paper Recordings",
+     "Drum Island",
+     "MPO",
+     "Zoo"
+    ],
+    "master_id": 104561,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Kaminzky Park",
+    "uri": "/release/66700-Those-Norwegians-Kaminzky-Park",
+    "year": "1997"
+   },
+   {
+    "catno": "PAP 011",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM",
+     "EP",
+     "Promo"
+    ],
+    "id": 2799380,
+    "label": [
+     "Paper Recordings"
+    ],
+    "master_id": 323849,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - The Kilpisjärvi EP",
+    "uri": "/release/2799380-Those-Norwegians-The-Kilpisj%C3%A4rvi-EP",
+    "year": "1997"
+   },
+   {
+    "catno": "RM0015",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM",
+     "33 ⅓ RPM"
+    ],
+    "id": 75450,
+    "label": [
+     "Red Melon Records",
+     "Paper Recordings",
+     "Red Melon Records",
+     "Red Melon Records",
+     "Drum Island Records",
+     "Fantasy Studios"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Toons (Terry Lee Brown Junior Remixes)",
+    "uri": "/release/75450-Those-Norwegians-Toons-Terry-Lee-Brown-Junior-Remixes",
+    "year": "2002"
+   },
+   {
+    "catno": "PAPCD001",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 547,
+    "label": [
+     "Paper Recordings",
+     "Zoo"
+    ],
+    "master_id": 104561,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Kaminzky Park",
+    "uri": "/release/547-Those-Norwegians-Kaminzky-Park",
+    "year": "1997"
+   },
+   {
+    "catno": "PAP 011",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM",
+     "EP"
+    ],
+    "id": 7901,
+    "label": [
+     "Paper Recordings",
+     "Paper Recordings",
+     "Paper Recordings",
+     "Azuli Distribution",
+     "Drum Island Studio",
+     "Star City Orchestra"
+    ],
+    "master_id": 323849,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - The Kilpisjärvi EP",
+    "uri": "/release/7901-Those-Norwegians-The-Kilpisj%C3%A4rvi-EP",
+    "year": "1997"
+   },
+   {
+    "catno": "PAP 016",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "10\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 7903,
+    "label": [
+     "Paper Recordings"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Da Kingue D'mazda",
+    "uri": "/release/7903-Those-Norwegians-Da-Kingue-Dmazda",
+    "year": "1997"
+   },
+   {
+    "catno": "PAPCD001",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 29537389,
+    "label": [
+     "Paper Recordings",
+     "Nimbus",
+     "Zoo"
+    ],
+    "master_id": 104561,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Kaminzky Park",
+    "uri": "/release/29537389-Those-Norwegians-Kaminzky-Park",
+    "year": "1997"
+   }
+  ]
  },
  "search {\"artist\": \"Those Norwegians\", \"per_page\": 8, \"release_title\": \"Da Kingpe D'mazda\"}": {
   "pagination": {
@@ -61,11 +421,1113 @@
    }
   ]
  },
+ "search {\"artist\": \"Various\", \"per_page\": 8, \"release_title\": \"DETRIOT ON THE MOVE VOL. 2\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"artist\": \"Various\", \"per_page\": 8, \"release_title\": \"DETROIT ON THE MOVE VOL. 2\"}": {
+  "pagination": {
+   "items": 2
+  },
+  "results": [
+   {
+    "catno": "UAR 020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "White Label"
+    ],
+    "id": 34014507,
+    "label": [
+     "Upstairs Asylum Recordings"
+    ],
+    "master_id": 3874267,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit On The Move Vol. 2",
+    "uri": "/release/34014507-Various-Detroit-On-The-Move-Vol-2",
+    "year": "2025"
+   },
+   {
+    "catno": "UAR 020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 34223302,
+    "label": [
+     "Upstairs Asylum Recordings",
+     "Gari Romalis Publishing",
+     "Charles Bletstein",
+     "Walter James Howard",
+     "Wattsfunk Music"
+    ],
+    "master_id": 3874267,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit On The Move Vol. 2",
+    "uri": "/release/34223302-Various-Detroit-On-The-Move-Vol-2",
+    "year": "2025"
+   }
+  ]
+ },
  "search {\"catno\": \"016\", \"label\": \"Paper Rec\", \"per_page\": 50}": {
   "pagination": {
    "items": 0
   },
   "results": []
+ },
+ "search {\"catno\": \"016\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 144242
+  },
+  "results": [
+   {
+    "catno": "-016-",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM",
+     "Single Sided",
+     "Numbered",
+     "Reissue",
+     "Test Pressing"
+    ],
+    "id": 15457949,
+    "label": [
+     "Mendeku Diskak"
+    ],
+    "master_id": 1706569,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Puro Odio - Demo 2018",
+    "uri": "/release/15457949-Puro-Odio-Demo-2018",
+    "year": "2020"
+   },
+   {
+    "catno": "-016-",
+    "country": "Spain",
+    "format": [
+     "File",
+     "FLAC",
+     "Reissue"
+    ],
+    "id": 15001342,
+    "label": [
+     "Mendeku Diskak"
+    ],
+    "master_id": 1706569,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Puro Odio - Demo 2018",
+    "uri": "/release/15001342-Puro-Odio-Demo-2018",
+    "year": "2020"
+   },
+   {
+    "catno": "-016-",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM",
+     "Single Sided",
+     "Reissue"
+    ],
+    "id": 15115000,
+    "label": [
+     "Mendeku Diskak"
+    ],
+    "master_id": 1706569,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Puro Odio - Demo 2018",
+    "uri": "/release/15115000-Puro-Odio-Demo-2018",
+    "year": "2020"
+   },
+   {
+    "catno": "NSE - 016 - 01",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 6247083,
+    "label": [
+     "New Standard Elite",
+     "New Standard Elite",
+     "Studio Anders Debeerz",
+     "Studio Anders Debeerz",
+     "Imperial Mastering",
+     "Malevolent Icon Designs"
+    ],
+    "master_id": 846757,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Disentomb - Misery",
+    "uri": "/release/6247083-Disentomb-Misery",
+    "year": "2014"
+   },
+   {
+    "catno": "AR - 016 - CD",
+    "country": "Spain",
+    "format": [
+     "CDr",
+     "Compilation",
+     "Remastered",
+     "Unofficial Release"
+    ],
+    "id": 29916601,
+    "label": [
+     "Alemix Records S.A.",
+     "Disco Maxi Dance"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Disco Maxi Dance Vol. 16",
+    "uri": "/release/29916601-Various-Disco-Maxi-Dance-Vol-16",
+    "year": "2021"
+   },
+   {
+    "catno": "DDP - 016 - MX",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 2602432,
+    "label": [
+     "Don Disco"
+    ],
+    "master_id": 121393,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Spyder-D Featuring D.J. Doc* - I Can't Wait (To Rock The Mike)",
+    "uri": "/release/2602432-Spyder-D-Featuring-DJ-Doc-I-Cant-Wait-To-Rock-The-Mike",
+    "year": "1987"
+   },
+   {
+    "catno": "J 016",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation",
+     "Stereo"
+    ],
+    "id": 4346623,
+    "label": [
+     "Deutscher Schallplattenclub",
+     "Capitol Records",
+     "Deutscher Schallplattenclub",
+     "Capitol Records",
+     "Carl Lindström GmbH",
+     "Carl Lindström GmbH"
+    ],
+    "master_id": 528834,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Traumreise",
+    "uri": "/release/4346623-Various-Traumreise"
+   },
+   {
+    "catno": "SP 016 - A",
+    "country": "Germany",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 3060871,
+    "label": [
+     "Skan Productions",
+     "SPV GmbH"
+    ],
+    "master_id": 362692,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Kellergeister - Verkohltes Land",
+    "uri": "/release/3060871-Kellergeister-Verkohltes-Land",
+    "year": "1993"
+   },
+   {
+    "catno": "SP 016 - B",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP"
+    ],
+    "id": 2035566,
+    "label": [
+     "Skan Productions"
+    ],
+    "master_id": 362692,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Kellergeister - Verkohltes Land",
+    "uri": "/release/2035566-Kellergeister-Verkohltes-Land",
+    "year": "1993"
+   },
+   {
+    "catno": "016",
+    "country": "Ukraine",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 5089311,
+    "label": [
+     "D.K. & Moon Producing Centre",
+     "Moon Records",
+     "New Collection",
+     "Moon Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Mark Knopfler - New Collection",
+    "uri": "/release/5089311-Mark-Knopfler-New-Collection",
+    "year": "2008"
+   },
+   {
+    "catno": "ER-016 - CD",
+    "country": "Spain",
+    "format": [
+     "CD",
+     "Single",
+     "Promo"
+    ],
+    "id": 18818821,
+    "label": [
+     "La Estación Records",
+     "C.D.M.",
+     "C.D.M. Records",
+     "C.D.M.",
+     "C.D.M.",
+     "La Estación Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Cristobal (12) - Rey De Roma",
+    "uri": "/release/18818821-Cristobal-Rey-De-Roma",
+    "year": "2000"
+   },
+   {
+    "catno": "38 016 2",
+    "country": "Germany",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 3394541,
+    "label": [
+     "Top 13 Music-Club",
+     "Sonocord",
+     "Sony BMG Music Entertainment",
+     "RM Buch Und Medien Vertrieb GmbH",
+     "CHART BOXX"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Chart Boxx - Sommer Extra 2006",
+    "uri": "/release/3394541-Various-Chart-Boxx-Sommer-Extra-2006",
+    "year": "2006"
+   },
+   {
+    "catno": "ЗП-016",
+    "country": "Russia",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation"
+    ],
+    "id": 12845187,
+    "label": [
+     "ZeKo Records",
+     "ZeKo Records",
+     "ZeKo Records",
+     "Хит-Парад"
+    ],
+    "master_id": 1573638,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Хит Парад 1",
+    "uri": "/release/12845187-Various-%D0%A5%D0%B8%D1%82-%D0%9F%D0%B0%D1%80%D0%B0%D0%B4-1",
+    "year": "1993"
+   },
+   {
+    "catno": "TGM - 016 - 144",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "LP",
+     "10\"",
+     "Stereo"
+    ],
+    "id": 7479378,
+    "label": [
+     "Fabbri & Partners Limited",
+     "Fabbri & Partners Limited",
+     "The Great Musicians",
+     "Fabbri Milan",
+     "Fabbri & Partners Limited",
+     "Fabbri & Partners Limited",
+     "Fratelli Fabbri Milan"
+    ],
+    "master_id": 1801099,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Franck* - Franck (Part One)",
+    "uri": "/release/7479378-Franck-Franck-Part-One",
+    "year": "1969"
+   },
+   {
+    "catno": "CH - 016 CD",
+    "country": "Europe",
+    "format": [
+     "CD",
+     "Compilation",
+     "Mixed"
+    ],
+    "id": 1606880,
+    "label": [
+     "Choice Productions",
+     "Chill House"
+    ],
+    "master_id": 214888,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Chill House Volume 3",
+    "uri": "/release/1606880-Various-Chill-House-Volume-3",
+    "year": "2000"
+   },
+   {
+    "catno": "E 016",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation"
+    ],
+    "id": 3033322,
+    "label": [
+     "CBS",
+     "Deutscher Schallplattenclub"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Mahalia Jackson - Negro Spirituals (Everytime I Feel The Spirit)",
+    "uri": "/release/3033322-Mahalia-Jackson-Negro-Spirituals-Everytime-I-Feel-The-Spirit",
+    "year": "1964"
+   },
+   {
+    "catno": "sbm 016 - 3",
+    "country": "Germany",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 5632147,
+    "label": [
+     "Syborgmusic",
+     "World's End Studios",
+     "Bag End Studios"
+    ],
+    "master_id": 1475388,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Paul Roland - Grimm",
+    "uri": "/release/5632147-Paul-Roland-Grimm",
+    "year": "2011"
+   },
+   {
+    "catno": "846 016 - 4",
+    "country": "Portugal",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 24297422,
+    "label": [
+     "Philips",
+     "Polygram Discos S.A.",
+     "Polygram Discos S.A."
+    ],
+    "master_id": 686808,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Carlos Do Carmo - Que Se Fez Homem De Cantar",
+    "uri": "/release/24297422-Carlos-Do-Carmo-Que-Se-Fez-Homem-De-Cantar",
+    "year": "1990"
+   },
+   {
+    "catno": "M-016",
+    "country": "Thailand",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 28220356,
+    "label": [
+     "Onpa",
+     "M Squared Music Entertainment",
+     "Onpa Marketing Co., Ltd."
+    ],
+    "master_id": 3234247,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Blackhead (3) - The ALBUM : Blackhead ",
+    "uri": "/release/28220356-Blackhead-The-ALBUM-Blackhead-"
+   },
+   {
+    "catno": "72 016",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Reissue",
+     "Mono"
+    ],
+    "id": 5304216,
+    "label": [
+     "Gong",
+     "Gong",
+     "Bertelsmann GmbH",
+     "Mohn & Co GmbH"
+    ],
+    "master_id": 569080,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "George Gershwin - Rhapsody In Blue / Ein Amerikaner In Paris",
+    "uri": "/release/5304216-George-Gershwin-Rhapsody-In-Blue-Ein-Amerikaner-In-Paris",
+    "year": "1966"
+   },
+   {
+    "catno": "SR 016 - 01",
+    "country": "USA & Canada",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM",
+     "Album"
+    ],
+    "id": 26860760,
+    "label": [
+     "Slugger Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Depress Mode - Greetings From... Mission Viejo",
+    "uri": "/release/26860760-Depress-Mode-Greetings-From-Mission-Viejo",
+    "year": "2021"
+   },
+   {
+    "catno": "M-016-2",
+    "country": "Lithuania",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 2901908,
+    "label": [
+     "Monaco",
+     "Monaco",
+     "Monaco",
+     "ZIP Gatvė"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - ZIP Gatvė 2",
+    "uri": "/release/2901908-Various-ZIP-Gatv%C4%97-2",
+    "year": "2007"
+   },
+   {
+    "catno": "CH - 016 CD",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Compilation",
+     "Mixed"
+    ],
+    "id": 151118,
+    "label": [
+     "Choice Productions",
+     "Chill House"
+    ],
+    "master_id": 214888,
+    "thumb": "",
+    "title": "Various - Chill House Vol. 3",
+    "uri": "/release/151118-Various-Chill-House-Vol-3",
+    "year": "2000"
+   },
+   {
+    "catno": "L-016-E",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 3971268,
+    "label": [
+     "Cambayá Records",
+     "Cambayá Studios"
+    ],
+    "master_id": 990622,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Entresuelos - Entresuelos",
+    "uri": "/release/3971268-Entresuelos-Entresuelos",
+    "year": "1990"
+   },
+   {
+    "catno": "E 016",
+    "country": "Indonesia",
+    "format": [
+     "Cassette",
+     "Compilation",
+     "Unofficial Release"
+    ],
+    "id": 15409535,
+    "label": [
+     "King's",
+     "Elegance"
+    ],
+    "master_id": 2166415,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Guitar In Gold",
+    "uri": "/release/15409535-Various-Guitar-In-Gold"
+   },
+   {
+    "catno": "CD - 016",
+    "country": "Unknown",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "33 ⅓ RPM",
+     "EP"
+    ],
+    "id": 22330864,
+    "label": [
+     "Lauro Records",
+     "RCA Eletrônica Brasileira S.A."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Hermanitas Tapia - Navidad Chapaca Con Las Hermanitas Tapia",
+    "uri": "/release/22330864-Hermanitas-Tapia-Navidad-Chapaca-Con-Las-Hermanitas-Tapia"
+   },
+   {
+    "catno": "A-016-S",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Promo"
+    ],
+    "id": 13084583,
+    "label": [
+     "Arrebato Records",
+     "Tecnifón, S.A."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Niti Colsa - El Cantar El Beber El Yantar",
+    "uri": "/release/13084583-Niti-Colsa-El-Cantar-El-Beber-El-Yantar",
+    "year": "1990"
+   },
+   {
+    "catno": "Z - 016",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM"
+    ],
+    "id": 687591,
+    "label": [
+     "Out Records",
+     "K.R.B. S.L.",
+     "Contraseña S.L.",
+     "Tecnifón, S.A.",
+     "Graficas Valti S.L.",
+     "Studios B.M.",
+     "Area Comunicación"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Arrebato - Vol.2",
+    "uri": "/release/687591-Arrebato-Vol2",
+    "year": "1995"
+   },
+   {
+    "catno": "016 - P",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Single",
+     "Promo"
+    ],
+    "id": 9241105,
+    "label": [
+     "EMI",
+     "EMI-Odeon, S.A.",
+     "EMI-Odeon, S.A.",
+     "EMI-Odeon, S.A.",
+     "Ego Musical S.A."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Ramoncín Y W.C.? - El Loco De La Calle Larga",
+    "uri": "/release/9241105-Ramonc%C3%ADn-Y-WC-El-Loco-De-La-Calle-Larga",
+    "year": "1978"
+   },
+   {
+    "catno": "T - 016",
+    "country": "Brazil",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 17156167,
+    "label": [
+     "Tacape",
+     "Série Memória Musical",
+     "Gravações Elétricas S.A.",
+     "Colégio Humboldt",
+     "Estúdios Tacape",
+     "Estúdios Tacape",
+     "Tapecar, Rio De Janeiro"
+    ],
+    "master_id": 3027680,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Anônimo*, Tomás António Gonzaga, Anna Maria Kieffer, Gisela Nogueira, Edelton Gloeden - Marília De Dirceu",
+    "uri": "/release/17156167-An%C3%B4nimo-Tom%C3%A1s-Ant%C3%B3nio-Gonzaga-Anna-Maria-Kieffer-Gisela-Nogueira-Edelton-Gloeden-Mar%C3%ADlia-De-Dirc",
+    "year": "1985"
+   },
+   {
+    "catno": "47 016 1",
+    "country": "Germany",
+    "format": [
+     "Cassette",
+     "Club Edition"
+    ],
+    "id": 14825009,
+    "label": [
+     "Karussell",
+     "Walt Disney Records",
+     "Dinosaurs - Die Dinos",
+     "Karussell Musik & Video GmbH",
+     "Karussell Musik & Video GmbH",
+     "The Walt Disney Company",
+     "Bertelsmann Club",
+     "Copyright Control",
+     "Rabbit-Studio"
+    ],
+    "master_id": 1687532,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Dinosaurs - Die Dinos - Paarungstanz / Der Mächtige Megalosaurus",
+    "uri": "/release/14825009-Various-Dinosaurs-Die-Dinos-Paarungstanz-Der-M%C3%A4chtige-Megalosaurus",
+    "year": "1993"
+   },
+   {
+    "catno": "R - 016",
+    "country": "Poland",
+    "format": [
+     "Cassette",
+     "Album",
+     "Unofficial Release"
+    ],
+    "id": 29473999,
+    "label": [
+     "Remi"
+    ],
+    "master_id": 8670,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "AC/DC - The Razors Edge",
+    "uri": "/release/29473999-ACDC-The-Razors-Edge"
+   },
+   {
+    "catno": "№ 016",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 29653789,
+    "label": [
+     "Орфей",
+     "Классика В Музыке",
+     "ООО \"Маркон\"",
+     "Sony Music Entertainment Inc."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Эдвард Григ* - Пер Гюнт",
+    "uri": "/release/29653789-%D0%AD%D0%B4%D0%B2%D0%B0%D1%80%D0%B4-%D0%93%D1%80%D0%B8%D0%B3-%D0%9F%D0%B5%D1%80-%D0%93%D1%8E%D0%BD%D1%82"
+   },
+   {
+    "catno": "S - 016",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Single"
+    ],
+    "id": 6614499,
+    "label": [
+     "Steady Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "The Guinness Cassanovas - I'm Gonna Make You Love Me",
+    "uri": "/release/6614499-The-Guinness-Cassanovas-Im-Gonna-Make-You-Love-Me"
+   },
+   {
+    "catno": "PN - 016",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Album",
+     "Unofficial Release"
+    ],
+    "id": 8547624,
+    "label": [
+     "Limited Edition",
+     "ООО \"Галактис\"",
+     "Unknown (PN)"
+    ],
+    "master_id": 26480,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Keith Jarrett - Personal Mountains",
+    "uri": "/release/8547624-Keith-Jarrett-Personal-Mountains"
+   },
+   {
+    "catno": "COR - 016-2",
+    "country": "Germany",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 13025221,
+    "label": [
+     "Code Rouge"
+    ],
+    "master_id": 1261820,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Fard & Snaga - Talion II: La Rabia",
+    "uri": "/release/13025221-Fard-Snaga-Talion-II-La-Rabia",
+    "year": "2014"
+   },
+   {
+    "catno": "sbm 016 - 3",
+    "country": "Germany",
+    "format": [
+     "CD",
+     "CD-ROM",
+     "Album",
+     "Promo"
+    ],
+    "id": 27794490,
+    "label": [
+     "Syborgmusic",
+     "World's End Studios",
+     "Bag End Studios"
+    ],
+    "master_id": 1475388,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Paul Roland - Grimm",
+    "uri": "/release/27794490-Paul-Roland-Grimm",
+    "year": "2011"
+   },
+   {
+    "catno": "A - 016",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM"
+    ],
+    "id": 2233289,
+    "label": [
+     "Acuario",
+     "Patrick Jean Boissel",
+     "Estudios Gema"
+    ],
+    "master_id": 345581,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Carlos Hammond - Quiero Escapar",
+    "uri": "/release/2233289-Carlos-Hammond-Quiero-Escapar",
+    "year": "1984"
+   },
+   {
+    "catno": "A 016-D",
+    "country": "US",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 1440858,
+    "label": [
+     "Alias",
+     "Alias Records, Inc.",
+     "Alias",
+     "The Sneetches",
+     "McBean Music",
+     "Rough Trade",
+     "Polygram International",
+     "EMI Miller Music Corp.",
+     "Roarshock",
+     "EBS Home Studio",
+     "Dangerous Rhythm",
+     "Solid Sound Studios, Hoffman Estates, IL",
+     "Nimbus"
+    ],
+    "master_id": 247543,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "The Sneetches - 1985 - 1991",
+    "uri": "/release/1440858-The-Sneetches-1985-1991",
+    "year": "1991"
+   },
+   {
+    "catno": "MC - 016",
+    "country": "Spain",
+    "format": [
+     "Cassette",
+     "Compilation"
+    ],
+    "id": 18006604,
+    "label": [
+     "Altaya",
+     "Universal",
+     "Universal Music Spain S.L.",
+     "Ediciones Altaya S.A.",
+     "Universal Music Spain S.L.",
+     "Ediciones Altaya S.A.",
+     "Universal Music Spain S.L.",
+     "Todo Camarón"
+    ],
+    "master_id": 2051293,
+    "thumb": "",
+    "title": "Camarón De La Isla* - Por Bulerías IV",
+    "uri": "/release/18006604-Camar%C3%B3n-De-La-Isla-Por-Buler%C3%ADas-IV",
+    "year": "2001"
+   },
+   {
+    "catno": "L-016-K",
+    "country": "Spain",
+    "format": [
+     "Box Set",
+     "Vinyl",
+     "LP",
+     "Album",
+     "Stereo"
+    ],
+    "id": 17273851,
+    "label": [
+     "Canoa Records",
+     "Tecnodisco, S.A.",
+     "Cambayá Studios",
+     "Cambayá Records",
+     "Offset ALG, S.A.",
+     "Canoa Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Diego Clavel - 31 Malagueñas",
+    "uri": "/release/17273851-Diego-Clavel-31-Malague%C3%B1as",
+    "year": "1992"
+   },
+   {
+    "catno": "M-016-2",
+    "country": "Argentina",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 19176001,
+    "label": [
+     "Master Inc. S.R.L."
+    ],
+    "master_id": 3002807,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Dr. Tangalanga - Los Llamados Telefónicos Vol.7",
+    "uri": "/release/19176001-Dr-Tangalanga-Los-Llamados-Telef%C3%B3nicos-Vol7",
+    "year": "2000"
+   },
+   {
+    "catno": "NSE - 016 - 02",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album",
+     "Repress"
+    ],
+    "id": 9932967,
+    "label": [
+     "New Standard Elite",
+     "New Standard Elite",
+     "Studio Anders Debeerz",
+     "Studio Anders Debeerz",
+     "Imperial Mastering",
+     "Malevolent Icon Designs",
+     "DGR Inc.",
+     "CD Video Manufacturing"
+    ],
+    "master_id": 846757,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Disentomb - Misery",
+    "uri": "/release/9932967-Disentomb-Misery",
+    "year": "2017"
+   },
+   {
+    "catno": "U-016",
+    "country": "Thailand",
+    "format": [
+     "CD",
+     "Compilation",
+     "Special Edition"
+    ],
+    "id": 17922874,
+    "label": [
+     "Island Records",
+     "Mercury",
+     "Universal Island Records Ltd.",
+     "Universal Island Records Ltd.",
+     "Mercury Records"
+    ],
+    "master_id": 32813,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "U2 - U218 Singles",
+    "uri": "/release/17922874-U2-U218-Singles",
+    "year": "2006"
+   },
+   {
+    "catno": "RC - 016",
+    "country": "Bolivia",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 9008809,
+    "label": [
+     "RCA Victor",
+     "Inbofon Ltda.",
+     "RCA Records",
+     "RCA Victor",
+     "RCA Victor"
+    ],
+    "master_id": 936951,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Los Chalchaleros Con El Bandoneón De Dino Saluzzi - La Cerrillana",
+    "uri": "/release/9008809-Los-Chalchaleros-Con-El-Bandone%C3%B3n-De-Dino-Saluzzi-La-Cerrillana",
+    "year": "1972"
+   },
+   {
+    "catno": "VT-016-2",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 17015034,
+    "label": [
+     "Velvet Music",
+     "Мегалайнер",
+     "Velvet Music",
+     "Velvet Music",
+     "Монолит Рекордс",
+     "ООО \"Первое Музыкальное Издательство\""
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - В Городе Лето. Танцевальные Хиты",
+    "uri": "/release/17015034-Various-%D0%92-%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%B5-%D0%9B%D0%B5%D1%82%D0%BE-%D0%A2%D0%B0%D0%BD%D1%86%D0%B5%D0%B2%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%A5%D0%B8%D1%82%D1%8B",
+    "year": "2007"
+   },
+   {
+    "catno": "BD 016-2",
+    "country": "Hungary",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 4691210,
+    "label": [
+     "B.D. Records",
+     "Joó Produkció",
+     "B.D. Records",
+     "Budaörsi Diszkont",
+     "VTCD"
+    ],
+    "master_id": 961688,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Lilla* - Mély Kék",
+    "uri": "/release/4691210-Lilla-M%C3%A9ly-K%C3%A9k",
+    "year": "1997"
+   },
+   {
+    "catno": "QP 016-2",
+    "country": "US",
+    "format": [
+     "CD",
+     "EP"
+    ],
+    "id": 20258083,
+    "label": [
+     "Quannum Projects",
+     "Sub Verse Music",
+     "The Hut, Oakland",
+     "The Red October Chemical Storage Facility",
+     "The Glue Factory",
+     "Pajama Recording Studios",
+     "Blackalicious Music",
+     "Uppercut Music",
+     "Gifted Music",
+     "Piper's Publishing",
+     "Quannum Projects, LLC",
+     "Quannum Projects, LLC",
+     "EMI MFG."
+    ],
+    "master_id": 32299,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Blackalicious - A2G EP",
+    "uri": "/release/20258083-Blackalicious-A2G-EP",
+    "year": "1999"
+   },
+   {
+    "catno": "PJ 016-2",
+    "country": "Czech Republic",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 7388692,
+    "label": [
+     "Pylyjazz",
+     "P&J Music",
+     "P&J Music",
+     "Studio Svengali"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Jazz Goes To Town - Hradec Králové 1995 - 1998",
+    "uri": "/release/7388692-Various-Jazz-Goes-To-Town-Hradec-Kr%C3%A1lov%C3%A9-1995-1998",
+    "year": "1999"
+   },
+   {
+    "catno": "MW 016-2",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Compilation",
+     "Unofficial Release"
+    ],
+    "id": 25741690,
+    "label": [
+     "Music World",
+     "Music World",
+     "Music World Records",
+     "Music World Series 2000"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Eminem - Eminem",
+    "uri": "/release/25741690-Eminem-Eminem",
+    "year": "2000"
+   }
+  ]
  },
  "search {\"catno\": \"020\", \"label\": \"UAR\", \"per_page\": 50}": {
   "pagination": {
@@ -169,11 +1631,2130 @@
    }
   ]
  },
+ "search {\"catno\": \"020\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 173302
+  },
+  "results": [
+   {
+    "catno": "020",
+    "country": "Argentina",
+    "format": [
+     "Cassette",
+     "EP"
+    ],
+    "id": 15677305,
+    "label": [
+     "Nihil Punk's Attack",
+     "Protesta Distro",
+     "Trece Tumbas",
+     "Atroz Humanidad",
+     "Warpeace Distro",
+     "Organizacion Y Lucha Distro",
+     "Mundo Violento Distro",
+     "Repulsa Records",
+     "Antipöder Distri Pünk"
+    ],
+    "master_id": 2144251,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Nihil* / Dismötivny - Nihilismo Es Infierno",
+    "uri": "/release/15677305-Nihil-Dism%C3%B6tivny-Nihilismo-Es-Infierno",
+    "year": "2020"
+   },
+   {
+    "catno": "CD - 020 - A",
+    "country": "Spain",
+    "format": [
+     "CD",
+     "Single"
+    ],
+    "id": 19916524,
+    "label": [
+     "Salseta Discos"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "La Salseta Del Poble Sec - Botifarra!!!",
+    "uri": "/release/19916524-La-Salseta-Del-Poble-Sec-Botifarra",
+    "year": "1998"
+   },
+   {
+    "catno": "HM - 020 - 4",
+    "country": "Chile",
+    "format": [
+     "Cassette",
+     "Album",
+     "Stereo"
+    ],
+    "id": 26555510,
+    "label": [
+     "Halim Music",
+     "Halim Music Records",
+     "Ciudadano Del Universo Recs"
+    ],
+    "master_id": 3032942,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Diógenes (8) - En Vivo Aquí Antes Que Todo",
+    "uri": "/release/26555510-Di%C3%B3genes-En-Vivo-Aqu%C3%AD-Antes-Que-Todo",
+    "year": "2021"
+   },
+   {
+    "catno": "3-020-1",
+    "country": "Unknown",
+    "format": [
+     "8-Track Cartridge",
+     "Compilation",
+     "Stereo",
+     "Box Set"
+    ],
+    "id": 27937170,
+    "label": [
+     "Reader's Digest",
+     "Reader's Digest",
+     "Reader's Digest",
+     "Reader's Digest",
+     "Reader's Digest",
+     "Reader's Digest",
+     "RCA Records"
+    ],
+    "master_id": 681246,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Arthur Fiedler - The Wonderful World Of Music",
+    "uri": "/release/27937170-Arthur-Fiedler-The-Wonderful-World-Of-Music",
+    "year": "1974"
+   },
+   {
+    "catno": "-020-",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Numbered",
+     "Test Pressing",
+     "White Label"
+    ],
+    "id": 22118206,
+    "label": [
+     "Mendeku Diskak"
+    ],
+    "master_id": 1771615,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Repeat Offender (4) - Demo '20",
+    "uri": "/release/22118206-Repeat-Offender-Demo-20",
+    "year": "2020"
+   },
+   {
+    "catno": "-020-",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Limited Edition"
+    ],
+    "id": 16837863,
+    "label": [
+     "Mendeku Diskak"
+    ],
+    "master_id": 1771615,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Repeat Offender (4) - Demo '20",
+    "uri": "/release/16837863-Repeat-Offender-Demo-20",
+    "year": "2020"
+   },
+   {
+    "catno": "-020-",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Limited Edition"
+    ],
+    "id": 16837965,
+    "label": [
+     "Mendeku Diskak"
+    ],
+    "master_id": 1771615,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Repeat Offender (4) - Demo '20",
+    "uri": "/release/16837965-Repeat-Offender-Demo-20",
+    "year": "2020"
+   },
+   {
+    "catno": "EP - 020 - 10",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 2391651,
+    "label": [
+     "Epitomite Productions",
+     "DGR Inc."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Domination Through Impurity - Masochist",
+    "uri": "/release/2391651-Domination-Through-Impurity-Masochist",
+    "year": "2010"
+   },
+   {
+    "catno": "BX 020 - 2",
+    "country": "Czech Republic",
+    "format": [
+     "CD",
+     "Compilation",
+     "Promo"
+    ],
+    "id": 8477044,
+    "label": [
+     "Fajn Rock Music Production",
+     "Bellatrix records",
+     "Fajn Rock Music",
+     "Bellatrix Studio",
+     "Propast Studio",
+     "Cox Studio",
+     "R & R Music Studio",
+     "Ebony Studio",
+     "Cobra Sound Studio",
+     "Studio Happy"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Fajn Rock Music 1",
+    "uri": "/release/8477044-Various-Fajn-Rock-Music-1",
+    "year": "1997"
+   },
+   {
+    "catno": "AR - 020 - CD",
+    "country": "Spain",
+    "format": [
+     "CDr",
+     "Compilation",
+     "Remastered",
+     "Unofficial Release"
+    ],
+    "id": 29917924,
+    "label": [
+     "Alemix Records S.A.",
+     "Disco Maxi Dance"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Disco Maxi Dance Vol. 20",
+    "uri": "/release/29917924-Various-Disco-Maxi-Dance-Vol-20",
+    "year": "2024"
+   },
+   {
+    "catno": "DT 020 - 7",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM"
+    ],
+    "id": 6508687,
+    "label": [
+     "Discotex Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Peter Hunnigale - Piece Of A Rock",
+    "uri": "/release/6508687-Peter-Hunnigale-Piece-Of-A-Rock"
+   },
+   {
+    "catno": "R - 020 LP",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 15294402,
+    "label": [
+     "Record 83"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Maria Espigal - Vivencias",
+    "uri": "/release/15294402-Maria-Espigal-Vivencias",
+    "year": "1984"
+   },
+   {
+    "catno": "2020",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "Album",
+     "Special Edition"
+    ],
+    "id": 28176472,
+    "label": [
+     "Ébano | Louis Amoeba",
+     "Pablo Martin",
+     "Smickeyyyyyy",
+     "Daniel Alcázar",
+     "Martí Delhom",
+     "Daniel Alcázar",
+     "Albert Canal",
+     "Claudio Oca",
+     "Alberto Urraca",
+     "Luis P. Ayuso"
+    ],
+    "master_id": 3228976,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Ébano (2), Louis Amoeba - Last 2 People On Earth",
+    "uri": "/release/28176472-%C3%89bano-2-Louis-Amoeba-Last-2-People-On-Earth",
+    "year": "2023"
+   },
+   {
+    "catno": "LQ 020 LP",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album",
+     "Mono"
+    ],
+    "id": 2777324,
+    "label": [
+     "Liquidator Music",
+     "Reggae Sideral",
+     "Liquidator Music",
+     "Reggae Sideral",
+     "Liquidator Music",
+     "SST Brüggemann GmbH",
+     "MPO",
+     "El Laboratorio Del Reggae"
+    ],
+    "master_id": 631312,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Los Granadians Del Espacio Exterior - El Temperamental Sonido De Los Granadians Vol. 1",
+    "uri": "/release/2777324-Los-Granadians-Del-Espacio-Exterior-El-Temperamental-Sonido-De-Los-Granadians-Vol-1",
+    "year": "2004"
+   },
+   {
+    "catno": "020",
+    "country": "Poland",
+    "format": [
+     "CDr"
+    ],
+    "id": 9714939,
+    "label": [
+     "eNtivi",
+     "Anty Records",
+     "Archiwum Polskiego Punk Rocka"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Złośliwy Anemik - Rock Na Bagnie 2013",
+    "uri": "/release/9714939-Z%C5%82o%C5%9Bliwy-Anemik-Rock-Na-Bagnie-2013"
+   },
+   {
+    "catno": "L-020",
+    "country": "Lithuania",
+    "format": [
+     "Cassette",
+     "Compilation"
+    ],
+    "id": 3325666,
+    "label": [
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI"
+    ],
+    "master_id": 1008270,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Romas Dambrauskas - Kolekcija (1988 - 1991)",
+    "uri": "/release/3325666-Romas-Dambrauskas-Kolekcija-1988-1991",
+    "year": "1996"
+   },
+   {
+    "catno": "Y-020",
+    "country": "Japan",
+    "format": [
+     "CDr"
+    ],
+    "id": 11204579,
+    "label": [
+     "Y Records",
+     "Y Records",
+     "Extremy Negative Minds",
+     "Extremy Negative Minds"
+    ],
+    "master_id": 1319206,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Mortify (10) - Demo 2017",
+    "uri": "/release/11204579-Mortify-Demo-2017",
+    "year": "2017"
+   },
+   {
+    "catno": "L-020",
+    "country": "Lithuania",
+    "format": [
+     "Cassette",
+     "Compilation",
+     "Repress"
+    ],
+    "id": 8588830,
+    "label": [
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI"
+    ],
+    "master_id": 1008270,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Romas Dambrauskas - Kolekcija (1988 - 1991)",
+    "uri": "/release/8588830-Romas-Dambrauskas-Kolekcija-1988-1991"
+   },
+   {
+    "catno": "L-020",
+    "country": "Lithuania",
+    "format": [
+     "Cassette",
+     "Compilation",
+     "Repress"
+    ],
+    "id": 29437501,
+    "label": [
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI"
+    ],
+    "master_id": 1008270,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Romas Dambrauskas - Kolekcija (1988 - 1991)",
+    "uri": "/release/29437501-Romas-Dambrauskas-Kolekcija-1988-1991"
+   },
+   {
+    "catno": "L-020",
+    "country": "Lithuania",
+    "format": [
+     "Cassette",
+     "Compilation",
+     "Repress"
+    ],
+    "id": 29419867,
+    "label": [
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI"
+    ],
+    "master_id": 1008270,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Romas Dambrauskas - Kolekcija (1988 - 1991)",
+    "uri": "/release/29419867-Romas-Dambrauskas-Kolekcija-1988-1991",
+    "year": "1998"
+   },
+   {
+    "catno": "L-020",
+    "country": "Lithuania",
+    "format": [
+     "Cassette",
+     "Compilation",
+     "Repress"
+    ],
+    "id": 30430889,
+    "label": [
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI"
+    ],
+    "master_id": 1008270,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Romas Dambrauskas - Kolekcija (1988 - 1991)",
+    "uri": "/release/30430889-Romas-Dambrauskas-Kolekcija-1988-1991"
+   },
+   {
+    "catno": "L-020",
+    "country": "Lithuania",
+    "format": [
+     "Cassette",
+     "Compilation",
+     "Repress"
+    ],
+    "id": 14879098,
+    "label": [
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI",
+     "AZBI"
+    ],
+    "master_id": 1008270,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Romas Dambrauskas - Kolekcija (1988 - 1991)",
+    "uri": "/release/14879098-Romas-Dambrauskas-Kolekcija-1988-1991"
+   },
+   {
+    "catno": "L-B.O.W - 020 -",
+    "country": "Germany",
+    "format": [
+     "Cassette",
+     "Single Sided",
+     "Mixtape",
+     "Promo"
+    ],
+    "id": 21968236,
+    "label": [
+     "L-Bow Productions",
+     "MZEE Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "DJ Ikom - Mixtape Massacre - Ikom Ix_perience Pt. 3",
+    "uri": "/release/21968236-DJ-Ikom-Mixtape-Massacre-Ikom-Ix_perience-Pt-3",
+    "year": "2004"
+   },
+   {
+    "catno": "NSE - 020 - 02",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album",
+     "Repress"
+    ],
+    "id": 15494963,
+    "label": [
+     "New Standard Elite",
+     "CD Video Manufacturing"
+    ],
+    "master_id": 1584129,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Iniquitous Deeds - Incessant Hallucinations",
+    "uri": "/release/15494963-Iniquitous-Deeds-Incessant-Hallucinations",
+    "year": "2015"
+   },
+   {
+    "catno": "L-020",
+    "country": "Taiwan",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 25997575,
+    "label": [
+     "Lennon Records",
+     "Cherry Red",
+     "Cherry Red Records",
+     "Cherry Red Records",
+     "Cherry Red Records",
+     "Lennon Records",
+     "Lennon Records"
+    ],
+    "master_id": 4149,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Felt = 情咸樂章合唱團* - Me And A Monkey On The Moon",
+    "uri": "/release/25997575-Felt-%E6%83%85%E5%92%B8%E6%A8%82%E7%AB%A0%E5%90%88%E5%94%B1%E5%9C%98-Me-And-A-Monkey-On-The-Moon",
+    "year": "1989"
+   },
+   {
+    "catno": "S 020",
+    "country": "Sweden",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Single"
+    ],
+    "id": 7844584,
+    "label": [
+     "Zamba",
+     "Zamba",
+     "Zamba Studio"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Quil - Read It In Your Eyes / Hiroshima (When Will It End)",
+    "uri": "/release/7844584-Quil-Read-It-In-Your-Eyes-Hiroshima-When-Will-It-End",
+    "year": "1987"
+   },
+   {
+    "catno": "020 020-1",
+    "country": "Austria",
+    "format": [
+     "Vinyl",
+     "LP"
+    ],
+    "id": 13422460,
+    "label": [
+     "SSM Records",
+     "Chappell Wien",
+     "Sica-Sound-Music",
+     "Intersong Musikverlag"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Heinz Hruza Trio* / Junior Frank Band - Heinz Hruza Trio / Junior Frank Band",
+    "uri": "/release/13422460-Heinz-Hruza-Trio-Junior-Frank-Band-Heinz-Hruza-Trio-Junior-Frank-Band",
+    "year": "1985"
+   },
+   {
+    "catno": "525 020 - 2",
+    "country": "Germany",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 15861264,
+    "label": [
+     "Polydor"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Das Goldene Weihnachtswunschkonzert Der Chöre",
+    "uri": "/release/15861264-Various-Das-Goldene-Weihnachtswunschkonzert-Der-Ch%C3%B6re",
+    "year": "1994"
+   },
+   {
+    "catno": "E 020",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation",
+     "Club Edition"
+    ],
+    "id": 3860143,
+    "label": [
+     "Deutscher Schallplattenclub",
+     "Deutscher Schallplattenclub",
+     "Carl Lindström GmbH",
+     "Carl Lindström GmbH"
+    ],
+    "master_id": 2568881,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Georg Kreisler, Topsy Küppers - Gehn Ma Tauben Vergiften",
+    "uri": "/release/3860143-Georg-Kreisler-Topsy-K%C3%BCppers-Gehn-Ma-Tauben-Vergiften",
+    "year": "1964"
+   },
+   {
+    "catno": "NSE - 020 - 01",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 7076631,
+    "label": [
+     "New Standard Elite",
+     "New Standard Elite",
+     "Imperial Mastering",
+     "CD Video Manufacturing"
+    ],
+    "master_id": 1584129,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Iniquitous Deeds - Incessant Hallucinations",
+    "uri": "/release/7076631-Iniquitous-Deeds-Incessant-Hallucinations",
+    "year": "2015"
+   },
+   {
+    "catno": "A-020",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album",
+     "Stereo"
+    ],
+    "id": 15351466,
+    "label": [
+     "Blau",
+     "Blau",
+     "Ediciones M.A. Sancho",
+     "Discos CBS, S.A., Madrid",
+     "Indugraf Madrid, S.A.",
+     "Estudios Sonocentro"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Partaka - Per Sempre Més",
+    "uri": "/release/15351466-Partaka-Per-Sempre-M%C3%A9s",
+    "year": "1986"
+   },
+   {
+    "catno": "020 020 B",
+    "country": "Brazil",
+    "format": [
+     "Vinyl",
+     "LP"
+    ],
+    "id": 14908219,
+    "label": [
+     "Baccarola"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Belo Xis - Sambando no Meio do Povo",
+    "uri": "/release/14908219-Belo-Xis-Sambando-no-Meio-do-Povo",
+    "year": "1982"
+   },
+   {
+    "catno": "JDP 020 - 2",
+    "country": "Malaysia",
+    "format": [
+     "CD",
+     "Unofficial Release"
+    ],
+    "id": 13994590,
+    "label": [
+     "JD Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Oasis (2) - The Secret Life Of Arabia (Disc 2)",
+    "uri": "/release/13994590-Oasis-The-Secret-Life-Of-Arabia-Disc-2",
+    "year": "1996"
+   },
+   {
+    "catno": "S 020",
+    "country": "Uruguay",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Single"
+    ],
+    "id": 10849564,
+    "label": [
+     "ANTAR",
+     "Onix"
+    ],
+    "master_id": 1277345,
+    "thumb": "",
+    "title": "Julio Jaramillo - Nuestro Juramento / Sombras",
+    "uri": "/release/10849564-Julio-Jaramillo-Nuestro-Juramento-Sombras"
+   },
+   {
+    "catno": "L-020",
+    "country": "Asia",
+    "format": [
+     "CD",
+     "Compilation",
+     "Unofficial Release"
+    ],
+    "id": 4744807,
+    "label": [
+     "Sony Music",
+     "Warner Strategic Marketing",
+     "Sony Music Asia",
+     "Sony Music Asia",
+     "Sony Music Asia"
+    ],
+    "master_id": 2285563,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - The Power Of Love 2",
+    "uri": "/release/4744807-Various-The-Power-Of-Love-2",
+    "year": "2003"
+   },
+   {
+    "catno": "TT - 020 EL",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\""
+    ],
+    "id": 734062,
+    "label": [
+     "Toma Toma Records",
+     "Estudios Tabalet"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "La Policia Dl Paraiso - Todo Es De Color",
+    "uri": "/release/734062-La-Policia-Dl-Paraiso-Todo-Es-De-Color",
+    "year": "1991"
+   },
+   {
+    "catno": "38 020 - VL",
+    "country": "Unknown",
+    "format": [
+     "Vinyl",
+     "LP"
+    ],
+    "id": 16014473,
+    "label": [
+     "WEA"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Grödner Musikanten - Echo Der Dolomiten",
+    "uri": "/release/16014473-Gr%C3%B6dner-Musikanten-Echo-Der-Dolomiten"
+   },
+   {
+    "catno": "CH - 020 CD",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Compilation",
+     "Mixed"
+    ],
+    "id": 168207,
+    "label": [
+     "Choice Productions",
+     "Deep House Fantasies"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Deep House Fantasies 1",
+    "uri": "/release/168207-Various-Deep-House-Fantasies-1",
+    "year": "2001"
+   },
+   {
+    "catno": "E 020",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation",
+     "Club Edition",
+     "Mono"
+    ],
+    "id": 22664513,
+    "label": [
+     "Deutscher Schallplattenclub",
+     "Deutscher Schallplattenclub",
+     "Carl Lindström GmbH",
+     "Carl Lindström GmbH"
+    ],
+    "master_id": 2568881,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Georg Kreisler, Topsy Küppers - Gehn Ma Tauben Vergiften",
+    "uri": "/release/22664513-Georg-Kreisler-Topsy-K%C3%BCppers-Gehn-Ma-Tauben-Vergiften"
+   },
+   {
+    "catno": "1-020 S",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation"
+    ],
+    "id": 9611678,
+    "label": [
+     "Hispavox"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Unknown Artist - Un Homenaje Al Rey Del Rock",
+    "uri": "/release/9611678-Unknown-Artist-Un-Homenaje-Al-Rey-Del-Rock",
+    "year": "1977"
+   },
+   {
+    "catno": "D - 020",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Album",
+     "Unofficial Release"
+    ],
+    "id": 8270112,
+    "label": [
+     "Not On Label"
+    ],
+    "master_id": 797810,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Vinnie Moore - The Maze",
+    "uri": "/release/8270112-Vinnie-Moore-The-Maze"
+   },
+   {
+    "catno": "QP 020-1",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 243004,
+    "label": [
+     "Quannum Projects",
+     "Sub Verse Music",
+     "Quannum Projects, LLC",
+     "Mo Wax Labels Ltd.",
+     "Quannum Projects, LLC",
+     "Quannum Projects, LLC",
+     "Blackalicious Music",
+     "Asia's Music",
+     "Reconstruction",
+     "Mo Wax Music Ltd.",
+     "MCA Music",
+     "Copyright Control",
+     "Dread Piper Publishing",
+     "Mas Anova Music",
+     "The Hut, Oakland",
+     "Live Oak Studios",
+     "Pajama Recording Studios",
+     "Live Oak Studios",
+     "The Glue Factory",
+     "Pajama Recording Studios"
+    ],
+    "master_id": 32311,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Blackalicious - Nia",
+    "uri": "/release/243004-Blackalicious-Nia",
+    "year": "2000"
+   },
+   {
+    "catno": "MC - 020",
+    "country": "Spain",
+    "format": [
+     "Cassette",
+     "Compilation"
+    ],
+    "id": 18007015,
+    "label": [
+     "Altaya",
+     "Universal",
+     "Universal Music Spain S.L.",
+     "Universal Music Spain S.L.",
+     "Universal Music Spain S.L.",
+     "Ediciones Altaya S.A.",
+     "Ediciones Altaya S.A.",
+     "Todo Camarón"
+    ],
+    "master_id": 2051305,
+    "thumb": "",
+    "title": "Camarón De La Isla* - Camarón Por Descubrir",
+    "uri": "/release/18007015-Camar%C3%B3n-De-La-Isla-Camar%C3%B3n-Por-Descubrir",
+    "year": "2001"
+   },
+   {
+    "catno": "UR 020-2",
+    "country": "Ukraine",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 30749277,
+    "label": [
+     "Universal",
+     "Астра",
+     "Universal Music Russia",
+     "Ukrainian Records"
+    ],
+    "master_id": 3494127,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Стоп, Снято! Музыка Известных Кинофильмов",
+    "uri": "/release/30749277-Various-%D0%A1%D1%82%D0%BE%D0%BF-%D0%A1%D0%BD%D1%8F%D1%82%D0%BE-%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B0-%D0%98%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D1%85-%D0%9A%D0%B8%D0%BD%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%BE%D0%B2",
+    "year": "2002"
+   },
+   {
+    "catno": "Z - 020",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM"
+    ],
+    "id": 964215,
+    "label": [
+     "K.R.B.",
+     "Studios K.R.B.",
+     "Tecnodisco, S.A.",
+     "K.R.B. S.L.",
+     "Contraseña S.L.",
+     "Graficas Valti S.L."
+    ],
+    "master_id": 3807207,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Walking Flowers - A Lover Spurned",
+    "uri": "/release/964215-Walking-Flowers-A-Lover-Spurned",
+    "year": "1995"
+   },
+   {
+    "catno": "S - 020",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "Single"
+    ],
+    "id": 11633784,
+    "label": [
+     "Blau",
+     "Producciones Blau, S.A.",
+     "Sonic, S.A.",
+     "Ediciones M.A. Sancho"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Tomeu Penya - En Cara-Dura, Encara Dura / Nina, Ma Vida",
+    "uri": "/release/11633784-Tomeu-Penya-En-Cara-Dura-Encara-Dura-Nina-Ma-Vida",
+    "year": "1984"
+   },
+   {
+    "catno": "A - 020",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Album",
+     "Misprint",
+     "Reissue",
+     "Unofficial Release"
+    ],
+    "id": 7566251,
+    "label": [
+     "Агат",
+     "Agat Company Ltd.",
+     "Agat Company Ltd."
+    ],
+    "master_id": 42574,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Eloy - Dawn",
+    "uri": "/release/7566251-Eloy-Dawn",
+    "year": "1998"
+   },
+   {
+    "catno": "M - 020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 3963820,
+    "label": [
+     "Mate"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "La Cosa Nostra Ltd. - La Cossa Nostra Ltd.",
+    "uri": "/release/3963820-La-Cosa-Nostra-Ltd-La-Cossa-Nostra-Ltd",
+    "year": "1973"
+   },
+   {
+    "catno": "M - 020",
+    "country": "Thailand",
+    "format": [
+     "Cassette",
+     "Album",
+     "Compilation"
+    ],
+    "id": 6331518,
+    "label": [
+     "ONPA Stereo"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - เพลงชีวิต ร้าว Vol. 1",
+    "uri": "/release/6331518-Various-%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%8A%E0%B8%A7%E0%B8%95-%E0%B8%A3%E0%B8%B2%E0%B8%A7-Vol-1"
+   },
+   {
+    "catno": "M-020-2",
+    "country": "Lithuania",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 2374786,
+    "label": [
+     "Monaco",
+     "AP Sound Design"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Išjunk Šviesą - Deficitas",
+    "uri": "/release/2374786-I%C5%A1junk-%C5%A0vies%C4%85-Deficitas",
+    "year": "2007"
+   }
+  ]
+ },
  "search {\"catno\": \"030\", \"label\": \"Mean't\", \"per_page\": 50}": {
   "pagination": {
    "items": 0
   },
   "results": []
+ },
+ "search {\"catno\": \"030\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 115798
+  },
+  "results": [
+   {
+    "catno": "DC - 030 - A",
+    "country": "Spain",
+    "format": [
+     "CD",
+     "Maxi-Single"
+    ],
+    "id": 8738077,
+    "label": [
+     "Da Cappo Producciones Musicales",
+     "Da Cappo Producciones Musicales",
+     "Da Cappo Producciones Musicales"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Joy Palace Mallorca - Don't Stop The Dance",
+    "uri": "/release/8738077-Joy-Palace-Mallorca-Dont-Stop-The-Dance",
+    "year": "1999"
+   },
+   {
+    "catno": "TCY - 030 - V",
+    "country": "Switzerland",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "EP",
+     "Limited Edition"
+    ],
+    "id": 9914797,
+    "label": [
+     "TCY-Records",
+     "Block Shock Recordings",
+     "TCY-Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "The Pinstripes (2) - Gotta Roll ",
+    "uri": "/release/9914797-The-Pinstripes-Gotta-Roll-",
+    "year": "2017"
+   },
+   {
+    "catno": "TP 030 - P",
+    "country": "Netherlands",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "White Label"
+    ],
+    "id": 3799581,
+    "label": [
+     "2-Play Pro"
+    ],
+    "master_id": 484222,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "DJ Precision & The Freak - The Progress",
+    "uri": "/release/3799581-DJ-Precision-The-Freak-The-Progress",
+    "year": "2003"
+   },
+   {
+    "catno": "FREE - 030 - CD",
+    "country": "Spain",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 9869592,
+    "label": [
+     "Free Records",
+     "Sorgiñe Diskak",
+     "Risc, Cía Discográfica"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Flema (4) - Flema",
+    "uri": "/release/9869592-Flema-Flema",
+    "year": "1995"
+   },
+   {
+    "catno": "030-4",
+    "country": "Hungary",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 16296248,
+    "label": [
+     "Maxum 69",
+     "Echo Records",
+     "Maxum 69",
+     "Echo Records",
+     "Maxum 69",
+     "Echo Records",
+     "Kenson Optical",
+     "Tom-Tom Studio"
+    ],
+    "master_id": 1469464,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Szentpéteri Csilla - Időzónák",
+    "uri": "/release/16296248-Szentp%C3%A9teri-Csilla-Id%C5%91z%C3%B3n%C3%A1k",
+    "year": "2003"
+   },
+   {
+    "catno": "NSE - 030 - 01",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 9181706,
+    "label": [
+     "New Standard Elite",
+     "New Standard Elite",
+     "Infected Studios",
+     "Inurn Productions",
+     "Inurn Productions",
+     "CD Video Manufacturing"
+    ],
+    "master_id": 1969996,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Abnormal Inhumane - Consuming The Infinity",
+    "uri": "/release/9181706-Abnormal-Inhumane-Consuming-The-Infinity",
+    "year": "2016"
+   },
+   {
+    "catno": "030-2",
+    "country": "Hungary",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 11042014,
+    "label": [
+     "Maxum 69",
+     "Echo Records",
+     "Maxum 69",
+     "Echo Records",
+     "Maxum 69",
+     "Echo Records",
+     "Kenson Optical",
+     "Tom-Tom Studio"
+    ],
+    "master_id": 1469464,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Szentpéteri Csilla - Időzónák",
+    "uri": "/release/11042014-Szentp%C3%A9teri-Csilla-Id%C5%91z%C3%B3n%C3%A1k",
+    "year": "2003"
+   },
+   {
+    "catno": "547 030 - 1",
+    "country": "France",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album",
+     "Reissue"
+    ],
+    "id": 304642,
+    "label": [
+     "Kalakuta",
+     "PolyGram",
+     "Barclay France",
+     "FAK",
+     "FAK",
+     "Arc Studio, Lagos",
+     "Translab",
+     "DFI",
+     "DCNI",
+     "EMI Music Publishing France",
+     "Barclay France",
+     "Barclay France"
+    ],
+    "master_id": 150519,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Fela Ransome Kuti* & Africa 70 - Expensive Shit",
+    "uri": "/release/304642-Fela-Ransome-Kuti-Africa-70-Expensive-Shit",
+    "year": "1997"
+   },
+   {
+    "catno": "F 030 S",
+    "country": "France",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Single",
+     "Limited Edition"
+    ],
+    "id": 328731,
+    "label": [
+     "F Communications"
+    ],
+    "master_id": 369,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "St Germain - Alabama Blues",
+    "uri": "/release/328731-St-Germain-Alabama-Blues",
+    "year": "1995"
+   },
+   {
+    "catno": "L-030-E",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 13201037,
+    "label": [
+     "Cambayá Records"
+    ],
+    "master_id": 1541495,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Los Burton - Al Lado Del Mar",
+    "uri": "/release/13201037-Los-Burton-Al-Lado-Del-Mar",
+    "year": "1994"
+   },
+   {
+    "catno": "I-030-A",
+    "country": "Malaysia",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 23186867,
+    "label": [
+     "IRAMA IMI",
+     "Irama IMI Sdn Bhd",
+     "Irama IMI Sdn Bhd",
+     "Form Recording Studio, Singapore"
+    ],
+    "master_id": 2628542,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "U-Topia (3) - Maya Percintaan",
+    "uri": "/release/23186867-U-Topia-Maya-Percintaan",
+    "year": "1991"
+   },
+   {
+    "catno": "P-030-E",
+    "country": "Spain",
+    "format": [
+     "CD"
+    ],
+    "id": 38033814,
+    "label": [
+     "Orbis Classics"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Johann Sebastian Bach, Chen Pi-Hsien - Variaciones Goldberg",
+    "uri": "/release/38033814-Johann-Sebastian-Bach-Chen-Pi-Hsien-Variaciones-Goldberg",
+    "year": "1997"
+   },
+   {
+    "catno": "37 030 4",
+    "country": "Europe",
+    "format": [
+     "CD"
+    ],
+    "id": 8237849,
+    "label": [
+     "Karussell",
+     "Walt Disney Pictures",
+     "PMDC, Germany",
+     "Karussell Musik & Video GmbH",
+     "The Walt Disney Company (Germany) GmbH",
+     "Walt Disney Music Company"
+    ],
+    "master_id": 236455,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Der König Der Löwen (Original Hörspiel Zum Film)",
+    "uri": "/release/8237849-Various-Der-K%C3%B6nig-Der-L%C3%B6wen-Original-H%C3%B6rspiel-Zum-Film",
+    "year": "1994"
+   },
+   {
+    "catno": "DR - 030",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Album",
+     "Unofficial Release"
+    ],
+    "id": 10417886,
+    "label": [
+     "Virgin",
+     "Unknown (DR)"
+    ],
+    "master_id": 78725,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Sacred Spirit - Volume 2: Culture Clash",
+    "uri": "/release/10417886-Sacred-Spirit-Volume-2-Culture-Clash"
+   },
+   {
+    "catno": "030-2",
+    "country": "Venezuela",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 13039439,
+    "label": [
+     "Total Music",
+     "Universal",
+     "Total Music Distributors C.A.",
+     "Universal Music Venezuela S.A.",
+     "Total Music Distributors C.A."
+    ],
+    "master_id": 553072,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Miranda (5) - Fiesta (The Album)",
+    "uri": "/release/13039439-Miranda-Fiesta-The-Album",
+    "year": "2000"
+   },
+   {
+    "catno": "030-2",
+    "country": "Hungary",
+    "format": [
+     "CD",
+     "Album",
+     "Promo"
+    ],
+    "id": 12937537,
+    "label": [
+     "Echo Records",
+     "Maxum 69",
+     "Maxum 69",
+     "Echo Records",
+     "Maxum 69",
+     "Echo Records",
+     "Kenson Optical",
+     "Tom-Tom Studio"
+    ],
+    "master_id": 1469464,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Szentpéteri Csilla - Időzónák",
+    "uri": "/release/12937537-Szentp%C3%A9teri-Csilla-Id%C5%91z%C3%B3n%C3%A1k",
+    "year": "2003"
+   },
+   {
+    "catno": "I-030-A",
+    "country": "Malaysia",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 7496235,
+    "label": [
+     "Karya Music Production",
+     "Irama IMI Sdn Bhd",
+     "Irama IMI Sdn Bhd",
+     "Form Recording Studio, Singapore"
+    ],
+    "master_id": 2628542,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "U-Topia (3) - Maya Percintaan",
+    "uri": "/release/7496235-U-Topia-Maya-Percintaan",
+    "year": "1991"
+   },
+   {
+    "catno": "PN - 030",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Album",
+     "Reissue",
+     "Unofficial Release",
+     "Stereo"
+    ],
+    "id": 15323949,
+    "label": [
+     "Limited Edition",
+     "Salle Pleyel",
+     "Unknown (PN)"
+    ],
+    "master_id": 26275,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Keith Jarrett - Paris Concert",
+    "uri": "/release/15323949-Keith-Jarrett-Paris-Concert",
+    "year": "1998"
+   },
+   {
+    "catno": "S - 030",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Single"
+    ],
+    "id": 6606531,
+    "label": [
+     "Steady Records"
+    ],
+    "master_id": 832096,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Ernie Smith - Ride On Sammy / Guava Jelly",
+    "uri": "/release/6606531-Ernie-Smith-Ride-On-Sammy-Guava-Jelly"
+   },
+   {
+    "catno": "LM - 030 CD",
+    "country": "Spain",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 4858397,
+    "label": [
+     "Locomotive Music",
+     "Studio Underground",
+     "Digitalfabriken"
+    ],
+    "master_id": 590721,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Adhesive (2) -  From Left To Right: Adhesive ",
+    "uri": "/release/4858397-Adhesive-From-Left-To-Right-Adhesive-",
+    "year": "1999"
+   },
+   {
+    "catno": "CH - 030 CD",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Compilation",
+     "Mixed"
+    ],
+    "id": 14947313,
+    "label": [
+     "Choice Productions",
+     "Chill House",
+     "Millennium Records Ltd."
+    ],
+    "master_id": 1779830,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Chill House Vol. 6",
+    "uri": "/release/14947313-Various-Chill-House-Vol-6",
+    "year": "2001"
+   },
+   {
+    "catno": "41-030 M",
+    "country": "Spain",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM",
+     "Maxi-Single"
+    ],
+    "id": 7660834,
+    "label": [
+     "Nuevos Medios",
+     "Rough Trade",
+     "Rough Trade Records",
+     "Warner Bros. Music Ltd.",
+     "Plangent Visions Music Ltd.",
+     "A.T.V. Music",
+     "COFASA",
+     "FOCO, S. A.",
+     "MPO",
+     "Nuevos Medios S.A."
+    ],
+    "master_id": 16987,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Robert Wyatt - Shipbuilding / Memories Of You / Round Midnight",
+    "uri": "/release/7660834-Robert-Wyatt-Shipbuilding-Memories-Of-You-Round-Midnight",
+    "year": "1983"
+   },
+   {
+    "catno": "DM-030-2",
+    "country": "South Korea",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 19924723,
+    "label": [
+     "DMR",
+     "Digital Media",
+     "Sehan Media Corp.",
+     "DMR"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "플레이어 - Player-SS",
+    "uri": "/release/19924723-%ED%94%8C%EB%A0%88%EC%9D%B4%EC%96%B4-Player-SS",
+    "year": "1997"
+   },
+   {
+    "catno": "U 030-4",
+    "country": "Norway",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 24054287,
+    "label": [
+     "Uniton Records",
+     "Rosenborg Studio"
+    ],
+    "master_id": 2729555,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Ketil Bjørnstad - Preludes Vol. 2",
+    "uri": "/release/24054287-Ketil-Bj%C3%B8rnstad-Preludes-Vol-2",
+    "year": "1985"
+   },
+   {
+    "catno": "TT - 030",
+    "country": "Brazil",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 7117178,
+    "label": [
+     "Top Tape",
+     "Top Tape Musica Ltda."
+    ],
+    "master_id": 2192710,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "The Walkers (2) - There's No More Corn On The Brasos",
+    "uri": "/release/7117178-The-Walkers-Theres-No-More-Corn-On-The-Brasos",
+    "year": "1972"
+   },
+   {
+    "catno": "15 030 0",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Club Edition",
+     "Stereo"
+    ],
+    "id": 10117305,
+    "label": [
+     "Capriccio",
+     "Impression",
+     "Capriccio",
+     "TELDEC",
+     "Delta Music GMBH",
+     "Studio Lukaskirche, Dresden"
+    ],
+    "master_id": 1177478,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Akademie Für Alte Musik Berlin, Telemann* • Blavet* • Geminiani* - Concerti Grossi (Burlesque De Quixote · Flötenkonzerte · Concerto Grosso) ",
+    "uri": "/release/10117305-Akademie-F%C3%BCr-Alte-Musik-Berlin-Telemann-Blavet-Geminiani-Concerti-Grossi-Burlesque-De-Quixote-Fl%C3%B6t",
+    "year": "1988"
+   },
+   {
+    "catno": "S.S. - 030",
+    "country": "UK",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 10787161,
+    "label": [
+     "Sirocco",
+     "Tips",
+     "Tips Exports",
+     "Serengeti Sirocco",
+     "Serengeti Sirocco",
+     "Serengeti Sirocco Ltd.",
+     "Serengeti Sirocco Ltd."
+    ],
+    "master_id": 1438273,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Anu Malik - Zaalim",
+    "uri": "/release/10787161-Anu-Malik-Zaalim",
+    "year": "1994"
+   },
+   {
+    "catno": "M-030-2",
+    "country": "Lithuania",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 6287132,
+    "label": [
+     "Monaco",
+     "Baltic Optical Disc"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Klubas.lt Hitai",
+    "uri": "/release/6287132-Various-Klubaslt-Hitai",
+    "year": "2008"
+   },
+   {
+    "catno": "MW 030-2",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Compilation",
+     "Unofficial Release"
+    ],
+    "id": 25742503,
+    "label": [
+     "Music World Records",
+     "Music World Records",
+     "Music World Records",
+     "Music World Series 2000"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Limp Bizkit - Music World Series 2000",
+    "uri": "/release/25742503-Limp-Bizkit-Music-World-Series-2000",
+    "year": "2000"
+   },
+   {
+    "catno": "103 030",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "Single",
+     "Stereo"
+    ],
+    "id": 3853431,
+    "label": [
+     "Island Records",
+     "Island Records",
+     "Ariola Eurodisc GmbH",
+     "Island Records Ltd.",
+     "Airstream Music Ltd.",
+     "Chappell Music",
+     "Rydim Music Ltd.",
+     "Edizioni Curci",
+     "Blue Mountain Music Ltd.",
+     "Sonopress"
+    ],
+    "master_id": 67437,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Grace Jones - I've Seen That Face Before (Libertango) / Warm Leatherette",
+    "uri": "/release/3853431-Grace-Jones-Ive-Seen-That-Face-Before-Libertango-Warm-Leatherette",
+    "year": "1981"
+   },
+   {
+    "catno": "42 030 7",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Club Edition"
+    ],
+    "id": 14771818,
+    "label": [
+     "EMI Electrola",
+     "His Master's Voice",
+     "EMI"
+    ],
+    "master_id": 845311,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Joseph Haydn - Die Jahreszeiten - Auszüge",
+    "uri": "/release/14771818-Joseph-Haydn-Die-Jahreszeiten-Ausz%C3%BCge",
+    "year": "1973"
+   },
+   {
+    "catno": "030-C",
+    "country": "Algeria",
+    "format": [
+     "CD"
+    ],
+    "id": 11084940,
+    "label": [
+     "Belda Diffusion",
+     "Belda Diffusion"
+    ],
+    "master_id": 4108324,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Alla Et Son Luth Errant* - Zahra",
+    "uri": "/release/11084940-Alla-Et-Son-Luth-Errant-Zahra"
+   },
+   {
+    "catno": "1030-5",
+    "country": "Brazil",
+    "format": [
+     "DVD",
+     "DVD-Video"
+    ],
+    "id": 5253859,
+    "label": [
+     "Anthem",
+     "Coming Home Studios",
+     "Sum Records",
+     "Sonopress-Rimo da Amazônia Indústria e Comércio Fonográfica Ltda.",
+     "Sum Records",
+     "Sum Records",
+     "Metalworks Studios",
+     "Gateway Mastering"
+    ],
+    "master_id": 33762,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Rush - Rush In Rio",
+    "uri": "/release/5253859-Rush-Rush-In-Rio",
+    "year": "2003"
+   },
+   {
+    "catno": "55-030",
+    "country": "Brazil",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 12425595,
+    "label": [
+     "Egrem",
+     "Velas",
+     "Rádio Cidade FM"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - O Melhor Da Salsa E Merengue Na Cidade 96.9 FM",
+    "uri": "/release/12425595-Various-O-Melhor-Da-Salsa-E-Merengue-Na-Cidade-969-FM"
+   },
+   {
+    "catno": "LS - 030",
+    "country": "Bolivia",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "33 ⅓ RPM",
+     "Single"
+    ],
+    "id": 25774744,
+    "label": [
+     "Lyra",
+     "Lyra",
+     "Industrias Fonoelectricas Lyra",
+     "Discolandia Dueri & Cia. Ltda.",
+     "Imprenta Industrias \"Lyra\""
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Orquesta Guantanamera - Carnaval Paceño 81",
+    "uri": "/release/25774744-Orquesta-Guantanamera-Carnaval-Pace%C3%B1o-81",
+    "year": "1981"
+   },
+   {
+    "catno": "030",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM",
+     "EP"
+    ],
+    "id": 3377937,
+    "label": [
+     "Double A Records",
+     "Enola Records",
+     "Pauler Acoustics"
+    ],
+    "master_id": 405713,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Enola Gay (6) - Censored Bodies - Human Fission",
+    "uri": "/release/3377937-Enola-Gay-Censored-Bodies-Human-Fission",
+    "year": "1990"
+   },
+   {
+    "catno": "474 030.2",
+    "country": "France",
+    "format": [
+     "CD",
+     "Maxi-Single"
+    ],
+    "id": 1555762,
+    "label": [
+     "Mascotte Music",
+     "Mascotte Music",
+     "Discoinn Srl",
+     "Many Edizioni Musicali S.r.l.",
+     "Scorpio Music (Black Scorpio)",
+     "Discoinn Srl",
+     "Mascotte Music",
+     "EMI Distribution",
+     "Alby Studio",
+     "Alby Studio"
+    ],
+    "master_id": 56890,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "The All Beats* - Runaway",
+    "uri": "/release/1555762-The-All-Beats-Runaway",
+    "year": "1994"
+   },
+   {
+    "catno": "1030-5",
+    "country": "Brazil",
+    "format": [
+     "DVD",
+     "DVD-Video",
+     "Multichannel",
+     "Repress"
+    ],
+    "id": 18771526,
+    "label": [
+     "Sum Records",
+     "Coming Home Studios",
+     "Anthem Music Video",
+     "Sum Records",
+     "Sum Records",
+     "Coming Home Studios",
+     "Coming Home Studios",
+     "Anthem Entertainment",
+     "Anthem Entertainment",
+     "Core Music Publishing",
+     "Stealing Time, Toronto, ON",
+     "School, Toronto, ON",
+     "Toybox, Toronto, ON",
+     "Manta Digital Sound And Picture",
+     "Coming Home Studios",
+     "Departure Studios, Los Angeles, CA",
+     "Trax Records, North Hollywood, Ca",
+     "MX Entertainment",
+     "The Post Group",
+     "Metalworks Studios",
+     "Gateway Mastering",
+     "Sonopress-Rimo da Amazônia Indústria e Comércio Fonográfica Ltda.",
+     "CDI Music Ltda.",
+     "CDI Music Ltda."
+    ],
+    "master_id": 33762,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Rush - Rush In Rio",
+    "uri": "/release/18771526-Rush-Rush-In-Rio",
+    "year": "2003"
+   },
+   {
+    "catno": "03-030",
+    "country": "Russia",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 4720747,
+    "label": [
+     "O2Label"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Vasim - The Live Dolls",
+    "uri": "/release/4720747-Vasim-The-Live-Dolls",
+    "year": "2013"
+   },
+   {
+    "catno": "030",
+    "country": "Germany",
+    "format": [
+     "Shellac",
+     "10\"",
+     "78 RPM"
+    ],
+    "id": 23839571,
+    "label": [
+     "Klang-Wunder",
+     "Klang-Wunder"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Unknown Artist - Wiener Blut! / Schöner Gigolo!",
+    "uri": "/release/23839571-Unknown-Artist-Wiener-Blut-Sch%C3%B6ner-Gigolo"
+   },
+   {
+    "catno": "CH - 030 DCD",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Compilation",
+     "Mixed",
+     "CD",
+     "Album",
+     "All Media",
+     "Compilation"
+    ],
+    "id": 97713,
+    "label": [
+     "Choice Productions",
+     "Chill House",
+     "Millennium Records Ltd."
+    ],
+    "master_id": 1779830,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various / Manuel Göttsching - Chill House Vol. 6 / E2-E4",
+    "uri": "/release/97713-Various-Manuel-G%C3%B6ttsching-Chill-House-Vol-6-E2-E4",
+    "year": "2001"
+   },
+   {
+    "catno": "A030",
+    "country": "Romania",
+    "format": [
+     "Cassette",
+     "Compilation"
+    ],
+    "id": 24693911,
+    "label": [
+     "Axell Media",
+     "Axell Media",
+     "Vox Sound"
+    ],
+    "master_id": 4081804,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Armă Mortală",
+    "uri": "/release/24693911-Various-Arm%C4%83-Mortal%C4%83",
+    "year": "2004"
+   },
+   {
+    "catno": "982 030-7",
+    "country": "Europe",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 2475032,
+    "label": [
+     "Motown",
+     "Tamla Motown",
+     "Soul Satisfaction",
+     "Universal Music Operations Ltd.",
+     "Universal Music Operations Ltd.",
+     "Universal Music Catalogue",
+     "Universal Music Group",
+     "Universal Music Group"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Soul Satisfaction 5",
+    "uri": "/release/2475032-Various-Soul-Satisfaction-5",
+    "year": "2005"
+   },
+   {
+    "catno": "030",
+    "country": "Israel",
+    "format": [
+     "Cassette",
+     "Compilation"
+    ],
+    "id": 31814651,
+    "label": [
+     "אבי גואטה",
+     "מתנה הפקות",
+     "מתנה הפקות",
+     "אבי גואטה הפקות בע''מ",
+     "Shir Studios",
+     "אולפני ביטר סאונד",
+     "אולפני בן צור",
+     "אולפני קיסר"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - פיצוץ מזרחי 2",
+    "uri": "/release/31814651-Various-%D7%A4%D7%99%D7%A6%D7%95%D7%A5-%D7%9E%D7%96%D7%A8%D7%97%D7%99-2"
+   },
+   {
+    "catno": "831 030 - 1",
+    "country": "Argentina",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 11001975,
+    "label": [
+     "Verve Records",
+     "Polygram Discos S.A."
+    ],
+    "master_id": 907158,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Carlos Franzetti - Galaxy Dust",
+    "uri": "/release/11001975-Carlos-Franzetti-Galaxy-Dust",
+    "year": "1986"
+   },
+   {
+    "catno": "MQM 030 - 71",
+    "country": "Italy",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM"
+    ],
+    "id": 6828832,
+    "label": [
+     "Morquin Record"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "I Cordiali - Cuore Dipinto ",
+    "uri": "/release/6828832-I-Cordiali-Cuore-Dipinto-",
+    "year": "1971"
+   },
+   {
+    "catno": "030",
+    "country": "Switzerland",
+    "format": [
+     "File",
+     "MP3",
+     "Mixed"
+    ],
+    "id": 12573430,
+    "label": [
+     "World Of Ambient",
+     "World Of Ambient Podcast"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Stars Over Foy - World Of Ambient Podcast 030",
+    "uri": "/release/12573430-Stars-Over-Foy-World-Of-Ambient-Podcast-030",
+    "year": "2018"
+   },
+   {
+    "catno": "030",
+    "country": "UK",
+    "format": [
+     "File",
+     "AAC",
+     "MP3",
+     "WAV",
+     "WMV",
+     "Stereo"
+    ],
+    "id": 19287181,
+    "label": [
+     "OVER&OVER",
+     "Not On Label"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Neil Diablo - OVER&OVER Presents 030: Neil Diablo",
+    "uri": "/release/19287181-Neil-Diablo-OVEROVER-Presents-030-Neil-Diablo"
+   },
+   {
+    "catno": "030",
+    "country": "Italy",
+    "format": [
+     "Cassette",
+     "Album"
+    ],
+    "id": 12940153,
+    "label": [
+     "C.O.M.A.",
+     "Giesse Record",
+     "G.S.",
+     "Sicildupli",
+     "Tipografia Moderna, Modica",
+     "Studio C.O.M.A."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Mister Max (2) - Sei Un Mito",
+    "uri": "/release/12940153-Mister-Max-Sei-Un-Mito",
+    "year": "1993"
+   },
+   {
+    "catno": "172 030 5",
+    "country": "UK & Ireland",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 969646,
+    "label": [
+     "Geffen Records",
+     "Island Records Group",
+     "Universal Records"
+    ],
+    "master_id": 78665,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Mary J Blige* - MJB Da MVP",
+    "uri": "/release/969646-Mary-J-Blige-MJB-Da-MVP",
+    "year": "2006"
+   }
+  ]
  },
  "search {\"catno\": \"DECO002\", \"label\": \"DECO\", \"per_page\": 50}": {
   "pagination": {
@@ -674,6 +4255,89 @@
    }
   ]
  },
+ "search {\"catno\": \"MEANT 030\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 4
+  },
+  "results": [
+   {
+    "catno": "MEANT 030",
+    "country": "France",
+    "format": [
+     "File",
+     "MP3",
+     "EP"
+    ],
+    "id": 34910597,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 4168891,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Was Ist Das",
+    "uri": "/release/34910597-Marc-Houle-Was-Ist-Das",
+    "year": "2025"
+   },
+   {
+    "catno": "MEANT030",
+    "country": "France",
+    "format": [
+     "File",
+     "WAV",
+     "EP",
+     "Stereo"
+    ],
+    "id": 35596711,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 4168891,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Was ist Das EP",
+    "uri": "/release/35596711-Marc-Houle-Was-ist-Das-EP",
+    "year": "2025"
+   },
+   {
+    "catno": "MEANT030R",
+    "country": "France",
+    "format": [
+     "File",
+     "AIFF",
+     "MP3",
+     "WAV",
+     "EP",
+     "Stereo"
+    ],
+    "id": 38152044,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Was ist Das Remixes",
+    "uri": "/release/38152044-Marc-Houle-Was-ist-Das-Remixes",
+    "year": "2026"
+   },
+   {
+    "catno": "MEANT030V",
+    "country": "France",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "EP"
+    ],
+    "id": 36334363,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Breakout 12”",
+    "uri": "/release/36334363-Marc-Houle-Breakout-12",
+    "year": "2026"
+   }
+  ]
+ },
  "search {\"catno\": \"QV011\", \"per_page\": 50}": {
   "pagination": {
    "items": 2
@@ -743,6 +4407,717 @@
     "thumb": "",
     "title": "Jerry Hanlon - Genie In The Jukebox",
     "uri": "/release/34404091-Jerry-Hanlon-Genie-In-The-Jukebox"
+   }
+  ]
+ },
+ "search {\"catno\": \"UAR 020\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 30
+  },
+  "results": [
+   {
+    "catno": "UAR 020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "White Label"
+    ],
+    "id": 34014507,
+    "label": [
+     "Upstairs Asylum Recordings"
+    ],
+    "master_id": 3874267,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit On The Move Vol. 2",
+    "uri": "/release/34014507-Various-Detroit-On-The-Move-Vol-2",
+    "year": "2025"
+   },
+   {
+    "catno": "UAR 020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 34223302,
+    "label": [
+     "Upstairs Asylum Recordings",
+     "Gari Romalis Publishing",
+     "Charles Bletstein",
+     "Walter James Howard",
+     "Wattsfunk Music"
+    ],
+    "master_id": 3874267,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit On The Move Vol. 2",
+    "uri": "/release/34223302-Various-Detroit-On-The-Move-Vol-2",
+    "year": "2025"
+   },
+   {
+    "catno": "UAR020",
+    "country": "Unknown",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 7869493,
+    "label": [
+     "Unspeakable Axe Records"
+    ],
+    "master_id": 1014461,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Insanity (5) - Visions Of Apocalypse",
+    "uri": "/release/7869493-Insanity-Visions-Of-Apocalypse",
+    "year": "2015"
+   },
+   {
+    "catno": "UAR020",
+    "country": "Czech Republic",
+    "format": [
+     "File",
+     "WAV",
+     "EP"
+    ],
+    "id": 1976867,
+    "label": [
+     "Unaffected Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Christian Peak - Animal",
+    "uri": "/release/1976867-Christian-Peak-Animal",
+    "year": "2009"
+   },
+   {
+    "catno": "UAR020",
+    "country": "Australia",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 1361382,
+    "label": [
+     "Unstable Ape Records",
+     "Ricaine",
+     "Ricaine",
+     "SCR",
+     "AND",
+     "Fox Audio Mastering",
+     "MGM Distribution",
+     "Stomp"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Ricaine - Urbanity",
+    "uri": "/release/1361382-Ricaine-Urbanity",
+    "year": "2002"
+   },
+   {
+    "catno": "SUAR 2020",
+    "country": "Europe",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 26364527,
+    "label": [
+     "Shut Up And Rave"
+    ],
+    "master_id": 4103458,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Harris & Ford, Basswar & Caox Feat. Harry (155) - Apologize",
+    "uri": "/release/26364527-Harris-Ford-Basswar-Caox-Feat-Harry-Apologize",
+    "year": "2023"
+   },
+   {
+    "catno": "SUARA020",
+    "country": "Spain",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 2281590,
+    "label": [
+     "Suara"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Alan Fitzpatrick & Reset Robot - Silicon",
+    "uri": "/release/2281590-Alan-Fitzpatrick-Reset-Robot-Silicon",
+    "year": "2009"
+   },
+   {
+    "catno": "Quartz 020",
+    "country": "France",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "Promo",
+     "Test Pressing",
+     "White Label"
+    ],
+    "id": 8068063,
+    "label": [
+     "Quartz Rec"
+    ],
+    "master_id": 953600,
+    "thumb": "",
+    "title": "Paul Ritch - Secret Garden",
+    "uri": "/release/8068063-Paul-Ritch-Secret-Garden",
+    "year": "2012"
+   },
+   {
+    "catno": "Square 020",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album",
+     "Stereo"
+    ],
+    "id": 6459467,
+    "label": [
+     "Square One"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Automatic Slim - Slim Live!",
+    "uri": "/release/6459467-Automatic-Slim-Slim-Live",
+    "year": "1986"
+   },
+   {
+    "catno": "Quartz 020",
+    "country": "France",
+    "format": [
+     "Vinyl",
+     "12\""
+    ],
+    "id": 3430088,
+    "label": [
+     "Quartz Rec"
+    ],
+    "master_id": 953600,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Paul Ritch - Secret Garden",
+    "uri": "/release/3430088-Paul-Ritch-Secret-Garden",
+    "year": "2012"
+   },
+   {
+    "catno": "LUARCD020",
+    "country": "UK",
+    "format": [
+     "File",
+     "MP3",
+     "Album"
+    ],
+    "id": 5732151,
+    "label": [
+     "Lua Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "M.Y. Project - Prerojen",
+    "uri": "/release/5732151-MY-Project-Prerojen",
+    "year": "2011"
+   },
+   {
+    "catno": "46 020 4",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation",
+     "Club Edition",
+     "Stereo"
+    ],
+    "id": 6889879,
+    "label": [
+     "Polydor",
+     "Club Top 13",
+     "16 Top Hits",
+     "Deutsche Grammophon GmbH",
+     "Carrere International",
+     "Deutsche Grammophon GmbH",
+     "Polar Music International AB",
+     "Christoph Busse",
+     "Savoir Faire Records",
+     "Phonogram GmbH",
+     "Ariola Eurodisc GmbH",
+     "Virgin Records Ltd.",
+     "TELDEC »Telefunken-Decca« Schallplatten GmbH",
+     "Baby Records",
+     "PRS Hannover",
+     "Edition Cézame",
+     "Krokodil",
+     "Russell Ballard Ltd.",
+     "Island Music Ltd.",
+     "Bennefeld",
+     "Warner Bros. Music",
+     "Edition Menke",
+     "Alexandra Verlag",
+     "Edition Meridian",
+     "SWP Musikverlag",
+     "Melodie Der Welt",
+     "Union Songs AB",
+     "Francis, Day & Hunter",
+     "Jump",
+     "Youngster",
+     "April",
+     "Miau Musik",
+     "Woolfsongs",
+     "Pink Floyd Music Ltd.",
+     "Just Music",
+     "Roba Music",
+     "E.R.P. Musikverlag Eckart Rahn",
+     "Careers",
+     "PRS Hannover"
+    ],
+    "master_id": 2023615,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - 16 Top Hits - Aus Den Hitparaden Januar Februar 1983",
+    "uri": "/release/6889879-Various-16-Top-Hits-Aus-Den-Hitparaden-Januar-Februar-1983",
+    "year": "1982"
+   },
+   {
+    "catno": "49 020 1",
+    "country": "Germany",
+    "format": [
+     "Cassette",
+     "Compilation"
+    ],
+    "id": 17826892,
+    "label": [
+     "Polydor",
+     "Club Top 13",
+     "16 Top Hits",
+     "Deutsche Grammophon GmbH",
+     "Carrere International",
+     "Deutsche Grammophon GmbH",
+     "Polar Music International AB",
+     "Christoph Busse",
+     "Savoir Faire Records",
+     "Phonogram GmbH",
+     "Ariola Eurodisc GmbH",
+     "Virgin Records Ltd.",
+     "TELDEC »Telefunken-Decca« Schallplatten GmbH",
+     "Baby Records",
+     "Edition Cézame",
+     "Krokodil",
+     "Russell Ballard Ltd.",
+     "Island Music Ltd.",
+     "Bennefeld",
+     "Warner Bros. Music",
+     "Edition Menke",
+     "Alexandra Verlag",
+     "Edition Meridian",
+     "SWP Musikverlag",
+     "Melodie Der Welt",
+     "Union Songs AB",
+     "Francis, Day & Hunter",
+     "Jump",
+     "Youngster",
+     "April",
+     "Miau Musik",
+     "Woolfsongs",
+     "Careers",
+     "Pink Floyd Music Ltd.",
+     "Just Music",
+     "Roba Music",
+     "E.R.P. Musikverlag Eckart Rahn"
+    ],
+    "master_id": 2023615,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - 16 Top Hits - Aus Den Hitparaden Januar / Februar 1983",
+    "uri": "/release/17826892-Various-16-Top-Hits-Aus-Den-Hitparaden-Januar-Februar-1983",
+    "year": "1982"
+   },
+   {
+    "catno": "UARBLACK020",
+    "country": "Czech Republic",
+    "format": [
+     "File",
+     "MP3",
+     "EP"
+    ],
+    "id": 10459776,
+    "label": [
+     "Unaffected Records",
+     "Black Series"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Paulo AV - Good Soul To The Other Side",
+    "uri": "/release/10459776-Paulo-AV-Good-Soul-To-The-Other-Side",
+    "year": "2017"
+   },
+   {
+    "catno": "UARCD 1020",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album",
+     "Stereo"
+    ],
+    "id": 34404091,
+    "label": [
+     "Universal Athena Records",
+     "Panda Studios, Hendersonville, TN",
+     "Nashville Connection Studio",
+     "Nashville Connection Studio",
+     "Nashville Connection Studio",
+     "UAR Productions, Ltd"
+    ],
+    "master_id": 0,
+    "thumb": "",
+    "title": "Jerry Hanlon - Genie In The Jukebox",
+    "uri": "/release/34404091-Jerry-Hanlon-Genie-In-The-Jukebox"
+   },
+   {
+    "catno": "aquarel 02-05",
+    "country": "Russia",
+    "format": [
+     "CD",
+     "Album",
+     "Limited Edition",
+     "Numbered"
+    ],
+    "id": 762722,
+    "label": [
+     "Aquarellist"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Bardoseneticcube - XXX",
+    "uri": "/release/762722-Bardoseneticcube-XXX",
+    "year": "2006"
+   },
+   {
+    "catno": "2020 January/February",
+    "country": "US",
+    "format": [
+     "CD",
+     "Compilation",
+     "Promo"
+    ],
+    "id": 17466268,
+    "label": [
+     "Relix Magazine"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Relix 2020 January/February CD Sampler",
+    "uri": "/release/17466268-Various-Relix-2020-JanuaryFebruary-CD-Sampler",
+    "year": "2020"
+   },
+   {
+    "catno": "GARUDAD020",
+    "country": "UK",
+    "format": [
+     "File",
+     "MP3",
+     "Compilation"
+    ],
+    "id": 10145974,
+    "label": [
+     "Garuda",
+     "Electric For Life Top 10"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Electric For Life Top 10 - January 2017",
+    "uri": "/release/10145974-Various-Electric-For-Life-Top-10-January-2017",
+    "year": "2017"
+   },
+   {
+    "catno": "ODE 1398-2",
+    "country": "Finland",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 21806473,
+    "label": [
+     "Ondine",
+     "Ondine Oy",
+     "Ondine Oy",
+     "Lithuanian Music Information and Publishing Centre",
+     "Lithuanian National Culture Centre Recording Studio"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Algirdas Martinaitis - Ruta Lipinaitytė*, Asta Krikščiūnaitė, St. Christopher Chamber Orchestra, Modestas Barkauskas - Seasons And Serenades",
+    "uri": "/release/21806473-Algirdas-Martinaitis-Ruta-Lipinaityt%C4%97-Asta-Krik%C5%A1%C4%8Di%C5%ABnait%C4%97-St-Christopher-Chamber-Orchestra-Modes",
+    "year": "2022"
+   },
+   {
+    "catno": "Guardian 05",
+    "country": "Netherlands",
+    "format": [
+     "CD",
+     "Mixed",
+     "Compilation",
+     "Reissue"
+    ],
+    "id": 50356,
+    "label": [
+     "Guardian Angel",
+     "Guardian Angel",
+     "Lost Treasures",
+     "Basic Beat Recordings",
+     "DADC Austria",
+     "Sonic One"
+    ],
+    "master_id": 36993,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Lost Treasures ~ Concerto For Sonic Circles",
+    "uri": "/release/50356-Various-Lost-Treasures-Concerto-For-Sonic-Circles",
+    "year": "1996"
+   },
+   {
+    "catno": "Guardian 05",
+    "country": "Netherlands",
+    "format": [
+     "CD",
+     "Compilation",
+     "Misprint",
+     "Mixed"
+    ],
+    "id": 1172337,
+    "label": [
+     "Guardian Angel",
+     "Guardian Angel",
+     "Lost Treasures",
+     "Basic Beat Recordings",
+     "DADC Austria",
+     "Sonic One"
+    ],
+    "master_id": 36993,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Lost Treasures ~ Concerto For Sonic Circles",
+    "uri": "/release/1172337-Various-Lost-Treasures-Concerto-For-Sonic-Circles",
+    "year": "1996"
+   },
+   {
+    "catno": "Guardian 508-5",
+    "country": "Netherlands",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 214363,
+    "label": [
+     "Guardian Angel",
+     "Altered State Music",
+     "Procum Music",
+     "Sony/CBS, Haarlem"
+    ],
+    "master_id": 3156141,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Ultrax - Dimensions Of Sound",
+    "uri": "/release/214363-Ultrax-Dimensions-Of-Sound",
+    "year": "1996"
+   },
+   {
+    "catno": "January 2020",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 14406989,
+    "label": [
+     "Mojo Magazine",
+     "23 Ears",
+     "Mojo Magazine",
+     "TAKT",
+     "Blackfoot Whitefoot",
+     "Kobalt Music Group Limited",
+     "Kundalini Music",
+     "Domino Publishing Co. Ltd.",
+     "Warp Music Publishing",
+     "Mute Song Ltd.",
+     "Civil Jar Music",
+     "Paperweight Music",
+     "Native Tongue Australasia",
+     "Your/My Music",
+     "Inear Publishing",
+     "TAKT"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Mojo The Best Of 2019",
+    "uri": "/release/14406989-Various-Mojo-The-Best-Of-2019",
+    "year": "2019"
+   },
+   {
+    "catno": "QFM005",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Album",
+     "Stereo"
+    ],
+    "id": 16297966,
+    "label": [
+     "Quietly Fantastic Music",
+     "Castlesound Studios",
+     "Castlesound Studios",
+     "Kim Edgar",
+     "Kim Edgar"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Kim Edgar - Held",
+    "uri": "/release/16297966-Kim-Edgar-Held",
+    "year": "2020"
+   },
+   {
+    "catno": "February 2020",
+    "country": "UK",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 14524441,
+    "label": [
+     "Mojo Magazine",
+     "23 Ears",
+     "Mojo Magazine",
+     "TAKT",
+     "TAKT"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - White Winter Hymnals (15 Songs For Cold Days And Long Nights)",
+    "uri": "/release/14524441-Various-White-Winter-Hymnals-15-Songs-For-Cold-Days-And-Long-Nights",
+    "year": "2019"
+   },
+   {
+    "catno": "none",
+    "country": "US",
+    "format": [
+     "CD",
+     "Compilation",
+     "Promo"
+    ],
+    "id": 14591360,
+    "label": [
+     "Not On Label",
+     "Monitor This!",
+     "DADC",
+     "SingDog Design"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Monitor This! December/January 02-03",
+    "uri": "/release/14591360-Various-Monitor-This-DecemberJanuary-02-03",
+    "year": "2002"
+   },
+   {
+    "catno": "GUARDIAN 019",
+    "country": "Netherlands",
+    "format": [
+     "CD",
+     "Copy Protected",
+     "Mixed"
+    ],
+    "id": 105575,
+    "label": [
+     "Guardian Angel",
+     "Forbidden Paradise",
+     "Basic Beat Recordings BV",
+     "Sony DADC",
+     "Sony DADC",
+     "The Masters",
+     "The Vinyl Room",
+     "The Vinyl Room"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Forbidden Paradise - Changing Colours",
+    "uri": "/release/105575-Various-Forbidden-Paradise-Changing-Colours",
+    "year": "2002"
+   },
+   {
+    "catno": "AVCS-10389",
+    "country": "Japan",
+    "format": [
+     "CD",
+     "Compilation",
+     "Promo",
+     "Stereo"
+    ],
+    "id": 28236229,
+    "label": [
+     "Avex Trax",
+     "Avex Disc Information",
+     "Avex Inc.",
+     "Avex Distribution Inc."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Avex Disc Information Vol. 30 2001 January",
+    "uri": "/release/28236229-Various-Avex-Disc-Information-Vol-30-2001-January",
+    "year": "2000"
+   },
+   {
+    "catno": "SC395LP",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Club Edition",
+     "Limited Edition",
+     "Numbered"
+    ],
+    "id": 14634486,
+    "label": [
+     "Secretly Canadian",
+     "Secretly Canadian",
+     "Secretly Society",
+     "Secretly Canadian",
+     "Secretly Canadian"
+    ],
+    "master_id": 1685151,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Jason Molina - Live At La Chapelle",
+    "uri": "/release/14634486-Jason-Molina-Live-At-La-Chapelle",
+    "year": "2020"
+   },
+   {
+    "catno": "DOC214",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM",
+     "EP",
+     "Club Edition",
+     "Limited Edition"
+    ],
+    "id": 14759403,
+    "label": [
+     "Dead Oceans",
+     "Columbia",
+     "Night Time Stories",
+     "Terminal C",
+     "Finyl Tweek",
+     "Dead Oceans, Inc.",
+     "Dead Oceans, Inc.",
+     "LisaSawyer63, Inc.",
+     "LisaSawyer63, Inc.",
+     "Columbia",
+     "Secretly Society",
+     "Sony Music Entertainment"
+    ],
+    "master_id": 1679242,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Khruangbin & Leon Bridges - Texas Sun",
+    "uri": "/release/14759403-Khruangbin-Leon-Bridges-Texas-Sun",
+    "year": "2020"
    }
   ]
  },
@@ -1133,6 +5508,244 @@
     "title": "Mickey Avalon - Dirty Photographs",
     "uri": "/release/28417717-Mickey-Avalon-Dirty-Photographs",
     "year": "2023"
+   }
+  ]
+ },
+ "search {\"label\": \"Paper Rec\", \"per_page\": 50, \"release_title\": \"Da Kingpe D'mazda\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"label\": \"Quality Vibe Records\", \"per_page\": 50, \"release_title\": \"Days Gone By\"}": {
+  "pagination": {
+   "items": 1
+  },
+  "results": [
+   {
+    "catno": "QV018",
+    "country": "Unknown",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 33811686,
+    "label": [
+     "Quality Vibe Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pavel Iudin - Days Gone By",
+    "uri": "/release/33811686-Pavel-Iudin-Days-Gone-By",
+    "year": "2025"
+   }
+  ]
+ },
+ "search {\"label\": \"UAR\", \"per_page\": 50, \"release_title\": \"DETRIOT ON THE MOVE VOL. 2\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"per_page\": 50, \"release_title\": \"DETRIOT ON THE MOVE VOL. 2\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"per_page\": 50, \"release_title\": \"Da Kingpe D'mazda\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"per_page\": 8, \"q\": \"DETRIOT ON THE MOVE VOL. 2 UAR\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"per_page\": 8, \"q\": \"DETROIT ON THE MOVE VOL. 2\"}": {
+  "pagination": {
+   "items": 120
+  },
+  "results": [
+   {
+    "catno": "UAR 020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 34223302,
+    "label": [
+     "Upstairs Asylum Recordings",
+     "Gari Romalis Publishing",
+     "Charles Bletstein",
+     "Walter James Howard",
+     "Wattsfunk Music"
+    ],
+    "master_id": 3874267,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit On The Move Vol. 2",
+    "uri": "/release/34223302-Various-Detroit-On-The-Move-Vol-2",
+    "year": "2025"
+   },
+   {
+    "catno": "UAR 020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "White Label"
+    ],
+    "id": 34014507,
+    "label": [
+     "Upstairs Asylum Recordings"
+    ],
+    "master_id": 3874267,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit On The Move Vol. 2",
+    "uri": "/release/34014507-Various-Detroit-On-The-Move-Vol-2",
+    "year": "2025"
+   },
+   {
+    "catno": "UAR 024",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 37375959,
+    "label": [
+     "Upstairs Asylum Recordings",
+     "Winnie Sharpe Publishing",
+     "NobodyFamous",
+     "Kage Mastering",
+     "Archer Record Pressing",
+     "Complete Mastering"
+    ],
+    "master_id": 4230570,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit On The Move Vol. 3",
+    "uri": "/release/37375959-Various-Detroit-On-The-Move-Vol-3",
+    "year": "2026"
+   },
+   {
+    "catno": "SS-8022",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Compilation"
+    ],
+    "id": 2929270,
+    "label": [
+     "Solid Smoke Records",
+     "Detroit Gold"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit Gold Vol 2",
+    "uri": "/release/2929270-Various-Detroit-Gold-Vol-2",
+    "year": "1984"
+   },
+   {
+    "catno": "VH00111",
+    "country": "US",
+    "format": [
+     "DVD",
+     "DVD-Video",
+     "Multichannel",
+     "NTSC",
+     "Stereo",
+     "DVD",
+     "DVD-Video",
+     "NTSC",
+     "Limited Edition",
+     "Stereo"
+    ],
+    "id": 2017434,
+    "label": [
+     "VH1 Classic Records",
+     "VH1 Classic Records",
+     "Fontana Distribution, LLC",
+     "Fontana Distribution, LLC",
+     "MTV Networks",
+     "MTV Networks",
+     "Kiss Catalog, Ltd.",
+     "Walmart",
+     "Sydney Showground",
+     "Maracanã",
+     "Cascais Hall, Lisbon Portugal",
+     "The Spectrum, Philadelphia",
+     "The Palace of Auburn Hills",
+     "Capital Centre"
+    ],
+    "master_id": 613294,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Kiss - Kissology: The Ultimate Kiss Collection Vol. 2 1978-1991",
+    "uri": "/release/2017434-Kiss-Kissology-The-Ultimate-Kiss-Collection-Vol-2-1978-1991",
+    "year": "2007"
+   },
+   {
+    "catno": "RR.112",
+    "country": "Canada",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 10419457,
+    "label": [
+     "Regency",
+     "Regency",
+     "Regency Records Ltd.",
+     "Regency Records Ltd.",
+     "Regency Records Ltd."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "The Diablos - Motor-City Detroit Doo-Wops Vol. 2",
+    "uri": "/release/10419457-The-Diablos-Motor-City-Detroit-Doo-Wops-Vol-2",
+    "year": "1995"
+   },
+   {
+    "catno": "DS00005",
+    "country": "US",
+    "format": [
+     "CD",
+     "Compilation",
+     "Mixed",
+     "Repress"
+    ],
+    "id": 12953813,
+    "label": [
+     "Electrofunk Records"
+    ],
+    "master_id": 1471445,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "DJ Assault - Straight Up Detroit Shit Volume 5",
+    "uri": "/release/12953813-DJ-Assault-Straight-Up-Detroit-Shit-Volume-5"
+   },
+   {
+    "catno": "CLCD 2864",
+    "country": "Netherlands",
+    "format": [
+     "CD",
+     "Compilation"
+    ],
+    "id": 7468756,
+    "label": [
+     "Collector Records",
+     "Boppin' Hillbilly Series"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Various - Detroit In The 50's - Vol. Four",
+    "uri": "/release/7468756-Various-Detroit-In-The-50s-Vol-Four"
    }
   ]
  },

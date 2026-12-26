@@ -21,10 +21,10 @@ of a search result. Rules in `contracts/scan-matching.md` §2.
 
 | Field | Values |
 |---|---|
-| `verdict` | `agrees` \| `unverified` \| `contradicts` |
+| `verdict` | `agrees` \| `unverified` \| `contradicts` (only a title contradicts) |
 | `points` | title agrees 2, artist agrees 1; barcode search 9 |
 | `basis` | which values decided it: `barcode`, `title`, `artist`, `tracks` |
-| `exact_catno` | 024's normalized equality |
+| `partial_catno` | A catalog hit that is not exact and agrees on nothing: kept, never first |
 | `digital_only` | format list has `File` and no physical carrier |
 
 ### Match result (what the ladder returns)
@@ -127,7 +127,7 @@ Ownership check: a `stale` snapshot's "absent" is trusted iff
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` | 7 | Most Discogs requests one scan may make |
+| `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` | 8 | Most Discogs requests one scan may make |
 | `COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX` | 1 | Most releases fetched to check a track list before discarding an exact catalog match |
 
 ## App state (collection-web, scan section)

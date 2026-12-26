@@ -10,12 +10,22 @@ evidence (019 discipline).
 Duplicate status arrives through an injectable checker so US1 works
 before the snapshot overlay (US2) lands; the placeholder is an explicit
 `unknown`, never a fabricated `not_in_collection` (FR-010).
+
+031 (contracts/scan-matching.md): a search that returns something no
+longer ends the ladder by itself. Each result is judged against what was
+read (`scan/matching.py`); a catalog search whose results all contradict
+the reading counts as empty and the ladder continues; when nothing exact
+is left, a few looser searches return *possibilities* — releases to
+choose from, never a suggestion.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass, field
 
+from collection_agent.discogs.client import DiscogsError
+from collection_agent.scan import matching
 from collection_agent.scan.models import Candidate, DuplicateStatus, ScanEvidence
 from collection_agent.settings import Settings
 from collection_agent.tools.common import master_page_url, release_page_url_for_id
@@ -139,8 +149,12 @@ def evidence_rungs(evidence: ScanEvidence) -> list[tuple[str, dict]]:
             params["label"] = evidence.label
         rungs.append(("catno", params))
     if evidence.artist and evidence.title:
+        # 031: Discogs files compilations under "Various"
+        artist = (
+            "Various" if matching.is_neutral_artist(evidence.artist) else evidence.artist
+        )
         rungs.append(
-            ("artist_title", {"artist": evidence.artist, "release_title": evidence.title})
+            ("artist_title", {"artist": artist, "release_title": evidence.title})
         )
     query = compose_query(evidence)
     if query:
@@ -154,7 +168,8 @@ def compose_query(evidence: ScanEvidence) -> str | None:
     the lead track IS the release title), label. Barcode/catno are left
     out: their structured rungs already ran, and digit runs pollute q=."""
     parts = [
-        evidence.artist,
+        # 031: "Various Artists" names nobody — it only dilutes the query
+        None if matching.is_neutral_artist(evidence.artist) else evidence.artist,
         evidence.title or (evidence.tracks[0] if evidence.tracks else None),
         evidence.label,
     ]
@@ -163,7 +178,10 @@ def compose_query(evidence: ScanEvidence) -> str | None:
 
 
 def _candidate_from_result(
-    result: dict, settings: Settings, duplicate_checker: DuplicateChecker
+    result: dict,
+    settings: Settings,
+    duplicate_checker: DuplicateChecker,
+    agreement: str = "unverified",
 ) -> Candidate:
     """Verbatim mapping; the only transformation is str() on a numeric year
     (Discogs sends search years as strings; be tolerant, never invent).
@@ -183,6 +201,9 @@ def _candidate_from_result(
         catno=result.get("catno"),
         thumb_url=thumb,
         discogs_uri=result.get("uri"),
+        # 031: computed next to the verbatim fields, never instead of them
+        agreement=agreement,
+        digital_only=matching.is_digital_only(result.get("format")),
         # 024: master_id verbatim; Discogs uses 0/absent for "no master"
         master_id=master_id,
         release_page_url=release_page_url_for_id(settings, release_id),
@@ -229,32 +250,304 @@ def _run_search(
     return candidates, more_matches
 
 
+@dataclass
+class MatchResult:
+    """What one reading led to (031, data-model "Match result")."""
+
+    #: suggestion-grade, ordered; `candidates[0]` is the suggestion (026)
+    candidates: list[Candidate] = field(default_factory=list)
+    #: releases to choose from, never a suggestion; empty when
+    #: `candidates` is not
+    possibilities: list[Candidate] = field(default_factory=list)
+    possibilities_kind: str | None = None
+    more_matches: bool = False
+    rungs_tried: list[str] = field(default_factory=list)
+    #: for the journal: what each search returned and why results went
+    trace: dict = field(default_factory=dict)
+
+    @property
+    def offered(self) -> list[Candidate]:
+        """Everything the person can pick from."""
+        return self.candidates or self.possibilities
+
+
+class _Budget:
+    """Discogs requests one scan may make (contract §9)."""
+
+    def __init__(self, limit: int):
+        self.limit = limit
+        self.used = 0
+
+    def take(self) -> bool:
+        if self.used >= self.limit:
+            return False
+        self.used += 1
+        return True
+
+
+class _TrackChecker:
+    """Before a result is treated as a different record because its title
+    differs, compare what was read with the release's own track list
+    (contract §3): on a 12" the text read as the title is often a track.
+    One verdict per master and per result title, so sibling pressings of a
+    rescued release are not judged again."""
+
+    def __init__(self, client, evidence: ScanEvidence, budget: _Budget, limit: int):
+        self._client = client
+        self._evidence = evidence
+        self._budget = budget
+        self._left = limit if (evidence.title or evidence.tracks) else 0
+        self._known: dict[object, bool] = {}
+
+    def rescues(self, result: dict) -> bool:
+        keys = [("title", result.get("title"))]
+        if result.get("master_id"):
+            keys.append(("master", int(result["master_id"])))
+        for key in keys:
+            if key in self._known:
+                return self._known[key]
+        if self._left <= 0 or not self._budget.take():
+            return False
+        self._left -= 1
+        try:
+            release = self._client.get_release(int(result["id"]))
+        except DiscogsError:
+            release = None  # could not look: no rescue, never a scan failure
+        titles = [t.get("title", "") for t in (release or {}).get("tracklist") or []]
+        verdict = matching.tracklist_agrees(self._evidence, titles)
+        for key in keys:
+            self._known[key] = verdict
+        return verdict
+
+
+def _rung_kind(rung: str) -> str:
+    if rung == "barcode":
+        return "barcode"
+    return "catalog" if rung.startswith("catno") else "words"
+
+
+def _ladder(evidence: ScanEvidence) -> list[tuple[str, dict]]:
+    """`evidence_rungs` plus the catalog search without the label
+    (contract §6): a "label" that is really a fragment of the catalog
+    number narrows the search onto unrelated releases."""
+    rungs: list[tuple[str, dict]] = []
+    for rung, params in evidence_rungs(evidence):
+        rungs.append((rung, params))
+        if rung == "catno" and "label" in params:
+            rungs.append(("catno_no_label", {"catno": params["catno"]}))
+    return rungs
+
+
+def _search(client, params: dict, per_page: int) -> tuple[list[dict], int]:
+    """One page of results, de-duplicated by release id, and the total."""
+    payload = client.search_releases({**params, "per_page": per_page, "page": 1})
+    results: list[dict] = []
+    seen: set[int] = set()
+    for result in payload.get("results") or []:
+        rid = int(result["id"])
+        if rid not in seen:
+            seen.add(rid)
+            results.append(result)
+    total = int(payload.get("pagination", {}).get("items", len(results)))
+    return results, total
+
+
+def find_matches(
+    client,
+    settings: Settings,
+    evidence: ScanEvidence,
+    duplicate_checker: DuplicateChecker = pending_duplicate_checker,
+) -> MatchResult:
+    """Walk the ladder, judging every result against the reading
+    (contracts/scan-matching.md §3–§9)."""
+    cap = settings.scan_candidates_max
+    depth = max(settings.scan_catno_search_depth, cap)
+    budget = _Budget(settings.scan_search_budget)
+    tracks = _TrackChecker(
+        client, evidence, budget, settings.scan_tracklist_checks_max
+    )
+    out = MatchResult()
+    rung_traces: list[dict] = []
+    #: results of the searches built from the words read that could not be
+    #: confirmed — still what Discogs found for those words
+    unconfirmed: list[dict] = []
+    #: partial catalog hits no search could back up — the last resort
+    partial: list[dict] = []
+
+    def finish(source: str) -> MatchResult:
+        out.trace = {"requests": budget.used, "rungs": rung_traces, "from": source}
+        return out
+
+    def build(result: dict, agreement: str = "unverified") -> Candidate:
+        return _candidate_from_result(result, settings, duplicate_checker, agreement)
+
+    if _label_only(evidence):
+        # §8: a label names hundreds of records — a list, never a suggestion
+        out.rungs_tried.append("text")
+        if budget.take():
+            results, total = _search(client, {"q": evidence.label}, cap)
+            rung_traces.append({"rung": "text", "results": len(results)})
+            out.possibilities = [build(r) for r in results[:cap]]
+            out.more_matches = total > len(out.possibilities)
+            if out.possibilities:
+                out.possibilities_kind = "label_only"
+                return finish("possibilities")
+        return finish("none")
+
+    for rung, params in _ladder(evidence):
+        if not budget.take():
+            break
+        out.rungs_tried.append(rung)
+        kind = _rung_kind(rung)
+        results, total = _search(
+            client, params, depth if kind == "catalog" else cap
+        )
+        searched = normalize_catno(params["catno"]) if kind == "catalog" else None
+
+        strong: list[tuple[tuple, dict, str]] = []
+        #: kept but never first: a partial catalog hit with nothing else
+        #: agreeing, or a result of the words read that does not fit them
+        behind: list[dict] = []
+        dropped: list[tuple[int, dict, str, bool]] = []
+        for index, result in enumerate(results):
+            exact = searched is not None and _is_exact_catno(result, searched)
+            verdict = matching.judge(
+                evidence, result, rung_kind=kind, exact_catno=exact
+            )
+            if verdict.contradicted:
+                dropped.append((index, result, verdict.reason, exact))
+            elif verdict.partial_catno:
+                behind.append(result)
+            else:
+                strong.append(
+                    (_order(verdict, result, exact, index), result, verdict.verdict)
+                )
+
+        if not any(agreement == "agrees" for _, _, agreement in strong):
+            # nothing fits yet: before treating a result as another record
+            # because its title differs, look at its track list — an exact
+            # catalog match, or the best of what the words read found
+            checkable = [
+                item for item in dropped
+                if (item[3] if kind == "catalog" else item is dropped[0])
+            ]
+            for item in checkable:
+                index, result, _reason, exact = item
+                if tracks.rescues(result):
+                    dropped.remove(item)
+                    strong.append(
+                        (
+                            _order(matching.RESCUED_BY_TRACKS, result, exact, index),
+                            result,
+                            "agrees",
+                        )
+                    )
+
+        reasons: dict[str, int] = {}
+        for _, _, reason, _ in dropped:
+            reasons[reason] = reasons.get(reason, 0) + 1
+        trace: dict = {"rung": rung, "results": len(results)}
+        if strong:
+            trace["kept"] = len(strong)
+        if behind:
+            trace["partial"] = len(behind)
+        if reasons:
+            # a catalog search drops what contradicts the reading; a search
+            # built from the words read keeps it, behind what fits
+            trace["discarded" if kind == "catalog" else "unconfirmed"] = reasons
+        rung_traces.append(trace)
+        if kind == "words":
+            behind += [result for _, result, _, _ in dropped]
+
+        if not strong:
+            pool = unconfirmed if kind == "words" else partial
+            known = {int(r["id"]) for r in pool}
+            pool += [r for r in behind if int(r["id"]) not in known]
+            continue
+
+        strong.sort(key=lambda item: item[0])
+        ordered = [build(result, agreement) for _, result, agreement in strong]
+        ordered += [build(result) for result in behind]
+        out.candidates = ordered[:cap]
+        out.more_matches = len(ordered) > cap or total > len(results)
+        return finish("candidates")
+
+    def offer(pool: list[dict]) -> MatchResult:
+        out.possibilities = [build(result) for result in pool[:cap]]
+        out.possibilities_kind = "looser_search"
+        out.more_matches = len(pool) > cap
+        return finish("possibilities")
+
+    if unconfirmed:
+        return offer(unconfirmed)
+
+    for rung, params in _looser_searches(evidence):
+        if not budget.take():
+            break
+        out.rungs_tried.append(rung)
+        results, total = _search(client, params, depth)
+        rung_traces.append({"rung": rung, "results": len(results)})
+        if not results:
+            continue
+        results.sort(
+            key=lambda r: -matching.similarity_to_reading(evidence, r)
+        )
+        out.possibilities = [build(result) for result in results[:cap]]
+        out.possibilities_kind = "looser_search"
+        out.more_matches = total > len(out.possibilities)
+        return finish("possibilities")
+
+    if partial:
+        return offer(partial)
+    return finish("none")
+
+
+def _order(verdict: matching.Verdict, result: dict, exact: bool, index: int) -> tuple:
+    return matching.order_key(
+        verdict,
+        exact_catno=exact,
+        digital_only=matching.is_digital_only(result.get("format")),
+        index=index,
+    )
+
+
+def _label_only(evidence: ScanEvidence) -> bool:
+    return bool(evidence.label) and not (
+        evidence.barcode
+        or evidence.catno
+        or evidence.title
+        or evidence.artist
+        or evidence.tracks
+    )
+
+
+def _looser_searches(evidence: ScanEvidence) -> list[tuple[str, dict]]:
+    """Contract §7: the same values, fewer at a time. One wrong letter in
+    one value must not end the search."""
+    rungs: list[tuple[str, dict]] = []
+    if evidence.title and evidence.label:
+        rungs.append(
+            ("title_label", {"release_title": evidence.title, "label": evidence.label})
+        )
+    if evidence.title:
+        rungs.append(("title", {"release_title": evidence.title}))
+    if evidence.artist and not matching.is_neutral_artist(evidence.artist):
+        rungs.append(("artist", {"artist": evidence.artist}))
+    return rungs
+
+
 def find_candidates(
     client,
     settings: Settings,
     evidence: ScanEvidence,
     duplicate_checker: DuplicateChecker = pending_duplicate_checker,
 ) -> tuple[list[Candidate], bool, list[str]]:
-    """Walk the ladder; returns (candidates, more_matches, rungs_tried)."""
-    tried: list[str] = []
-    for rung, params in evidence_rungs(evidence):
-        tried.append(rung)
-        # 024 FR-001: the catno rung fetches a deeper single page so the
-        # exact-catno re-rank can surface matches Discogs' substring search
-        # buried; every other rung is byte-identical to pre-024 behavior
-        depth = (
-            max(settings.scan_catno_search_depth, settings.scan_candidates_max)
-            if rung == "catno"
-            else None
-        )
-        candidates, more = _run_search(
-            client, settings, params, duplicate_checker,
-            per_page=depth,
-            exact_catno=params.get("catno") if rung == "catno" else None,
-        )
-        if candidates:
-            return candidates, more, tried
-    return [], False, tried
+    """Everything the reading led to that a person could pick:
+    (releases offered, more_matches, rungs_tried). The suggestion-grade
+    candidates when there are any, otherwise the possibilities — the eval
+    measures whether the right record was offered."""
+    result = find_matches(client, settings, evidence, duplicate_checker)
+    return result.offered, result.more_matches, result.rungs_tried
 
 
 def candidates_from_versions(
@@ -295,6 +588,7 @@ def candidates_from_versions(
                 catno=item.get("catno"),
                 thumb_url=item.get("thumb") or None,
                 discogs_uri=None,
+                digital_only=matching.is_digital_only([fmt] if fmt else []),
                 # the requested master, validated server-side against the
                 # cycle's own candidates — genuine by construction
                 master_id=master_id,
