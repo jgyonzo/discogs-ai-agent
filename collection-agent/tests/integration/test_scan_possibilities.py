@@ -172,3 +172,85 @@ def test_the_versioned_route_answers_the_same(settings, tmp_path):
         assert added.json()["status"] == "added"
     assert bodies[0] == bodies[1]
     assert [c["release_id"] for c in bodies[1]["possibilities"]] == [33811686]
+
+
+# --- a name typed with one word wrong (tester case S9, FR-021d) ----------------------
+
+
+TYPED = "Those Norwegians Da Kingdom D'mazda"
+THE_RECORD = payloads.search_result(7903, title="Those Norwegians - Da Kingue D'mazda")
+
+
+def fewer_words_find(discogs, text, *results):
+    discogs.search_handler = lambda params: payloads.search_page(
+        list(results) if params.get("q") == text else []
+    )
+
+
+def test_a_typed_name_with_one_wrong_word_offers_the_record(settings, store):
+    client, discogs, session = make_client(settings, store)
+    fewer_words_find(discogs, "Those Norwegians", THE_RECORD)
+    body = client.get("/api/search", params={"q": TYPED}).json()
+
+    assert body["source"] == "manual_search"
+    assert body["candidates"] == [] and body["message"] == NO_RESULTS_MESSAGE
+    assert [c["release_id"] for c in body["possibilities"]] == [7903]
+    assert body["possibilities_kind"] == "looser_search"
+    assert body["evidence_summary"] == {"kinds": ["text"], "fields": {"q": TYPED}}
+
+    added = client.post("/api/add", json={"scan_id": body["scan_id"], "release_id": 7903})
+    assert added.json()["status"] == "added"
+    (line,) = journal(session)
+    assert (line["outcome"], line["source"], line["evidence_kinds"]) == (
+        "added", "manual_search", ["text"],
+    )
+    assert line["evidence"] == {"q": TYPED}
+    assert line["search"]["from"] == "possibilities"
+    assert line["search"]["rungs"][-1] == {
+        "rung": "fewer_words", "q": "Those Norwegians", "results": 1,
+    }
+
+
+def test_a_typed_name_that_finds_its_results_is_journaled_as_before(settings, store):
+    client, discogs, session = make_client(
+        settings, store,
+        search_responses={"q": payloads.search_page([payloads.search_result(1)])},
+    )
+    body = client.get("/api/search", params={"q": "simple things"}).json()
+    assert [c["release_id"] for c in body["candidates"]] == [1]
+    assert body["possibilities"] == [] and len(discogs.searches) == 1
+    client.post("/api/add", json={"scan_id": body["scan_id"], "release_id": 1})
+    (line,) = journal(session)
+    assert "search" not in line
+
+
+def test_a_possibility_already_owned_needs_the_same_confirmation(
+    settings, store, complete_snapshot
+):
+    store.save(complete_snapshot)  # release 1 is owned twice
+    client, discogs, session = make_client(settings, store, vision_script=[NEAR_MISS])
+    looser_only(discogs, payloads.search_result(1, title="Pavel Iudin - Days Gone By"))
+    body = post_photo(client).json()
+    (possibility,) = body["possibilities"]
+    assert possibility["duplicate"]["state"] == "in_collection"
+
+    first = client.post("/api/add", json={"scan_id": body["scan_id"], "release_id": 1})
+    assert first.json()["status"] == "needs_duplicate_confirmation"
+    assert discogs.adds == []
+    second = client.post(
+        "/api/add",
+        json={"scan_id": body["scan_id"], "release_id": 1, "confirm_duplicate": True},
+    )
+    assert second.json()["status"] == "added"
+
+
+def test_nothing_found_even_with_fewer_words(settings, store):
+    client, discogs, session = make_client(settings, store)
+    body = client.get("/api/search", params={"q": TYPED}).json()
+    assert body["candidates"] == [] and body["possibilities"] == []
+    assert body["possibilities_kind"] is None
+    # the name as typed, then every shorter form of it — within the budget
+    from collection_agent.scan.search import fewer_words
+
+    assert len(discogs.searches) == 1 + len(fewer_words(TYPED)) == 7
+    assert len(discogs.searches) <= settings.scan_search_budget

@@ -608,3 +608,72 @@ def find_candidates_text(
 ) -> tuple[list[Candidate], bool]:
     """Free-text rung (manual search, FR-012)."""
     return _run_search(client, settings, {"q": query}, duplicate_checker)
+
+
+#: a looser typed search keeps at least this many words, unless the name
+#: has only two (then each word is tried alone)
+FEWER_WORDS_MIN = 2
+
+
+def fewer_words(query: str) -> list[str]:
+    """The typed name with words left out, tightest first: one word less
+    from the end, one less from the start, two less from the end, …
+    Discogs' free-text search needs every word to match, so one word the
+    keyboard "corrected" finds nothing (031, FR-021d)."""
+    words = query.split()
+    if len(words) < 2:
+        return []
+    if len(words) == 2:
+        return [words[0], words[1]]
+    out: list[str] = []
+    for keep in range(len(words) - 1, FEWER_WORDS_MIN - 1, -1):
+        for part in (words[:keep], words[-keep:]):
+            text = " ".join(part)
+            if text not in out:
+                out.append(text)
+    return out
+
+
+def find_matches_text(
+    client,
+    settings: Settings,
+    query: str,
+    duplicate_checker: DuplicateChecker = pending_duplicate_checker,
+) -> MatchResult:
+    """A typed name. The search as typed is unchanged since 022 and its
+    results are the candidates. When it finds nothing, the name is searched
+    again with fewer of its words, within the scan's budget; the first
+    search that finds anything gives the possibilities, closest to what was
+    typed first (contract §7a)."""
+    budget = _Budget(settings.scan_search_budget)
+    budget.take()
+    candidates, more = _run_search(client, settings, {"q": query}, duplicate_checker)
+    out = MatchResult(candidates=candidates, more_matches=more, rungs_tried=["text"])
+    rungs: list[dict] = [{"rung": "text", "results": len(candidates)}]
+
+    def finish(source: str) -> MatchResult:
+        out.trace = {"requests": budget.used, "rungs": rungs, "from": source}
+        return out
+
+    if candidates:
+        return finish("candidates")
+
+    cap = settings.scan_candidates_max
+    depth = max(settings.scan_catno_search_depth, cap)
+    for text in fewer_words(query):
+        if not budget.take():
+            break
+        results, total = _search(client, {"q": text}, depth)
+        rungs.append({"rung": "fewer_words", "q": text, "results": len(results)})
+        if not results:
+            continue
+        results.sort(key=lambda r: -matching.similarity_to_text(query, r))
+        out.rungs_tried.append("fewer_words")
+        out.possibilities = [
+            _candidate_from_result(r, settings, duplicate_checker)
+            for r in results[:cap]
+        ]
+        out.possibilities_kind = "looser_search"
+        out.more_matches = total > len(out.possibilities)
+        return finish("possibilities")
+    return finish("none")

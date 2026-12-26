@@ -25,7 +25,27 @@ MAX_ATTEMPTS = 2  # one retry on an unparseable reply
 
 
 class VisionExtractionError(Exception):
-    """The vision call failed or never produced parseable evidence."""
+    """The vision call failed or never produced parseable evidence.
+
+    `kind` (031, FR-025) tells the three apart: `unavailable` — the
+    service refused, was busy or the request failed; `timeout` — no answer
+    in time; `unusable` — an answer arrived and was not usable evidence."""
+
+    def __init__(self, message: str, kind: str = "unavailable"):
+        super().__init__(message)
+        self.kind = kind
+
+
+def _is_timeout(exc: BaseException) -> bool:
+    """By name, not by type: no provider class is imported into `scan/`."""
+    seen: set[int] = set()
+    current: BaseException | None = exc
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        if isinstance(current, TimeoutError) or "timeout" in type(current).__name__.lower():
+            return True
+        current = current.__cause__ or current.__context__
+    return False
 
 
 def _load_prompt() -> str:
@@ -62,7 +82,8 @@ def extract_evidence(
         except Exception as exc:  # provider/network failure — no retry here,
             # the SDK already retries transport errors internally
             raise VisionExtractionError(
-                f"vision model call failed: {exc}"
+                f"vision model call failed: {exc}",
+                kind="timeout" if _is_timeout(exc) else "unavailable",
             ) from exc
 
         content = response.choices[0].message.content or ""
@@ -74,5 +95,6 @@ def extract_evidence(
 
     raise VisionExtractionError(
         f"vision model reply was not valid evidence JSON after "
-        f"{MAX_ATTEMPTS} attempts: {last_error}"
+        f"{MAX_ATTEMPTS} attempts: {last_error}",
+        kind="unusable",
     )

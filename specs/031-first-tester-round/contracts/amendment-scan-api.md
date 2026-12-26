@@ -49,7 +49,8 @@ is auto-closed by the next scan like any open scan (022 FR-022).
 
 A failed reading that was not superseded is assigned a scan id and journaled
 (see `amendment-022-scan-journal-2.md`). The error body is unchanged in shape
-and still carries no secret. A superseded reading still answers
+and still carries no secret: its message is the same redacted, cut reason the
+journal records. A superseded reading still answers
 `409 superseded` and journals nothing.
 
 ## 5. Ownership inside a session (022 FR-010, refined)

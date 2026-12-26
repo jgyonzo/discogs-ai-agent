@@ -15,6 +15,7 @@ error bodies carry no token and no API key (FR-017).
 
 from __future__ import annotations
 
+import re
 import threading
 from pathlib import Path
 from typing import Any
@@ -35,8 +36,8 @@ from collection_agent.scan.models import (
 )
 from collection_agent.scan.search import (
     candidates_from_versions,
-    find_candidates_text,
     find_matches,
+    find_matches_text,
     snapshot_duplicate_checker,
 )
 from collection_agent.scan.session import ScanSession
@@ -54,6 +55,36 @@ NO_RESULTS_MESSAGE = (
     "No Discogs release matched what the photo shows. Try manual search "
     "with anything you can read on the record."
 )
+
+
+# 031 (scan-api §4, FR-025): what went wrong with a reading, in the three
+# ways a person can act on
+READING_FAILURES = {
+    "unavailable": (
+        "vision_unavailable",
+        "Could not read the photo right now",
+    ),
+    "timeout": (
+        "vision_timeout",
+        "Reading the photo took too long",
+    ),
+    "unusable": (
+        "vision_unreadable",
+        "Could not get any text out of that photo",
+    ),
+}
+READING_DETAIL_MAX = 200
+# anything shaped like a key or a bearer credential, wherever a provider's
+# message may have echoed one (FR-024: never in the journal or on the wire)
+_SECRET_SHAPED = re.compile(
+    r"(?i)\b(?:sk|pk|rk|key|token)[-_][A-Za-z0-9_\-\*\.]{8,}"
+    r"|(?i:bearer)\s+[A-Za-z0-9_\-\.=\*]{8,}"
+)
+
+
+def _reading_reason(exc: Exception) -> str:
+    text = _SECRET_SHAPED.sub("[redacted]", " ".join(str(exc).split()))
+    return text[:READING_DETAIL_MAX]
 
 
 def _error(status_code: int, code: str, message: str) -> JSONResponse:
@@ -211,13 +242,24 @@ def create_app(
                 llm_client, settings, image_bytes, photo.content_type
             )
         except VisionExtractionError as exc:
-            if _superseded(gen):
-                return _superseded_response()
-            return _error(
-                502,
-                "vision_unavailable",
-                f"Could not read the photo right now: {exc}",
-            )
+            kind = exc.kind if exc.kind in READING_FAILURES else "unavailable"
+            code, lead = READING_FAILURES[kind]
+            reason = _reading_reason(exc)
+            # 031 (FR-024): a failed reading is part of the session's record
+            # — it used to leave no trace at all. The retained photo keeps
+            # its pending name: it has no outcome to be labeled with.
+            with state_lock:
+                if gen != generation["current"]:
+                    return _superseded_response()
+                try:
+                    session.record_outcome(
+                        session.next_scan_id(), "failed", "photo",
+                        evidence_kinds=[],
+                        detail=f"reading: {kind}: {reason}",
+                    )
+                except JournalWriteError as journal_exc:
+                    return _error(500, "journal_error", str(journal_exc))
+            return _error(502, code, f"{lead}: {reason}")
         if _superseded(gen):
             # FR-023: a newer scan started while vision ran — discard
             return _superseded_response()
@@ -315,7 +357,7 @@ def create_app(
         except JournalWriteError as exc:
             return _error(500, "journal_error", str(exc))
         try:
-            candidates, more_matches = find_candidates_text(
+            match = find_matches_text(
                 discogs_client, settings, query, _duplicate_checker()
             )
         except DiscogsError as exc:
@@ -328,18 +370,23 @@ def create_app(
             if gen != generation["current"]:
                 return _superseded_response()
             scan_id = session.next_scan_id()
-            _register(
-                scan_id,
-                _CycleContext("manual_search", ["text"], {"q": query}),
-                candidates,
-            )
+            ctx = _CycleContext("manual_search", ["text"], {"q": query})
+            # only a search that had to go further has a story to tell:
+            # a name that found its results is journaled as before 031
+            if match.trace.get("requests", 1) > 1:
+                ctx.search = match.trace
+            # 031 (FR-021d): what a search with fewer words found can be
+            # added too, under the same gates
+            _register(scan_id, ctx, match.offered)
         return ScanResponse(
             scan_id=scan_id,
             source="manual_search",
             evidence_summary=EvidenceSummary(kinds=["text"], fields={"q": query}),
-            candidates=candidates,
-            more_matches=more_matches,
-            message=None if candidates else NO_RESULTS_MESSAGE,
+            candidates=match.candidates,
+            more_matches=match.more_matches,
+            message=None if match.candidates else NO_RESULTS_MESSAGE,
+            possibilities=match.possibilities,
+            possibilities_kind=match.possibilities_kind,
         )
 
     @app.get("/api/master-versions")

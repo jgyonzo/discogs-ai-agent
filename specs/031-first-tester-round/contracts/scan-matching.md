@@ -161,6 +161,25 @@ is returned as `possibilities` with kind `looser_search`, never in
 
 Otherwise the scan found nothing.
 
+## §7a A typed name
+
+The search as typed is one request, unchanged since 022; its results are
+`candidates`, in the search's own order (a typed name has no reading to
+judge them against).
+
+When it returns nothing and the name has more than one word, the name is
+searched again with words left out, tightest first: one word less from the
+end, one less from the start, two less from the end, and so on, never fewer
+than two words (a two-word name is tried one word at a time). The first
+search that returns anything stops; its results, ordered by closeness to
+what was typed (share of the typed words found, then string similarity) and
+cut to the candidate cap, are `possibilities` with kind `looser_search`.
+These searches fetch the catalog depth and count against the same budget.
+
+Checked against the live search on 2026-12-26 (read-only): "Those Norwegians
+Da Kingdom D'mazda", "Thise Norwegians Da Kingue D'mazda" and "Pavel Iuding
+Days Gone By" each return the right record first, in 4, 3 and 5 requests.
+
 ## §8 Label only
 
 A reading that has a label and no barcode, catalog number, title, artist or

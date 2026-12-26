@@ -14,6 +14,7 @@ characterization files) are listed at the end.
 | `tests/unit/test_scan_search.py` · `TestComposedFallback::test_all_rungs_including_text_empty` | rungs end at `text` | + `title`, `artist` | FR-021a |
 | `tests/integration/test_scan_server.py` · `TestReplayRound1::test_no_match_journal_carries_evidence_values` | journaled rungs `barcode, text` | + `artist` | FR-021a; the journal lists the rungs tried |
 | `tests/integration/test_scan_server.py` · `TestReplayRound1::test_cycle_1_label_only_now_queries_discogs` | the label's results are `candidates` | they are `possibilities`, kind `label_only`; `candidates` empty | FR-010: a label alone is never a suggestion |
+| `tests/integration/test_scan_server.py` · `TestHonestFailures::test_vision_failure_maps_to_502` | `session.log == []` | one `failed` line, `detail` starting `reading: unavailable: ` | FR-024: a failed reading is journaled |
 | `tests/integration/test_scan_server.py` · `TestManualSearchFlow::test_response_shape_parity_with_scan` | six response keys | + `possibilities`, `possibilities_kind` | additive response fields |
 
 ## Changed fixture values — the test's intent is unchanged

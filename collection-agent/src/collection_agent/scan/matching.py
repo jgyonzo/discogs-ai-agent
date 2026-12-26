@@ -235,6 +235,20 @@ def order_key(
     return (-verdict.points, 0 if exact_catno else 1, 1 if digital_only else 0, index)
 
 
+def similarity_to_text(text: str, result: dict) -> float:
+    """How close a result is to a name the person typed: the share of the
+    typed words found in the result's artist and title, then how alike the
+    two strings are."""
+    typed = normalize_tokens(text)
+    found = normalize_tokens(str(result.get("title") or "").replace(" - ", " "))
+    if not typed or not found:
+        return 0.0
+    shared = len(set(typed) & set(found)) / len(set(typed))
+    return shared + difflib.SequenceMatcher(
+        None, " ".join(typed), " ".join(found)
+    ).ratio()
+
+
 def similarity_to_reading(evidence: ScanEvidence, result: dict) -> float:
     """How close a result of a looser search is to what was read: title
     weighted twice the artist."""

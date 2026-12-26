@@ -163,7 +163,12 @@ class TestHonestFailures:
         resp = post_photo(client)
         assert resp.status_code == 502
         assert resp.json()["error"]["code"] == "vision_unavailable"
-        assert session.log == []  # no completed cycle journaled
+        # 031 (FR-024): a failed reading is journaled — it used to leave
+        # no trace (was: `session.log == []`)
+        assert [(e.outcome, e.source, e.release_id) for e in session.log] == [
+            ("failed", "photo", None)
+        ]
+        assert session.log[0].detail.startswith("reading: unavailable: ")
 
     def test_discogs_search_failure_maps_to_502(self, settings, store):
         from collection_agent.discogs.client import DiscogsServerError

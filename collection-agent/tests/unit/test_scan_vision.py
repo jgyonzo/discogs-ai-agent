@@ -97,3 +97,49 @@ def test_vision_call_carries_settings_timeout(settings):
     extract_evidence(llm, settings, IMAGE, "image/jpeg")
     assert llm.requests[0]["timeout"] == settings.scan_vision_timeout_s
     assert settings.scan_vision_timeout_s == 45.0  # default
+
+
+# --- 031 (FR-025): the kind of failure -------------------------------------------
+
+
+class APITimeoutError(Exception):
+    """Named like the provider's class; `scan/` imports no provider type."""
+
+
+class RateLimitError(Exception):
+    pass
+
+
+@pytest.mark.parametrize(
+    ("failure", "kind"),
+    [
+        (RuntimeError("model down"), "unavailable"),
+        (RateLimitError("429 too many requests"), "unavailable"),
+        (APITimeoutError("Request timed out."), "timeout"),
+        (TimeoutError("timed out"), "timeout"),
+    ],
+)
+def test_a_failed_call_says_whether_it_was_a_timeout(settings, failure, kind):
+    with pytest.raises(VisionExtractionError) as err:
+        extract_evidence(StubVisionLLM([failure]), settings, IMAGE, "image/jpeg")
+    assert err.value.kind == kind
+
+
+def test_a_timeout_wrapped_by_another_error_is_still_a_timeout(settings):
+    wrapped = RuntimeError("connection error")
+    wrapped.__cause__ = APITimeoutError("Request timed out.")
+    with pytest.raises(VisionExtractionError) as err:
+        extract_evidence(StubVisionLLM([wrapped]), settings, IMAGE, "image/jpeg")
+    assert err.value.kind == "timeout"
+
+
+def test_an_answer_that_is_not_evidence_twice_is_unusable(settings):
+    with pytest.raises(VisionExtractionError) as err:
+        extract_evidence(
+            StubVisionLLM(["not json", "still not json"]), settings, IMAGE, "image/jpeg"
+        )
+    assert err.value.kind == "unusable"
+
+
+def test_the_kind_defaults_to_unavailable():
+    assert VisionExtractionError("x").kind == "unavailable"
