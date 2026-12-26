@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from collection_agent.api.chat.facts import PENDING_RULE, facts_line
+from collection_agent.api.chat.facts import NOT_A_LISTING, PENDING_RULE, facts_line
 from collection_agent.models import Completeness
 
 from tests.conftest import make_record, make_snapshot
@@ -58,8 +58,24 @@ def state(kind, record_count=None, pending_adds=None):
 def test_current():
     line = facts_line(state("current", 402, 0))
     assert "holds 402 records and is up to date" in line
-    assert "The collection has 402 records." in line
+    assert "The collection has 402 records; none is waiting for a sync." in line
     assert PENDING_RULE not in line
+
+
+def test_up_to_date_overrides_what_earlier_turns_said():
+    """Live check 2026-12-26: after a sync, "dame lista" was still answered
+    "I cannot list them until you sync" from the conversation's own past."""
+    assert "no longer holds: look them up again" in facts_line(state("current", 3, 0))
+
+
+def test_the_line_cannot_stand_in_for_a_listing():
+    """Live check 2026-12-26: with the total in hand the model answered
+    "here is your list" without calling a tool, and no record was shown."""
+    for s in (state("current", 4, 0), state("pending_changes", 5, 3),
+              state("pending_changes", 4, None), state("incomplete", 4, None)):
+        assert facts_line(s).endswith(NOT_A_LISTING)
+    assert "MUST call a tool in this turn" in NOT_A_LISTING
+    assert NOT_A_LISTING not in facts_line(state("missing"))
 
 
 def test_pending_with_a_known_count_gives_the_total_and_its_parts():
@@ -102,7 +118,8 @@ def test_the_line_names_no_attribute_and_no_internal_term():
               state("pending_changes", 4, None), state("incomplete", 4, None),
               state("missing")):
         line = facts_line(s).lower()
-        for word in ("snapshot", "stale", "partial", "genre", "folder", "instance"):
+        for word in ("snapshot", "stale", "partial", "genre", "folder", "instance",
+                     "filter_records"):
             assert word not in line
 
 
@@ -141,7 +158,7 @@ def test_it_is_rebuilt_on_every_turn_and_never_stored(settings):
         settings, snapshot=_snapshot(2),
         chat_script=[("text", "a"), ("text", "b"), ("text", "c")],
     )
-    assert "The collection has 2 records." in _ask(sx)
+    assert "The collection has 2 records;" in _ask(sx)
     _add(sx)
     assert "The collection has 3 records: 2 synced + 1 waiting" in _ask(sx)
     sx.store.save(_snapshot(7))  # a sync brought the collection up to date
