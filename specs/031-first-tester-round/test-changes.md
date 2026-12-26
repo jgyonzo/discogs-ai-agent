@@ -53,6 +53,9 @@ asserts is the same. (025 T016 precedent.)
 | `tests/msw/fixtures.ts` | `candidate()` and `scanResult()` carry the new response fields with their neutral values (`agreement: 'agrees'`, `digital_only: false`, `possibilities: []`, `possibilities_kind: null`); the generated types require them |
 | `tests/features/howtofind.test.tsx` · "typing artist and title searches" | the search result is marked `unverified`, as the server now sends it, and two assertions were added: a typed search never shows the "check it" notice |
 | `src/platform/api/schema.d.ts` | regenerated |
+| `tests/reducer/scan.test.ts` · "No es este" turns the match into "¿Cómo lo buscamos?" | the item's data was exactly `{ scanId, reason }`; it now also carries `evidence` and `fromPhoto` (the card shows what was read and starts the name search from it) |
+| `tests/guards/errors.test.ts` · `CONTRACT_CODES` | + `vision_timeout`, `vision_unreadable` (each has its own wording) |
+| `tests/features/errors.test.tsx` · "a photo that could not be read offers retry and the name search" | not edited, and it passes — but what it sees changed: the failure is one card instead of an error line plus a card, and "Reintentar" sends the same photo instead of opening the camera. New tests next to it pin both. |
 
 ## This feature's own characterization, updated by its fixes
 

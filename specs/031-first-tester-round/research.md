@@ -241,6 +241,32 @@ Two things the first run of this check found in the fix itself, corrected
 before commit: the facts line let the model skip the tool, and an
 up-to-date state did not override what the conversation had said before.
 
+### R6b — The five frames through the running app (2026-12-26)
+
+The server started with `serve` against the test account, the built app in a
+phone-sized browser, each frame uploaded through the app's camera input.
+Real reading (default vision model), live Discogs, one run per frame, nothing
+added.
+
+| Frame | Read | Shown |
+|---|---|---|
+| handwritten note | title one letter off ("Kinge"), label abbreviated | list of possibilities, the right record first |
+| shop sticker | artist one letter off ("Iuding") | list of possibilities, the right record the only entry |
+| back sleeve | catalog "020" without its prefix | the right record suggested |
+| label | catalog right; the tracks' artists invented | the right record suggested |
+| front | everything right | the vinyl suggested, the two digital releases behind it |
+
+5 of 5 with the right record offered, 0 wrong suggestions — before this
+feature the same frames gave 3 right in 15 runs. One run each is not the
+3 × 5 of SC-004a; that count belongs to the owner's validation. The session
+journal of the run explains each case (for the back sleeve:
+`catno` 4 results, 4 dropped for the title; `catno_no_label` 50 results, 49
+dropped, 1 partial; then the words read).
+
+Seen on the screen and changed before commit: a row repeated every company
+Discogs lists for the release, and "cannot tell whether you own it" on every
+row.
+
 ## R7 — Request budget
 
 **Finding.** The prototype used 1–3 requests for the readings that work today

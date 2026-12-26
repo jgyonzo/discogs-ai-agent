@@ -98,7 +98,7 @@
 
 - [x] T029 [US3] `Candidate.digital_only` in `CA/scan/models.py`, set at construction from `matching.is_digital_only`, for search results and for `candidates_from_versions` (master versions); ordering already applies it (T008)
 - [x] T030 [P] [US3] Tests: `CT/unit/test_scan_digital_only.py` (flag on every construction path; versions endpoint candidates carry it); extend `test_tester_round_matching.py` — the three "front" readings suggest release 36334363 (SC-004); when every kept result is digital-only they are still returned, flagged
-- [ ] T031 [P] [US3] App: `MatchCard.tsx` shows "solo encontré ediciones digitales" when every candidate is digital-only (FR-016); `EditionsSheet.tsx` orders physical editions first and labels digital ones (FR-015); tests in `CW/tests/features/editions.test.tsx`
+- [x] T031 [P] [US3] App: `MatchCard.tsx` shows "solo encontré ediciones digitales" when every candidate is digital-only (FR-016); `EditionsSheet.tsx` orders physical editions first and labels digital ones (FR-015); tests in `CW/tests/features/editions.test.tsx`
 
 ---
 
@@ -108,10 +108,10 @@
 
 **Independent test**: a scan whose reading has artist and title shows both on the card; "Escribir artista y título" opens with them filled in.
 
-- [ ] T032 [US4] App: `CW/src/features/scan/ReadValues.tsx` — renders artist, title, label, catalog number, barcode from `evidence_summary.fields` under Spanish names from the catalog; values cut at a length cap; tracks and notes not shown; nothing rendered when nothing was read; never markup injection (existing guard)
-- [ ] T033 [US4] App: carry the read values on the match and how-to-find items (`model.ts`, `reducer.ts`); `MatchCard.tsx` shows them collapsed behind one control; `HowToFind.tsx` shows them open
-- [ ] T034 [US4] App: `HowToFind.tsx` — the name field is prefilled with "artist title" from the reading when present, editable, and submitted as today's typed search (FR-019)
-- [ ] T035 [P] [US4] Tests `CW/tests/features/readvalues.test.tsx` and additions to `howtofind.test.tsx`: each field named in Spanish; long value cut; empty reading shows the "no pude leer texto" line instead (FR-020); prefill; editing then searching sends the edited text; text-catalog guard passes
+- [x] T032 [US4] App: `CW/src/features/scan/ReadValues.tsx` — renders artist, title, label, catalog number, barcode from `evidence_summary.fields` under Spanish names from the catalog; values cut at a length cap; tracks and notes not shown; nothing rendered when nothing was read; never markup injection (existing guard)
+- [x] T033 [US4] App: carry the read values on the match and how-to-find items (`model.ts`, `reducer.ts`); `MatchCard.tsx` shows them collapsed behind one control; `HowToFind.tsx` shows them open
+- [x] T034 [US4] App: `HowToFind.tsx` — the name field is prefilled with "artist title" from the reading when present, editable, and submitted as today's typed search (FR-019)
+- [x] T035 [P] [US4] Tests `CW/tests/features/readvalues.test.tsx` and additions to `howtofind.test.tsx`: each field named in Spanish; long value cut; empty reading shows the "no pude leer texto" line instead (FR-020); prefill; editing then searching sends the edited text; text-catalog guard passes
 
 ---
 
@@ -126,8 +126,8 @@
 - [x] T038 [US4b] Typed name (FR-021d): `find_candidates_text` path in `scan/server.py` — when the free-text search returns nothing, retry with fewer of its words (drop one word at a time from the end, bounded by the budget) and return what is found as `possibilities`
 - [x] T039 [P] [US4b] Tests: extend `test_tester_round_matching.py` — "note" runs 2–3 and "sticker" runs 1–3 list the right record first; "back sleeve" run 2 (title misspelled, artist "Various") returns nothing and the no-results message; invariants 1–3 and 6 of the contract over every reading; SC-004a's automated half (≥ 12 of 15 right as suggestion or in the list, 0 wrong suggestions). `CT/integration/test_scan_possibilities.py`: a possibility can be added through `/api/scan/v1/add` and the legacy `/api/add` (allowlist), duplicate confirmation applies, an unregistered id is refused, an abandoned possibilities scan is auto-closed `skipped`; typed search with one mangled word (case S9)
 - [x] T040 [US4b] Regenerate the published API description and the app's types; update `CT/unit/test_api_openapi_snapshot.py`'s file; `CT/integration/test_api_legacy_unchanged.py` and `test_web_scan_regression.py` must pass without edits (additive fields with defaults) — if either needs an edit, stop and record why in T058
-- [ ] T041 [US4b] App: `CW/src/features/scan/Possibilities.tsx` — heading by kind ("No encontré el disco exacto. Puede ser alguno de estos:" / "Solo pude leer el sello. Discos de ese sello:"), rows with cover, artist–title, label, catalog, format, year, the page link, and an add button per row using the existing add flow (duplicate confirmation included); no row pre-selected; the read values (T032) below; "Ninguno de estos" skips. New item kind in `model.ts`/`reducer.ts`/`items.tsx`
-- [ ] T042 [P] [US4b] Tests `CW/tests/features/possibilities.test.tsx` + `CW/tests/reducer/scan.test.ts`: both headings; adding a row journals through the same call as a suggestion; no one-tap add of the first row; skip; a response with both lists empty renders how-to-find; MSW fixtures for the two kinds
+- [x] T041 [US4b] App: `CW/src/features/scan/Possibilities.tsx` — heading by kind ("No encontré el disco exacto. Puede ser alguno de estos:" / "Solo pude leer el sello. Discos de ese sello:"), rows with cover, artist–title, label, catalog, format, year, the page link, and an add button per row using the existing add flow (duplicate confirmation included); no row pre-selected; the read values (T032) below; "Ninguno de estos" skips. New item kind in `model.ts`/`reducer.ts`/`items.tsx`
+- [x] T042 [P] [US4b] Tests `CW/tests/features/possibilities.test.tsx` + `CW/tests/reducer/scan.test.ts`: both headings; adding a row journals through the same call as a suggestion; no one-tap add of the first row; skip; a response with both lists empty renders how-to-find; MSW fixtures for the two kinds
 
 **Checkpoint**: SC-004a's automated half passes.
 
@@ -142,8 +142,8 @@
 - [x] T043 [US5] `CA/scan/vision.py`: `VisionExtractionError` gains `kind` (`unavailable` | `timeout` | `unusable`); the provider-failure branch classifies by the caught exception's class name / timeout-ness without importing a provider type into `scan/`; the unparseable-after-retry branch is `unusable`. Tests in `CT/unit/test_scan_vision.py` (new cases only)
 - [x] T044 [US5] `CA/scan/server.py`: map kinds to `vision_unavailable` / `vision_timeout` / `vision_unreadable`; for a failure that is not superseded, issue a scan id and journal `failed` with `detail: "reading: <kind>: <reason cut to 200 chars>"` (amendment scan-journal-2 §1); journal write failure stays a loud 500; retained photo (023) keeps its pending name. `CA/api/scan/routes.py` + `CA/api/errors.py`: the new codes in the v1 error list
 - [x] T045 [P] [US5] Tests `CT/integration/test_scan_reading_failure.py`: each kind → code, journal line shape, no `release_id`, no evidence; superseded failure journals nothing and answers 409; the detail of a failure whose message contains a key-shaped string is still cut and the secrets audit passes; update T005's pinned characterization (T058 list)
-- [ ] T046 [US5] App: one card for a failed reading (FR-023): `HowToFind.tsx` takes the failure kind — `unavailable`/`timeout` ⇒ "No pude leer la foto ahora" + "Reintentar" (re-sends the same photo, kept in memory for the open card only) + the other ways; `unreadable` ⇒ "No pude sacar texto de esa foto" + "Sacar otra foto". The generic error line is no longer added for these codes. Wording for the two new codes in `CW/src/platform/api/errors.ts` (error-wording guard)
-- [ ] T047 [P] [US5] Tests `CW/tests/features/errors.test.tsx` + `howtofind.test.tsx`: exactly one item is appended per failure; retry re-posts the same file; the photo is not kept after the card is resolved; each code has its own wording; no device storage used (existing guard)
+- [x] T046 [US5] App: one card for a failed reading (FR-023): `HowToFind.tsx` takes the failure kind — `unavailable`/`timeout` ⇒ "No pude leer la foto ahora" + "Reintentar" (re-sends the same photo, kept in memory for the open card only) + the other ways; `unreadable` ⇒ "No pude sacar texto de esa foto" + "Sacar otra foto". The generic error line is no longer added for these codes. Wording for the two new codes in `CW/src/platform/api/errors.ts` (error-wording guard)
+- [x] T047 [P] [US5] Tests `CW/tests/features/errors.test.tsx` + `howtofind.test.tsx`: exactly one item is appended per failure; retry re-posts the same file; the photo is not kept after the card is resolved; each code has its own wording; no device storage used (existing guard)
 
 ---
 

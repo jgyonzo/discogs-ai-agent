@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
-import { useApp } from '../../platform/app-context';
-import { errorText } from '../../platform/api/errors';
 import { t, type TextKey } from '../../platform/i18n/es';
 import type { ItemProps } from '../../platform/model';
-import { Button, Card } from '../../platform/ui';
-import { OPEN_CAMERA } from './actions';
-import type { ErrorData, HowData, PhotoData, ProgressData } from './model';
+import { Card } from '../../platform/ui';
+import type { ErrorData, HowData, MatchData, PhotoData, ProgressData } from './model';
 import { HowToFind } from './HowToFind';
+import { MatchCard } from './MatchCard';
+import { Possibilities } from './Possibilities';
 
 export function PhotoItem({ item }: ItemProps<PhotoData>) {
   const url = item.data.previewUrl;
@@ -26,13 +25,9 @@ export function ScanProgress({ item }: ItemProps<ProgressData>) {
   );
 }
 
-/** A failed identification never ends the flow: retry or search by name. */
+/** A failed identification never ends the flow — and says so once: one
+ *  card with what happened and the ways forward. */
 export function ScanError({ item }: ItemProps<ErrorData>) {
-  const app = useApp();
-  const how: ItemProps<HowData>['item'] = {
-    ...item,
-    data: { scanId: null, reason: 'notThis' },
-  };
   if (item.data.code === 'section_disabled') {
     return (
       <Card tone="warn">
@@ -40,17 +35,16 @@ export function ScanError({ item }: ItemProps<ErrorData>) {
       </Card>
     );
   }
-  return (
-    <div className="flex flex-col gap-2">
-      <Card tone="warn">
-        <p role="alert">{t(errorText(item.data.code))}</p>
-        <div className="mt-2">
-          <Button onClick={() => app.commands.run(OPEN_CAMERA, { retry: true })}>{t('error.retry')}</Button>
-        </div>
-      </Card>
-      <HowToFind item={how} last={false} />
-    </div>
-  );
+  const how: ItemProps<HowData>['item'] = {
+    ...item,
+    data: { scanId: null, reason: 'notThis', failure: item.data.code },
+  };
+  return <HowToFind item={how} last={false} />;
+}
+
+/** A suggestion, or — when nothing exact was found — a list to choose from. */
+export function MatchItemView(props: ItemProps<MatchData>) {
+  return props.item.data.possibilities ? <Possibilities {...props} /> : <MatchCard {...props} />;
 }
 
 export function ScanNote({ item }: ItemProps<{ textKey: TextKey }>) {

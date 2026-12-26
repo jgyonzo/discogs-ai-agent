@@ -64,6 +64,25 @@ export function scanResult(scanId: string, candidates: Candidate[], over: Partia
   };
 }
 
+/** A scan that found nothing exact and offers a list to choose from. */
+export function possibilitiesResult(
+  scanId: string,
+  possibilities: Candidate[],
+  kind: 'looser_search' | 'label_only' = 'looser_search',
+  over: Partial<ScanResult> = {},
+): ScanResult {
+  return scanResult(scanId, [], {
+    evidence_summary: {
+      kinds: ['artist_title', 'text', 'title_label'],
+      fields: { artist: 'Pavel Iuding', title: 'Days Gone By', label: 'Quality Vibe Records' },
+    },
+    message: 'No Discogs release matched what the photo shows.',
+    possibilities: possibilities.map((entry) => ({ ...entry, agreement: 'unverified' as const })),
+    possibilities_kind: kind,
+    ...over,
+  });
+}
+
 export function plan(over: Partial<PendingPlan> = {}): PendingPlan {
   return {
     plan_id: 'plan-1',

@@ -66,7 +66,41 @@ describe('one scan', () => {
   it('"No es este" turns the match into "¿Cómo lo buscamos?"', () => {
     const state = run([photoChosen('a'), result('a', 's-1'), { type: 'scan/notThis', scanId: 's-1' }]);
     expect(kinds(state)).toEqual(['photo', 'howToFind']);
-    expect(state.items.at(-1)?.data).toEqual({ scanId: 's-1', reason: 'notThis' });
+    // 031: the card also carries what was read, to show it and to start
+    // the name search from it (was: exactly { scanId, reason })
+    expect(state.items.at(-1)?.data).toEqual({ scanId: 's-1', reason: 'notThis', evidence: {}, fromPhoto: true });
+  });
+  it('possibilities → one card with a list, and no entry suggested', () => {
+    const possible = [candidate(201), candidate(202)];
+    const state = run([
+      photoChosen('a'),
+      result('a', 's-1', 0, { possibilities: possible, possibilitiesKind: 'label_only', evidence: { label: 'Perlon' } }),
+    ]);
+    expect(kinds(state)).toEqual(['photo', 'match']);
+    expect(match(state)).toMatchObject({
+      scanId: 's-1', possibilities: 'label_only', candidates: possible, state: 'open', pendingReleaseId: null,
+    });
+    // a suggestion wins: the list is never shown next to one
+    const both = run([photoChosen('a'), result('a', 's-1', 1, { possibilities: possible, possibilitiesKind: 'looser_search' })]);
+    expect(match(both)).toMatchObject({ possibilities: null });
+    expect(match(both).candidates.map((c) => c.release_id)).toEqual([100]);
+    // neither: "¿Cómo lo buscamos?", with what was read
+    const neither = run([photoChosen('a'), result('a', 's-1', 0, { possibilities: [], evidence: { title: 'X' } })]);
+    expect(neither.items.at(-1)).toMatchObject({
+      kind: 'howToFind', data: { reason: 'nothingFound', evidence: { title: 'X' }, fromPhoto: true },
+    });
+  });
+  it('the entry being added is remembered, so an extra copy is confirmed for that entry only', () => {
+    const possible = [candidate(201), candidate(202)];
+    let state = run([
+      photoChosen('a'),
+      result('a', 's-1', 0, { possibilities: possible, possibilitiesKind: 'looser_search' }),
+      { type: 'scan/addStarted', scanId: 's-1', releaseId: 202 },
+    ]);
+    expect(match(state)).toMatchObject({ state: 'adding', pendingReleaseId: 202 });
+    state = run([{ type: 'scan/needsDuplicate', scanId: 's-1',
+      duplicate: { state: 'in_collection', copies: 1, added_this_session: false, reason: null } }], state);
+    expect(match(state)).toMatchObject({ state: 'needsDuplicateConfirm', pendingReleaseId: 202 });
   });
   it('a name search replaces what was open and shows a match like any other', () => {
     let state = run([photoChosen('a'), result('a', 's-1'), { type: 'scan/notThis', scanId: 's-1' },

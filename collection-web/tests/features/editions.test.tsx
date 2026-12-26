@@ -28,6 +28,25 @@ async function openSheet(versions: object | Response) {
 }
 
 describe('editions sheet', () => {
+  it('lists the physical editions before the digital ones and says which are digital', async () => {
+    const versions = [
+      candidate(121, { year: '2021', digital_only: true, formats: ['File, MP3'] }),
+      candidate(122, { year: '2022', formats: ['Vinyl, LP'] }),
+      candidate(123, { year: '2023', digital_only: true, formats: ['File, FLAC'] }),
+      candidate(124, { year: '2024', formats: ['CD'] }),
+    ];
+    const { sheet } = await openSheet({ scan_id: 's-1', master_id: 5001, candidates: versions, total_versions: 6 });
+    await within(sheet).findByText(/2022/);
+    const rows = within(sheet).getAllByRole('listitem').map((row) => row.textContent ?? '');
+    const position = (year: string) => rows.findIndex((text) => text.includes(year));
+    expect(rows[0]).toContain('La que te sugerí'); // the suggestion stays first
+    expect(position('2022')).toBeLessThan(position('2021'));
+    expect(position('2024')).toBeLessThan(position('2021'));
+    expect(position('2021')).toBeLessThan(position('2023')); // each group keeps its order
+    expect(within(sheet).getAllByText('Solo digital')).toHaveLength(2);
+    expect(rows[position('2022')]).not.toContain('Solo digital');
+  });
+
   it('lists editions by what differs and adds a different one', async () => {
     const adds = capture<Record<string, unknown>>('/api/scan/v1/add', () => ({ status: 'added' }));
     const { user, sheet } = await openSheet({ scan_id: 's-1', master_id: 5001, candidates: VERSIONS, total_versions: 40 });

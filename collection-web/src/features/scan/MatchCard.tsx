@@ -5,7 +5,8 @@ import { plural, t } from '../../platform/i18n/es';
 import type { ItemProps } from '../../platform/model';
 import { Button, Card, LinkButton, Thumb } from '../../platform/ui';
 import { addCandidate, notThis, openEditions } from './actions';
-import { needsALook, type MatchData } from './model';
+import { needsALook, onlyDigital, type MatchData } from './model';
+import { ReadValuesToggle } from './ReadValues';
 import { openSession } from './reducer';
 import { whySuggested } from './why';
 
@@ -76,6 +77,11 @@ export function MatchCard({ item }: ItemProps<MatchData>) {
           {ownership}
         </p>
       ) : null}
+      {onlyDigital(candidates) ? (
+        <p data-testid="only-digital" className="mt-2 text-sm text-accent">
+          {t('scan.match.onlyDigital')}
+        </p>
+      ) : null}
       {errorCode ? (
         <p role="alert" className="mt-2 text-sm text-danger">
           {t(errorText(errorCode))}
@@ -101,6 +107,7 @@ export function MatchCard({ item }: ItemProps<MatchData>) {
           <LinkButton href={candidate.release_page_url}>{t('scan.match.seeOnDiscogs')}</LinkButton>
         ) : null}
         {moreMatches ? <p className="text-xs text-faint">{t('scan.match.more')}</p> : null}
+        {item.data.fromPhoto ? <ReadValuesToggle evidence={evidence} /> : null}
       </div>
     </Card>
   );

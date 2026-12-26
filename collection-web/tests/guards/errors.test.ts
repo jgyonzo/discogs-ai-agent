@@ -10,7 +10,7 @@ import { ROOT } from './files';
 const CONTRACT_CODES = [
   'section_disabled',
   'superseded', 'unknown_master', 'unknown_candidate', 'unknown_scan', 'journal_error',
-  'vision_unavailable', 'discogs_unavailable', 'unsupported_media_type', 'image_too_large', 'empty_query',
+  'vision_unavailable', 'vision_timeout', 'vision_unreadable', 'discogs_unavailable', 'unsupported_media_type', 'image_too_large', 'empty_query',
   'chat_busy', 'chat_error', 'empty_message', 'no_pending_plan', 'plan_mismatch',
   'folder_not_found', 'invalid_target_folder', 'no_scans_resolved', 'discogs_error',
   'sync_already_running',

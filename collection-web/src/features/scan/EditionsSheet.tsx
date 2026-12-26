@@ -4,6 +4,7 @@ import type { Candidate } from '../../platform/api/types';
 import { t } from '../../platform/i18n/es';
 import { Button, ExternalIcon, IconLink, LinkButton, Row, Sheet, Thumb } from '../../platform/ui';
 import { addCandidate, closeEditions, openEditions } from './actions';
+import { physicalFirst } from './model';
 import { findMatch, scanSlice } from './reducer';
 import { catnoBacked, labelBacked, type Evidence } from './why';
 
@@ -46,7 +47,8 @@ export function EditionsSheet() {
   if (!editions || !match) return null;
 
   const [suggested, ...alternatives] = match.data.candidates;
-  const all = [suggested, ...alternatives, ...editions.versions];
+  // the suggestion first; then the editions a record in the hand can be
+  const all = [suggested, ...physicalFirst([...alternatives, ...editions.versions])];
   const selected = all.find((c) => c.release_id === editions.selected) ?? null;
   const others = all.length - 1;
   const owned = selected?.duplicate.state === 'in_collection';
@@ -99,6 +101,9 @@ export function EditionsSheet() {
                 <Thumb url={candidate.thumb_url} alt="" />
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 break-words">{lines}</span>
+                  {candidate.digital_only ? (
+                    <span className="block text-sm text-faint">{t('scan.editions.digital')}</span>
+                  ) : null}
                   {matchesPhoto(match.data.evidence, candidate) ? (
                     <span className="block text-sm text-ok">{t('scan.why.matchesPhoto')}</span>
                   ) : null}

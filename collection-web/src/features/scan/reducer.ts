@@ -18,6 +18,7 @@ import {
   type HowReason,
   type MatchData,
   type MatchItem,
+  type PossibilitiesKind,
   type ScanSlice,
   type SessionData,
   type SessionItem,
@@ -119,7 +120,10 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
 
     case 'scan/result': {
       if (event.token !== current.token) return state; // superseded: never shown
-      const candidates = event.candidates as Candidate[];
+      const suggested = event.candidates as Candidate[];
+      const possible = (event.possibilities as Candidate[] | undefined) ?? [];
+      // never both: a list to choose from comes only without a suggestion
+      const candidates = suggested.length > 0 ? suggested : possible;
       const scanId = event.scanId as string;
       let next = withSlice(state, SCAN, { ...current, token: null });
       next = { ...next, items: next.items.filter((i) => i.kind !== 'scanProgress') };
@@ -127,6 +131,11 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
         const data: MatchData = {
           scanId,
           candidates,
+          possibilities:
+            suggested.length > 0
+              ? null
+              : ((event.possibilitiesKind as PossibilitiesKind | null | undefined) ?? 'looser_search'),
+          pendingReleaseId: null,
           evidence: event.evidence as Evidence,
           fromPhoto: event.source === 'photo',
           moreMatches: Boolean(event.moreMatches),
@@ -145,7 +154,7 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
         : kinds.length === 0
           ? 'notRecognized'
           : 'nothingFound';
-      const how: HowData = { scanId, reason };
+      const how: HowData = { scanId, reason, evidence: event.evidence as Evidence, fromPhoto };
       return arrange(append(next, item(`how-${scanId}`, 'howToFind', how)));
     }
 
@@ -161,7 +170,11 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
     case 'scan/addStarted': {
       const match = findMatch(state, event.scanId as string);
       return match
-        ? patchItem<MatchData>(state, match.id, { state: 'adding', errorCode: null })
+        ? patchItem<MatchData>(state, match.id, {
+            state: 'adding',
+            errorCode: null,
+            pendingReleaseId: (event.releaseId as number | undefined) ?? null,
+          })
         : state;
     }
 
@@ -204,7 +217,12 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
     case 'scan/notThis': {
       const match = findMatch(state, event.scanId as string);
       if (!match) return state;
-      const how: HowData = { scanId: match.data.scanId, reason: 'notThis' };
+      const how: HowData = {
+        scanId: match.data.scanId,
+        reason: 'notThis',
+        evidence: match.data.evidence,
+        fromPhoto: match.data.fromPhoto,
+      };
       const next = {
         ...state,
         items: state.items.map((i) =>

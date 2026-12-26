@@ -66,6 +66,27 @@ describe('scan and add', () => {
     expect(screen.queryByTestId('unverified')).not.toBeInTheDocument();
   });
 
+  it('says so when every edition found is digital, and still lets it be added', async () => {
+    scanAnswers(scanResult('s-1', [
+      candidate(101, { digital_only: true, formats: ['File', 'MP3'] }),
+      candidate(102, { digital_only: true, formats: ['File', 'FLAC'] }),
+    ]));
+    const user = await renderApp();
+    await takePhoto(user);
+    expect(await screen.findByTestId('only-digital')).toHaveTextContent(
+      'Solo encontré ediciones digitales de este disco.',
+    );
+    expect(screen.getByRole('button', { name: 'Agregar a mi colección' })).toBeEnabled();
+  });
+
+  it('does not say it when a physical edition was found', async () => {
+    scanAnswers(scanResult('s-1', [candidate(101), candidate(102, { digital_only: true })]));
+    const user = await renderApp();
+    await takePhoto(user);
+    await screen.findByText('Creo que es esta edición:');
+    expect(screen.queryByTestId('only-digital')).not.toBeInTheDocument();
+  });
+
   it('says it is already owned BEFORE the tap and adds another copy with one tap', async () => {
     scanAnswers(scanResult('s-1', [candidate(101, { duplicate: OWNED })]));
     const adds = capture<Record<string, unknown>>('/api/scan/v1/add', () => ({ status: 'added' }));

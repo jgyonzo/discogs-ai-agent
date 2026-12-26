@@ -12,6 +12,15 @@ export const MOVE_SCANNED = 'chat/moveScanned';
 
 let inFlight: AbortController | null = null;
 
+/** The attempt that can be repeated as it was: kept in memory only while
+ *  it has no answer or its failure is on screen — never stored. */
+type Attempt = { kind: 'photo'; photo: File } | { kind: 'search'; text: string };
+let lastAttempt: Attempt | null = null;
+
+export function canRetry(): boolean {
+  return lastAttempt !== null;
+}
+
 const EXPIRED = ['superseded', 'unknown_candidate', 'unknown_master', 'unknown_scan'];
 
 function resultEvent(token: string, result: ScanResult): ThreadEvent {
@@ -21,6 +30,8 @@ function resultEvent(token: string, result: ScanResult): ThreadEvent {
     scanId: result.scan_id,
     source: result.source === 'photo' ? 'photo' : 'manual',
     candidates: result.candidates ?? [],
+    possibilities: result.possibilities ?? [],
+    possibilitiesKind: result.possibilities_kind ?? null,
     evidence: result.evidence_summary.fields ?? {},
     evidenceKinds: result.evidence_summary.kinds ?? [],
     moreMatches: result.more_matches ?? false,
@@ -38,6 +49,7 @@ async function identify(
   inFlight = controller;
   try {
     const result = await run(controller.signal);
+    if (inFlight === controller) lastAttempt = null; // answered: nothing to repeat
     app.dispatch(resultEvent(token, result));
   } catch (error) {
     if (isAbort(error) || controller.signal.aborted) return;
@@ -48,7 +60,17 @@ async function identify(
   }
 }
 
+/** The same photo, or the same name, once more. */
+export function retryLast(app: AppCtx): Promise<void> {
+  const attempt = lastAttempt;
+  if (!attempt) return Promise.resolve();
+  return attempt.kind === 'photo'
+    ? startScan(app, attempt.photo, true)
+    : searchByName(attempt.text, app);
+}
+
 export function startScan(app: AppCtx, photo: File, retryOf?: boolean): Promise<void> {
+  lastAttempt = { kind: 'photo', photo };
   const token = newId('scan');
   app.dispatch({
     type: 'scan/photoChosen',
@@ -62,6 +84,7 @@ export function startScan(app: AppCtx, photo: File, retryOf?: boolean): Promise<
 }
 
 export function searchByName(text: string, app: AppCtx): Promise<void> {
+  lastAttempt = { kind: 'search', text };
   const token = newId('search');
   app.dispatch({ type: 'scan/searchStarted', token, progressId: newId('progress') });
   return identify(app, token, (signal) => scanApi.search(text, signal));
@@ -71,10 +94,13 @@ export async function addCandidate(app: AppCtx, scanId: string, candidate: Candi
   const match = findMatch(app.getState(), scanId);
   if (!match || match.data.state === 'adding') return;
   const data: MatchData = match.data;
-  // one tap adds another copy ONLY when the card already said it is owned
+  // one tap adds another copy ONLY when the card already said it is owned —
+  // this entry, not another one of the same card
   const shownAsOwned =
-    candidate.duplicate.state === 'in_collection' || data.state === 'needsDuplicateConfirm';
-  app.dispatch({ type: 'scan/addStarted', scanId });
+    candidate.duplicate.state === 'in_collection' ||
+    (data.state === 'needsDuplicateConfirm' &&
+      (data.pendingReleaseId === null || data.pendingReleaseId === candidate.release_id));
+  app.dispatch({ type: 'scan/addStarted', scanId, releaseId: candidate.release_id });
   try {
     const result = await scanApi.add(scanId, candidate.release_id, shownAsOwned);
     if (result.status === 'added') {
@@ -115,6 +141,7 @@ async function skipQuietly(scanId: string | null): Promise<void> {
 
 export async function leaveForLater(app: AppCtx, scanId: string | null): Promise<void> {
   inFlight?.abort();
+  lastAttempt = null;
   await skipQuietly(scanId);
   app.dispatch({ type: 'scan/leftForLater', noteId: newId('note') });
 }
@@ -157,6 +184,7 @@ export function closeEditions(app: AppCtx): void {
  *  What was left out is not counted here: the server's log mixes every
  *  discarded try since it started, which says nothing about this stack. */
 export async function resumeScan(): Promise<ThreadEvent[]> {
+  lastAttempt = null; // a fresh start of the app keeps no attempt
   const log = await scanApi.session();
   const entries = [...(log.entries ?? [])].reverse(); // oldest first
   const rows: SessionRow[] = entries

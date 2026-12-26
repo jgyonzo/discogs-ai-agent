@@ -2,10 +2,9 @@ import type { SectionDefinition } from '../../platform/model';
 import { CameraAction, CameraInput } from './CameraAction';
 import { EditionsSheet } from './EditionsSheet';
 import { HowToFind } from './HowToFind';
-import { MatchCard } from './MatchCard';
 import { SessionCard } from './SessionCard';
 import { resumeScan, searchByName } from './actions';
-import { PhotoItem, ScanError, ScanNote, ScanProgress } from './items';
+import { MatchItemView, PhotoItem, ScanError, ScanNote, ScanProgress } from './items';
 import { scanReducer } from './reducer';
 
 const scan: SectionDefinition = {
@@ -15,7 +14,7 @@ const scan: SectionDefinition = {
   itemRenderers: {
     photo: PhotoItem,
     scanProgress: ScanProgress,
-    match: MatchCard,
+    match: MatchItemView,
     howToFind: HowToFind,
     session: SessionCard,
     scanError: ScanError,

@@ -23,6 +23,8 @@ export const ERROR_TEXT: Record<string, TextKey> = {
   discogs_unavailable: 'error.discogs',
   section_disabled: 'error.sectionDisabled',
   vision_unavailable: 'error.photoNotRead',
+  vision_timeout: 'error.photoTimeout',
+  vision_unreadable: 'error.photoUnreadable',
   unsupported_media_type: 'error.notAPhoto',
   image_too_large: 'error.photoTooBig',
   empty_query: 'error.emptySearch',

@@ -139,3 +139,30 @@ Ownership check: a `stale` snapshot's "absent" is trusted iff
 | How-to-find item | Carries the values read, the failure kind when it came from a failed reading, and whether the hint was already shown this session |
 | Session item | Adds know whether their instance was moved |
 | Editions sheet | Two groups: versions of the suggestion's master; other results |
+
+## App state, as built (slice 2)
+
+No new item kind was needed; three existing shapes grew.
+
+| Shape | Field | Meaning |
+|---|---|---|
+| match item | `possibilities: 'looser_search' \| 'label_only' \| null` | Set when the server sent a list instead of a suggestion. The item then renders as a list with one add button per entry; no entry is suggested, there is no "other editions" and no one-tap add. `candidates` holds the list. A suggestion always wins: the list is never shown next to one. |
+| match item | `pendingReleaseId` | The entry being added, or the one the server asked an extra-copy confirmation for. A confirmation is sent only for that entry. |
+| match item | `fromPhoto` | Whether there is a reading to show and to compare with. |
+| how-to-find item | `evidence`, `fromPhoto` | What was read (or the name typed), shown open on the card; the name field starts from it. |
+| how-to-find item | `failure` | The code of an attempt that failed. The same card then carries the wording for that code and the ways forward — a failure is one card, not an error line plus a card. |
+
+**The attempt that can be repeated.** The last photo or typed name is held in
+a module variable (memory only, never device storage) from the moment it is
+sent until it is answered, left for later, replaced by a new attempt, or the
+app starts again. "Reintentar" sends that same attempt. Failures another
+photo would fix (`vision_unreadable`, `image_too_large`,
+`unsupported_media_type`) do not offer it.
+
+**Read values.** Artist, title, label, catalog number and barcode, each cut
+at 60 characters; tracks, format hints and notes are not shown. Rendered as
+text nodes.
+
+**Rows of a list of possibilities.** Year · country; the first two distinct
+label names · catalog number · the first two format descriptors. "Cannot
+tell whether you own it" is said once for the list, not on every row.
