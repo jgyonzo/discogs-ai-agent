@@ -43,6 +43,8 @@ Read from the repo-root `.env` (gitignored — never commit secrets):
 | `COLLECTION_AGENT_SCAN_VISION_TIMEOUT_S` | no | `45` | Hard cap per vision call; a re-scan supersedes the pending one (022 addendum 2) |
 | `COLLECTION_AGENT_SCAN_CATNO_SEARCH_DEPTH` | no | `50` | Catno-rung fetch depth for the exact-catno re-rank (024) |
 | `COLLECTION_AGENT_SCAN_VERSIONS_MAX` | no | `25` | Cap of the on-demand "other pressings of this master" list (026) |
+| `COLLECTION_AGENT_SCAN_SEARCH_BUDGET` | no | `8` | Most Discogs requests one scan may make while matching a photo (031) |
+| `COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX` | no | `1` | Most releases a scan fetches to compare track names before discarding a result (031) |
 | `COLLECTION_AGENT_EVAL_DATASET_DIR` | no | `collection-agent/data/eval/discogs-images` | Labeled eval-image dataset location (023) |
 | `COLLECTION_AGENT_EVAL_IMAGES_PER_RELEASE` | no | `2` | Image download cap per release, secondary-preferred (023) |
 | `COLLECTION_AGENT_EVAL_RESULTS_DIR` | no | `collection-agent/data/eval/runs` | Eval run results location (023) |

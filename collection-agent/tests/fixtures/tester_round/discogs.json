@@ -1,0 +1,1151 @@
+{
+ "search {\"artist\": \"Marc Houle\", \"per_page\": 8, \"release_title\": \"Breakout\"}": {
+  "pagination": {
+   "items": 1
+  },
+  "results": [
+   {
+    "catno": "MEANT030V",
+    "country": "France",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "EP"
+    ],
+    "id": 36334363,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Breakout 12”",
+    "uri": "/release/36334363-Marc-Houle-Breakout-12",
+    "year": "2026"
+   }
+  ]
+ },
+ "search {\"artist\": \"Pavel Iuding\", \"per_page\": 8, \"release_title\": \"Days Gone By\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"artist\": \"Those Norwegians\", \"per_page\": 8, \"release_title\": \"Da Kingpe D'mazda\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"artist\": \"Those Norwegians\", \"per_page\": 8, \"release_title\": \"Da Kingue D'mazda\"}": {
+  "pagination": {
+   "items": 1
+  },
+  "results": [
+   {
+    "catno": "PAP 016",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "10\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 7903,
+    "label": [
+     "Paper Recordings"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Those Norwegians - Da Kingue D'mazda",
+    "uri": "/release/7903-Those-Norwegians-Da-Kingue-Dmazda",
+    "year": "1997"
+   }
+  ]
+ },
+ "search {\"catno\": \"016\", \"label\": \"Paper Rec\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"catno\": \"020\", \"label\": \"UAR\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 4
+  },
+  "results": [
+   {
+    "catno": "UAL-1020",
+    "country": "Singapore",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Stereo"
+    ],
+    "id": 36804439,
+    "label": [
+     "UAR",
+     "Unique Art Record Industrial Enterprises Pte. Ltd.",
+     "Victory Records Co.",
+     "大聯機構 Great Union Organisation"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "新加坡工商校友會藝術團 - 藝術歌曲民間謌謠",
+    "uri": "/release/36804439-%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%B7%A5%E5%95%86%E6%A0%A1%E5%8F%8B%E6%9C%83%E8%97%9D%E8%A1%93%E5%9C%98-%E8%97%9D%E8%A1%93%E6%AD%8C%E6%9B%B2%E6%B0%91%E9%96%93%E8%AC%8C%E8%AC%A0",
+    "year": "1973"
+   },
+   {
+    "catno": "UARCD 1020",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album",
+     "Stereo"
+    ],
+    "id": 34404091,
+    "label": [
+     "Universal Athena Records",
+     "Panda Studios, Hendersonville, TN",
+     "Nashville Connection Studio",
+     "Nashville Connection Studio",
+     "Nashville Connection Studio",
+     "UAR Productions, Ltd"
+    ],
+    "master_id": 0,
+    "thumb": "",
+    "title": "Jerry Hanlon - Genie In The Jukebox",
+    "uri": "/release/34404091-Jerry-Hanlon-Genie-In-The-Jukebox"
+   },
+   {
+    "catno": "WKS 1112-2",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album",
+     "Reissue"
+    ],
+    "id": 5171864,
+    "label": [
+     "Wreckshop Records",
+     "Wreckshop Records",
+     "Wreckshop Records",
+     "UAR Global",
+     "Duplium, Carrollton, TX",
+     "Duplium, Carrollton, TX",
+     "Ottanoweh",
+     "Holman Sound Design",
+     "Holman Sound Design",
+     "Holman Sound Design"
+    ],
+    "master_id": 605308,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Fat Pat & The Wreckshop Family - Throwed In Da Game",
+    "uri": "/release/5171864-Fat-Pat-The-Wreckshop-Family-Throwed-In-Da-Game"
+   },
+   {
+    "catno": "WKS-1111-2",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album",
+     "Reissue"
+    ],
+    "id": 5664988,
+    "label": [
+     "Wreckshop Records",
+     "Wreckshop Records",
+     "Wreckshop Records",
+     "UAR Global",
+     "Duplium, Carrollton, TX",
+     "Ottanoweh",
+     "J2 Recording Studio",
+     "J2 Recording Studio",
+     "Uptown Recording Studio",
+     "Nomad Studios, Houston, TX"
+    ],
+    "master_id": 212276,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Fat Pat - Ghetto Dreams",
+    "uri": "/release/5664988-Fat-Pat-Ghetto-Dreams"
+   }
+  ]
+ },
+ "search {\"catno\": \"030\", \"label\": \"Mean't\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"catno\": \"DECO002\", \"label\": \"DECO\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 5
+  },
+  "results": [
+   {
+    "catno": "DECO002",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM",
+     "EP"
+    ],
+    "id": 11671701,
+    "label": [
+     "DECO",
+     "VinylFuture.com"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Manuel De Lorenzi & Giacomo Silvestri - Smoke EP",
+    "uri": "/release/11671701-Manuel-De-Lorenzi-Giacomo-Silvestri-Smoke-EP",
+    "year": "2018"
+   },
+   {
+    "catno": "DECO 002",
+    "country": "France",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 957830,
+    "label": [
+     "Deco"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Portradium - Autopuzzle",
+    "uri": "/release/957830-Portradium-Autopuzzle",
+    "year": "2001"
+   },
+   {
+    "catno": "DECO002",
+    "country": "Italy",
+    "format": [
+     "CDr",
+     "Single",
+     "Promo"
+    ],
+    "id": 27504387,
+    "label": [
+     "Deco",
+     "Definitiva"
+    ],
+    "master_id": 2148211,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "A'N'N (Amy & Nelly DJ) - My Generation (Hulalala)",
+    "uri": "/release/27504387-ANN-Amy-Nelly-DJ-My-Generation-Hulalala",
+    "year": "2001"
+   },
+   {
+    "catno": "CD DECO 002",
+    "country": "Italy",
+    "format": [
+     "CD",
+     "EP",
+     "Sampler"
+    ],
+    "id": 1789696,
+    "label": [
+     "Deco",
+     "Definitiva s.r.l.",
+     "Definitiva s.r.l.",
+     "G.D.D."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Nelly DJ Feat. Vale (4) / DJ Bum Bum / Dogma (6) Feat. Fab (6) / Trance X (3) - DECO EP Vol. 2",
+    "uri": "/release/1789696-Nelly-DJ-Feat-Vale-4-DJ-Bum-Bum-Dogma-6-Feat-Fab-6-Trance-X-DECO-EP-Vol-2",
+    "year": "2004"
+   },
+   {
+    "catno": "DECO 002",
+    "country": "Italy",
+    "format": [
+     "Vinyl",
+     "12\""
+    ],
+    "id": 2290750,
+    "label": [
+     "Deco",
+     "All I Really Want",
+     "Definitiva S.r.l.",
+     "Definitiva S.r.l.",
+     "Ilha Fantasma Studio",
+     "Ilha Fantasma Studio",
+     "Bliss Co. Studios"
+    ],
+    "master_id": 2148211,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "A'N'N (Amy & Nelly D.J.)* - My Generation (Hulalala)",
+    "uri": "/release/2290750-ANN-Amy-Nelly-DJ-My-Generation-Hulalala",
+    "year": "2002"
+   }
+  ]
+ },
+ "search {\"catno\": \"DECO002\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 5
+  },
+  "results": [
+   {
+    "catno": "DECO002",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM",
+     "EP"
+    ],
+    "id": 11671701,
+    "label": [
+     "DECO",
+     "VinylFuture.com"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Manuel De Lorenzi & Giacomo Silvestri - Smoke EP",
+    "uri": "/release/11671701-Manuel-De-Lorenzi-Giacomo-Silvestri-Smoke-EP",
+    "year": "2018"
+   },
+   {
+    "catno": "DECO 002",
+    "country": "Italy",
+    "format": [
+     "Vinyl",
+     "12\""
+    ],
+    "id": 2290750,
+    "label": [
+     "Deco",
+     "All I Really Want",
+     "Definitiva S.r.l.",
+     "Definitiva S.r.l.",
+     "Ilha Fantasma Studio",
+     "Ilha Fantasma Studio",
+     "Bliss Co. Studios"
+    ],
+    "master_id": 2148211,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "A'N'N (Amy & Nelly D.J.)* - My Generation (Hulalala)",
+    "uri": "/release/2290750-ANN-Amy-Nelly-DJ-My-Generation-Hulalala",
+    "year": "2002"
+   },
+   {
+    "catno": "CD DECO 002",
+    "country": "Italy",
+    "format": [
+     "CD",
+     "EP",
+     "Sampler"
+    ],
+    "id": 1789696,
+    "label": [
+     "Deco",
+     "Definitiva s.r.l.",
+     "Definitiva s.r.l.",
+     "G.D.D."
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Nelly DJ Feat. Vale (4) / DJ Bum Bum / Dogma (6) Feat. Fab (6) / Trance X (3) - DECO EP Vol. 2",
+    "uri": "/release/1789696-Nelly-DJ-Feat-Vale-4-DJ-Bum-Bum-Dogma-6-Feat-Fab-6-Trance-X-DECO-EP-Vol-2",
+    "year": "2004"
+   },
+   {
+    "catno": "DECO 002",
+    "country": "France",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 957830,
+    "label": [
+     "Deco"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Portradium - Autopuzzle",
+    "uri": "/release/957830-Portradium-Autopuzzle",
+    "year": "2001"
+   },
+   {
+    "catno": "DECO002",
+    "country": "Italy",
+    "format": [
+     "CDr",
+     "Single",
+     "Promo"
+    ],
+    "id": 27504387,
+    "label": [
+     "Deco",
+     "Definitiva"
+    ],
+    "master_id": 2148211,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "A'N'N (Amy & Nelly DJ) - My Generation (Hulalala)",
+    "uri": "/release/27504387-ANN-Amy-Nelly-DJ-My-Generation-Hulalala",
+    "year": "2001"
+   }
+  ]
+ },
+ "search {\"catno\": \"DFTD 356\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 5
+  },
+  "results": [
+   {
+    "catno": "DFTD356",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "White Label"
+    ],
+    "id": 3782602,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/3782602-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "White Label",
+     "12\"",
+     "Single Sided"
+    ],
+    "id": 3643262,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/3643262-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM",
+     "Single Sided",
+     "White Label"
+    ],
+    "id": 12979791,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/12979791-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356D2",
+    "country": "UK",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 3862802,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop (Remixes)",
+    "uri": "/release/3862802-Pirupa-Party-Non-Stop-Remixes",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356D1",
+    "country": "UK",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 3681287,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/3681287-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   }
+  ]
+ },
+ "search {\"catno\": \"DFTD356\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 5
+  },
+  "results": [
+   {
+    "catno": "DFTD356",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "White Label",
+     "12\"",
+     "Single Sided"
+    ],
+    "id": 3643262,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/3643262-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM",
+     "Single Sided",
+     "White Label"
+    ],
+    "id": 12979791,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/12979791-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "White Label"
+    ],
+    "id": 3782602,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/3782602-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356D2",
+    "country": "UK",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 3862802,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop (Remixes)",
+    "uri": "/release/3862802-Pirupa-Party-Non-Stop-Remixes",
+    "year": "2012"
+   },
+   {
+    "catno": "DFTD356D1",
+    "country": "UK",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 3681287,
+    "label": [
+     "Defected"
+    ],
+    "master_id": 427017,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pirupa - Party Non Stop",
+    "uri": "/release/3681287-Pirupa-Party-Non-Stop",
+    "year": "2012"
+   }
+  ]
+ },
+ "search {\"catno\": \"MEANT 030\", \"label\": \"Item\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"catno\": \"MEANT 030\", \"label\": \"meant\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 4
+  },
+  "results": [
+   {
+    "catno": "MEANT 030",
+    "country": "France",
+    "format": [
+     "File",
+     "MP3",
+     "EP"
+    ],
+    "id": 34910597,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 4168891,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Was Ist Das",
+    "uri": "/release/34910597-Marc-Houle-Was-Ist-Das",
+    "year": "2025"
+   },
+   {
+    "catno": "MEANT030",
+    "country": "France",
+    "format": [
+     "File",
+     "WAV",
+     "EP",
+     "Stereo"
+    ],
+    "id": 35596711,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 4168891,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Was ist Das EP",
+    "uri": "/release/35596711-Marc-Houle-Was-ist-Das-EP",
+    "year": "2025"
+   },
+   {
+    "catno": "MEANT030R",
+    "country": "France",
+    "format": [
+     "File",
+     "AIFF",
+     "MP3",
+     "WAV",
+     "EP",
+     "Stereo"
+    ],
+    "id": 38152044,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Was ist Das Remixes",
+    "uri": "/release/38152044-Marc-Houle-Was-ist-Das-Remixes",
+    "year": "2026"
+   },
+   {
+    "catno": "MEANT030V",
+    "country": "France",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "EP"
+    ],
+    "id": 36334363,
+    "label": [
+     "Meant Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Marc Houle - Breakout 12”",
+    "uri": "/release/36334363-Marc-Houle-Breakout-12",
+    "year": "2026"
+   }
+  ]
+ },
+ "search {\"catno\": \"QV011\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 2
+  },
+  "results": [
+   {
+    "catno": "QV011",
+    "country": "Italy",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "EP"
+    ],
+    "id": 10984168,
+    "label": [
+     "Quality Vibe Records",
+     "MPO"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Pavel Iudin - Soho EP",
+    "uri": "/release/10984168-Pavel-Iudin-Soho-EP",
+    "year": "2017"
+   },
+   {
+    "catno": "AQV011",
+    "country": "Norway",
+    "format": [
+     "File",
+     "MP3"
+    ],
+    "id": 1152329,
+    "label": [
+     "The Aquavelvas"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "sickmoth - Buff My Pylon",
+    "uri": "/release/1152329-sickmoth-Buff-My-Pylon",
+    "year": "2006"
+   }
+  ]
+ },
+ "search {\"catno\": \"UAR 020\", \"label\": \"UAR\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 1
+  },
+  "results": [
+   {
+    "catno": "UARCD 1020",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album",
+     "Stereo"
+    ],
+    "id": 34404091,
+    "label": [
+     "Universal Athena Records",
+     "Panda Studios, Hendersonville, TN",
+     "Nashville Connection Studio",
+     "Nashville Connection Studio",
+     "Nashville Connection Studio",
+     "UAR Productions, Ltd"
+    ],
+    "master_id": 0,
+    "thumb": "",
+    "title": "Jerry Hanlon - Genie In The Jukebox",
+    "uri": "/release/34404091-Jerry-Hanlon-Genie-In-The-Jukebox"
+   }
+  ]
+ },
+ "search {\"catno\": \"URR 020\", \"per_page\": 50}": {
+  "pagination": {
+   "items": 18
+  },
+  "results": [
+   {
+    "catno": "URR 020",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "45 RPM"
+    ],
+    "id": 147130,
+    "label": [
+     "United Ravers Records",
+     "Music Mail",
+     "Manifold Music Publishing",
+     "Manifold Digital Studio"
+    ],
+    "master_id": 73636,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Code-20 - Progressiv Attack",
+    "uri": "/release/147130-Code-20-Progressiv-Attack",
+    "year": "1995"
+   },
+   {
+    "catno": "PURR 020",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "7\""
+    ],
+    "id": 1777159,
+    "label": [
+     "Purr"
+    ],
+    "master_id": 1204214,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Manic Cough - Eggs & Chips",
+    "uri": "/release/1777159-Manic-Cough-Eggs-Chips",
+    "year": "2007"
+   },
+   {
+    "catno": "PURR 020",
+    "country": "UK",
+    "format": [
+     "CDr",
+     "Single",
+     "Promo"
+    ],
+    "id": 10517807,
+    "label": [
+     "Purr",
+     "Copyright Control",
+     "Purr Records",
+     "Shellshock"
+    ],
+    "master_id": 1204214,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Manic Cough - Eggs & Chips",
+    "uri": "/release/10517807-Manic-Cough-Eggs-Chips",
+    "year": "2007"
+   },
+   {
+    "catno": "Blurr 020",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "LP",
+     "Album"
+    ],
+    "id": 2370544,
+    "label": [
+     "Blurr Records",
+     "Blubox Tonstudio",
+     "SST Brüggemann GmbH",
+     "SNA"
+    ],
+    "master_id": 413789,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Craving - The European Trick",
+    "uri": "/release/2370544-Craving-The-European-Trick",
+    "year": "2000"
+   },
+   {
+    "catno": "PURR020",
+    "country": "Serbia",
+    "format": [
+     "File",
+     "MP3",
+     "EP"
+    ],
+    "id": 7073802,
+    "label": [
+     "The Purr",
+     "The Purr",
+     "Proton LLC"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Hibrid (2) - Wings EP",
+    "uri": "/release/7073802-Hibrid-Wings-EP",
+    "year": "2015"
+   },
+   {
+    "catno": "PURR 2020",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 14221747,
+    "label": [
+     "Kool Kat Musik",
+     "White Pine Studios, Warwick, PA",
+     "Studio 4 Recording"
+    ],
+    "master_id": 1615909,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Fooling April - In The Now",
+    "uri": "/release/14221747-Fooling-April-In-The-Now",
+    "year": "2007"
+   },
+   {
+    "catno": "PURR 0020",
+    "country": "US",
+    "format": [
+     "Cassette",
+     "Limited Edition",
+     "Mini-Album"
+    ],
+    "id": 4236947,
+    "label": [
+     "Constellation Tatsu",
+     "Moss Archive",
+     "Moss Archive",
+     "Irida Studios"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Looks Realistic - Where Does It Come From?",
+    "uri": "/release/4236947-Looks-Realistic-Where-Does-It-Come-From",
+    "year": "2013"
+   },
+   {
+    "catno": "PURR 2020",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 14221853,
+    "label": [
+     "Kool Kat Musik",
+     "White Pine Studios, Warwick, PA",
+     "Studio 4 Recording"
+    ],
+    "master_id": 1615909,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Fooling April - In The Now",
+    "uri": "/release/14221853-Fooling-April-In-The-Now",
+    "year": "2007"
+   },
+   {
+    "catno": "PURR020",
+    "country": "Russia",
+    "format": [
+     "File",
+     "MP3",
+     "EP"
+    ],
+    "id": 33306111,
+    "label": [
+     "Purrfection",
+     "Proton LLC"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Redspace - Sertraline EP",
+    "uri": "/release/33306111-Redspace-Sertraline-EP",
+    "year": "2025"
+   },
+   {
+    "catno": "BURR020",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\""
+    ],
+    "id": 1099936,
+    "label": [
+     "Burrito Records",
+     "Burrito Records",
+     "Burrito Records",
+     "SRD",
+     "Black & White Lab"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Simon Spacerock - Feeks",
+    "uri": "/release/1099936-Simon-Spacerock-Feeks",
+    "year": "2007"
+   },
+   {
+    "catno": "none",
+    "country": "US",
+    "format": [
+     "CD",
+     "Album"
+    ],
+    "id": 12675216,
+    "label": [
+     "Rock Ranch Records",
+     "Kool Kat Musik"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "The Forty Nineteens - Good Fortune",
+    "uri": "/release/12675216-The-Forty-Nineteens-Good-Fortune",
+    "year": "2017"
+   },
+   {
+    "catno": "SURR020CD",
+    "country": "UK",
+    "format": [
+     "CDr",
+     "EP",
+     "Promo"
+    ],
+    "id": 16068232,
+    "label": [
+     "Surrender All",
+     "Musik Box",
+     "The Engine Room",
+     "The Exchange",
+     "Surrender All",
+     "Surrender All"
+    ],
+    "master_id": 275627,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "UNKLE - The Answer EP",
+    "uri": "/release/16068232-UNKLE-The-Answer-EP",
+    "year": "2010"
+   },
+   {
+    "catno": "SURR020CD",
+    "country": "UK",
+    "format": [
+     "CD",
+     "EP",
+     "Limited Edition"
+    ],
+    "id": 2445476,
+    "label": [
+     "Surrender All",
+     "Musik Box",
+     "The Engine Room",
+     "The Exchange",
+     "Surrender All",
+     "Surrender All"
+    ],
+    "master_id": 275627,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "UNKLE - The Answer EP",
+    "uri": "/release/2445476-UNKLE-The-Answer-EP",
+    "year": "2010"
+   },
+   {
+    "catno": "SURR020EP",
+    "country": "UK",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "EP",
+     "Limited Edition"
+    ],
+    "id": 2477722,
+    "label": [
+     "Surrender All",
+     "Surrender All",
+     "Surrender All",
+     "Record Industry",
+     "Warner Music UK Ltd.",
+     "ADA GLOBAL Ltd."
+    ],
+    "master_id": 275627,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "UNKLE - The Answer EP",
+    "uri": "/release/2477722-UNKLE-The-Answer-EP",
+    "year": "2010"
+   },
+   {
+    "catno": "purrrrrj020",
+    "country": "UK",
+    "format": [
+     "Cassette",
+     "Limited Edition",
+     "Numbered"
+    ],
+    "id": 25138606,
+    "label": [
+     "Purge.xxx"
+    ],
+    "master_id": 4184511,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Derek Jarman - Through The Billboard Promised Land Without Ever Stopping",
+    "uri": "/release/25138606-Derek-Jarman-Through-The-Billboard-Promised-Land-Without-Ever-Stopping",
+    "year": "2022"
+   },
+   {
+    "catno": "MD001",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM"
+    ],
+    "id": 388284,
+    "label": [
+     "Ming Dynasty",
+     "Uprock Records",
+     "Indigo",
+     "Optimal Media Production",
+     "BrennwertBeatz",
+     "Shen Productions",
+     "Eye Is Productions",
+     "Ming Dynasty",
+     "Ming Dynasty",
+     "Copyright Control",
+     "Edition Shen Ming",
+     "Sony/ATV Music Publishing (Germany)",
+     "Toolhouse Recordings",
+     "Toolhouse Recordings",
+     "Masterdisk",
+     "Independent.Visualz"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Lyn - Blenda",
+    "uri": "/release/388284-Lyn-Blenda",
+    "year": "2000"
+   },
+   {
+    "catno": "URR002",
+    "country": "Germany",
+    "format": [
+     "Vinyl",
+     "12\"",
+     "33 ⅓ RPM",
+     "Stereo"
+    ],
+    "id": 421384,
+    "label": [
+     "Uprock Records",
+     "Rough Trade Distribution",
+     "Uprock Records",
+     "Uprock Records",
+     "Funky-Chris-Studio",
+     "Funky-Chris-Studio",
+     "Digital Alchemy",
+     "S.F.O Productions",
+     "SST Brüggemann GmbH"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Ohne Gleichen - Technik & Stil / Ruhrkultur",
+    "uri": "/release/421384-Ohne-Gleichen-Technik-Stil-Ruhrkultur",
+    "year": "1998"
+   },
+   {
+    "catno": "Hurrah-7inch-020",
+    "country": "US",
+    "format": [
+     "Vinyl",
+     "7\"",
+     "45 RPM"
+    ],
+    "id": 28417717,
+    "label": [
+     "Last Hurrah Records"
+    ],
+    "master_id": 0,
+    "thumb": "https://example.invalid/thumb.jpg",
+    "title": "Mickey Avalon - Dirty Photographs",
+    "uri": "/release/28417717-Mickey-Avalon-Dirty-Photographs",
+    "year": "2023"
+   }
+  ]
+ },
+ "search {\"per_page\": 8, \"q\": \"Pavel Iuding Days Gone By Quality Vibe Records\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ },
+ "search {\"per_page\": 8, \"q\": \"Those Norwegians Da Kingpe D'mazda Paper Rec\"}": {
+  "pagination": {
+   "items": 0
+  },
+  "results": []
+ }
+}

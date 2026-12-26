@@ -162,6 +162,20 @@ class Settings(BaseSettings):
     scan_versions_max: int = Field(
         default=25, alias="COLLECTION_AGENT_SCAN_VERSIONS_MAX"
     )
+    # matching (031, contracts/scan-matching.md §9): the most Discogs
+    # requests ONE scan may make — searches and track-list fetches
+    # together. A scan whose first search fits makes one; the rest is
+    # recovery from a misread value. When reached, the scan returns what
+    # it has.
+    scan_search_budget: int = Field(
+        default=8, ge=1, alias="COLLECTION_AGENT_SCAN_SEARCH_BUDGET"
+    )
+    # how many releases a scan may fetch to compare the tracks read from
+    # the photo with a release's track list before deciding that a result
+    # whose title differs is a different record (§3)
+    scan_tracklist_checks_max: int = Field(
+        default=1, ge=0, alias="COLLECTION_AGENT_SCAN_TRACKLIST_CHECKS_MAX"
+    )
 
     # --- Scan identification eval (023) ---
     # All three eval directories default under <component>/data/ so the

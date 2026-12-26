@@ -1,0 +1,28 @@
+{
+  "_about": "031: what the production photo reading (default model) returned on frames cut from the first external tester's recordings, 2026-12-25, three runs per frame, plus control readings typed by hand. `truth` lists the Discogs release ids of the record in the frame (several where more than one pressing fits). Track names are the ones legible on the frame. Text only: no image of the tester's is in the repository.",
+  "readings": [
+    {"id": "note-1", "frame": "note", "evidence": {"artist": "Those Norwegians", "title": "Da Kingue D'mazda", "label": "Paper Rec", "catno": "016"}, "truth": [7903]},
+    {"id": "note-2", "frame": "note", "evidence": {"artist": "Those Norwegians", "title": "Da Kingpe D'mazda", "label": "Paper Rec", "catno": "016"}, "truth": [7903]},
+    {"id": "note-3", "frame": "note", "evidence": {"artist": "Those Norwegians", "title": "Da Kingpe D'mazda", "label": "Paper Rec", "catno": "016"}, "truth": [7903]},
+    {"id": "sticker-1", "frame": "sticker", "evidence": {"artist": "Pavel Iuding", "title": "Days Gone By", "label": "Quality Vibe Records"}, "truth": [33811686]},
+    {"id": "sticker-2", "frame": "sticker", "evidence": {"artist": "Pavel Iuding", "title": "Days Gone By", "label": "Quality Vibe Records"}, "truth": [33811686]},
+    {"id": "sticker-3", "frame": "sticker", "evidence": {"artist": "Pavel Iuding", "title": "Days Gone By", "label": "Quality Vibe Records"}, "truth": [33811686]},
+    {"id": "backsleeve-1", "frame": "backsleeve", "evidence": {"artist": "Various Artists", "title": "DETROIT ON THE MOVE VOL. 2", "label": "UAR", "catno": "020", "tracks": ["Gari Romalis - Electronix (Im Ya Dancer)", "Christopher \"G-Major\" Gillyard - Metro To Downtown", "Chuck Daniels And Hazmat Live - I Want You", "Max Watts - Velocity"]}, "truth": [34014507, 34223302]},
+    {"id": "backsleeve-2", "frame": "backsleeve", "evidence": {"artist": "Various Artists", "title": "DETRIOT ON THE MOVE VOL. 2", "label": "UAR", "catno": "020", "tracks": ["Gari Romalis - Electronix (Im Ya Dancer)", "Christopher \"G-Major\" Gillyard - Metro To Downtown", "Chuck Daniels And Hazmat Live - I Want You", "Max Watts - Velocity"]}, "truth": [34014507, 34223302]},
+    {"id": "backsleeve-3", "frame": "backsleeve", "evidence": {"artist": "Various Artists", "title": "DETROIT ON THE MOVE VOL. 2", "label": "UAR", "catno": "UAR 020", "tracks": ["Gari Romalis - Electronix (Im Ya Dancer)", "Christopher \"G-Major\" Gillyard - Metro To Downtown", "Chuck Daniels And Hazmat Live - I Want You", "Max Watts - Velocity"]}, "truth": [34014507, 34223302]},
+    {"id": "label-1", "frame": "label", "evidence": {"title": "DETROIT ON THE MOVE VOL. 2", "catno": "URR 020", "tracks": ["Gari Romalis - Electronix (Im Ya Dancer)", "Christopher \"G-Major\" Gillyard - Metro To Downtown", "Chuck Daniels And Hazmat Live - I Want You", "Max Watts - Velocity"]}, "truth": [34014507, 34223302]},
+    {"id": "label-2", "frame": "label", "evidence": {"title": "DETROIT ON THE MOVE VOL. 2", "catno": "URR 020", "tracks": ["Gari Romalis - Electronix (Im Ya Dancer)", "Christopher \"G-Major\" Gillyard - Metro To Downtown", "Chuck Daniels And Hazmat Live - I Want You", "Max Watts - Velocity"]}, "truth": [34014507, 34223302]},
+    {"id": "label-3", "frame": "label", "evidence": {"title": "DETROIT ON THE MOVE VOL. 2", "catno": "URR 020", "tracks": ["Gari Romalis - Electronix (Im Ya Dancer)", "Christopher \"G-Major\" Gillyard - Metro To Downtown", "Chuck Daniels And Hazmat Live - I Want You", "Max Watts - Velocity"]}, "truth": [34014507, 34223302]},
+    {"id": "front-1", "frame": "front", "evidence": {"artist": "Marc Houle", "title": "BREAKOUT", "label": "meant", "catno": "MEANT 030"}, "truth": [36334363]},
+    {"id": "front-2", "frame": "front", "evidence": {"artist": "Marc Houle", "title": "Breakout", "label": "Item", "catno": "MEANT 030"}, "truth": [36334363]},
+    {"id": "front-3", "frame": "front", "evidence": {"artist": "Marc Houle", "title": "Breakout", "label": "Mean't", "catno": "030"}, "truth": [36334363]}
+  ],
+  "controls": [
+    {"id": "ctl-clean-catalog", "why": "catalog, artist and title all right: one request, same suggestion as before", "evidence": {"artist": "Manuel De Lorenzi & Giacomo Silvestri", "title": "Smoke EP", "label": "DECO", "catno": "DECO002"}, "truth": [11671701]},
+    {"id": "ctl-white-label", "why": "found by catalog; several pressings fit", "evidence": {"artist": "Pirupa", "title": "Party Non Stop", "catno": "DFTD356"}, "truth": [3643262, 12979791, 3782602]},
+    {"id": "ctl-catalog-only", "why": "nothing but a catalog number: kept, not confirmed", "evidence": {"catno": "DECO002"}, "truth": [11671701]},
+    {"id": "ctl-spaced-catalog", "why": "024: a spaced catalog number is the same number", "evidence": {"catno": "DFTD 356"}, "truth": [3643262, 12979791, 3782602]},
+    {"id": "ctl-lead-track-with-artist", "why": "the text read as the title is a track of the record", "evidence": {"artist": "Pavel Iudin", "title": "Continental", "catno": "QV011"}, "truth": [10984168]},
+    {"id": "ctl-lead-track-no-artist", "why": "same, with no artist read: only the track list can confirm it", "evidence": {"title": "Continental", "catno": "QV011", "tracks": ["Continental", "Voyager", "Soho", "Flow"]}, "truth": [10984168]}
+  ]
+}
