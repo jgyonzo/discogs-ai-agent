@@ -40,11 +40,11 @@
 
 ## Phase 2: Foundational — the matching module (blocks US2, US3, US4b)
 
-- [ ] T006 Create `CA/scan/matching.py` with the constants (similarity thresholds, format words, neutral artists, physical carriers) and `normalize_tokens`, `split_result_title`, `compare(read, candidate)` per contracts/scan-matching.md §1–§2; pure functions, standard library only, no import from `scan/server`, `tools`, `api`
-- [ ] T007 [P] Table test `CT/unit/test_scan_matching_compare.py`: every row of the contract's §2 examples, plus accents, Discogs `(n)`/`*` artist forms, format words ("Breakout 12”", "Smoke EP"), empty and whitespace-only values, numeric-token rule both ways
-- [ ] T008 Add to `CA/scan/matching.py`: `is_digital_only(formats)` (§5), `judge(evidence, result, rung, exact_catno)` returning verdict/points/basis (§3, without the track-list step), `order_key(...)` (§4), `similarity_to_reading(evidence, result)` (§7)
-- [ ] T009 [P] Table tests `CT/unit/test_scan_matching_verdict.py` (each row of §3; barcode never contradicted; "Various" neutral on either side; partial catalog hit with zero points; label never decides) and `CT/unit/test_scan_matching_order.py` (points, exact catalog, physical before digital-only, stable on ties; unknown format counts as physical)
-- [ ] T010 [P] Guard in `CT/unit/test_scan_matching_guards.py`: `scan/matching.py` imports nothing outside the standard library and `scan/models.py`; the thresholds appear in exactly one file; show the guard red on a seeded violation
+- [x] T006 Create `CA/scan/matching.py` with the constants (similarity thresholds, format words, neutral artists, physical carriers) and `normalize_tokens`, `split_result_title`, `compare(read, candidate)` per contracts/scan-matching.md §1–§2; pure functions, standard library only, no import from `scan/server`, `tools`, `api`
+- [x] T007 [P] Table test `CT/unit/test_scan_matching_compare.py`: every row of the contract's §2 examples, plus accents, Discogs `(n)`/`*` artist forms, format words ("Breakout 12”", "Smoke EP"), empty and whitespace-only values, numeric-token rule both ways
+- [x] T008 Add to `CA/scan/matching.py`: `is_digital_only(formats)` (§5), `judge(evidence, result, rung, exact_catno)` returning verdict/points/basis (§3, without the track-list step), `order_key(...)` (§4), `similarity_to_reading(evidence, result)` (§7)
+- [x] T009 [P] Table tests `CT/unit/test_scan_matching_verdict.py` (each row of §3; barcode never contradicted; "Various" neutral on either side; partial catalog hit with zero points; label never decides) and `CT/unit/test_scan_matching_order.py` (points, exact catalog, physical before digital-only, stable on ties; unknown format counts as physical)
+- [x] T010 [P] Guard in `CT/unit/test_scan_matching_guards.py`: `scan/matching.py` imports nothing outside the standard library and `scan/models.py`; the thresholds appear in exactly one file; show the guard red on a seeded violation
 
 **Checkpoint**: rules exist and are table-tested; nothing calls them yet; behavior unchanged.
 

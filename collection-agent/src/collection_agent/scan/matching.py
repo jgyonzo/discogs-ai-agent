@@ -1,0 +1,246 @@
+"""Judging search results against what was read from a photo (031,
+contracts/scan-matching.md).
+
+Pure functions over plain values: no I/O, no client, no settings. The
+ladder in `scan/search.py` decides what to do with a verdict; this module
+only says whether a search result agrees with, contradicts, or cannot be
+compared with the reading, and how kept results are ordered.
+
+Nothing here rewrites a Discogs field: matching reads the raw result and
+returns a verdict next to it (019/022 verbatim discipline).
+"""
+
+from __future__ import annotations
+
+import difflib
+import re
+import unicodedata
+from dataclasses import dataclass
+from typing import Literal
+
+from collection_agent.scan.models import ScanEvidence
+
+# -- domain constants (contract §2, §5; 025 precedent: not settings) --------
+
+#: token-string similarity at or above which two values agree
+SIMILARITY_AGREES = 0.80
+#: below this similarity AND below the overlap floor, two values contradict
+SIMILARITY_CONTRADICTS = 0.50
+OVERLAP_CONTRADICTS = 0.34
+
+#: dropped from titles and artists before comparing (kept when nothing else
+#: would remain)
+FORMAT_WORDS = frozenset({"ep", "lp"})
+#: record sizes written as a format marker — 12", 7 inch, 10″
+_SIZE_MARKER = re.compile(
+    r"(?<![0-9a-z])(?:7|10|12)\s*(?:[\"”“″]|''|-?\s*inch(?:es)?(?![a-z]))"
+)
+#: Discogs artist disambiguation: "Name (5)", "Name*"
+_DISAMBIGUATION = re.compile(r"\(\d+\)|\*")
+
+#: an artist that says nothing about which record this is
+NEUTRAL_ARTISTS = frozenset({"various", "various artists", "va", "v a"})
+
+#: carriers that make a release physical even when it also lists files
+PHYSICAL_CARRIERS = frozenset(
+    {
+        "Vinyl", "CD", "CDr", "Cassette", "Shellac", "Lathe Cut", "Acetate",
+        "Flexi-disc", "Box Set", "DVD", "SACD", "Minidisc", "Reel-To-Reel",
+    }
+)
+
+POINTS_TITLE = 2
+POINTS_ARTIST = 1
+POINTS_BARCODE = 9
+
+Comparison = Literal["agrees", "contradicts", "unclear"]
+VerdictKind = Literal["agrees", "unverified", "contradicts"]
+RungKind = Literal["barcode", "catalog", "words"]
+
+
+# -- normalization (contract §1) ---------------------------------------------
+
+
+def normalize_tokens(value: str | None) -> list[str]:
+    """Comparable tokens of a title or an artist name.
+
+    Accents dropped, case folded, size markers and Discogs disambiguation
+    removed, every other non-alphanumeric run a separator. Letters of any
+    script are kept, so a title in another script compares as different
+    rather than as empty."""
+    if not value:
+        return []
+    text = unicodedata.normalize("NFKD", value)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).casefold()
+    text = _SIZE_MARKER.sub(" ", text)
+    text = _DISAMBIGUATION.sub(" ", text)
+    tokens = "".join(ch if ch.isalnum() else " " for ch in text).split()
+    kept = [t for t in tokens if t not in FORMAT_WORDS]
+    return kept or tokens
+
+
+def split_result_title(full: str | None) -> tuple[str, str]:
+    """A search result's title is "Artist - Title"; (artist, title). With
+    no separator the whole string is the title and the artist is absent."""
+    if not full:
+        return "", ""
+    artist, sep, title = full.partition(" - ")
+    return (artist.strip(), title.strip()) if sep else ("", full.strip())
+
+
+def is_neutral_artist(value: str | None) -> bool:
+    return " ".join(normalize_tokens(value)) in NEUTRAL_ARTISTS
+
+
+# -- comparing two values (contract §2) --------------------------------------
+
+
+def similarity(read: str | None, candidate: str | None) -> float:
+    a, b = normalize_tokens(read), normalize_tokens(candidate)
+    if not a or not b:
+        return 0.0
+    return difflib.SequenceMatcher(None, " ".join(a), " ".join(b)).ratio()
+
+
+def compare(read: str | None, candidate: str | None) -> Comparison:
+    a, b = normalize_tokens(read), normalize_tokens(candidate)
+    if not a or not b:
+        return "unclear"
+    numbers_a = {t for t in a if t.isdigit()}
+    numbers_b = {t for t in b if t.isdigit()}
+    if numbers_a and numbers_b and not (numbers_a & numbers_b):
+        return "contradicts"
+    set_a, set_b = set(a), set(b)
+    if set_a <= set_b or set_b <= set_a:
+        return "agrees"
+    ratio = difflib.SequenceMatcher(None, " ".join(a), " ".join(b)).ratio()
+    if ratio >= SIMILARITY_AGREES:
+        return "agrees"
+    overlap = len(set_a & set_b) / len(set_a | set_b)
+    if ratio < SIMILARITY_CONTRADICTS and overlap < OVERLAP_CONTRADICTS:
+        return "contradicts"
+    return "unclear"
+
+
+# -- digital-only (contract §5) ----------------------------------------------
+
+
+def is_digital_only(formats: list[str] | None) -> bool:
+    """True when the release exists only as files. Entries may be single
+    names (search results) or one comma-joined string (master versions)."""
+    names = {
+        part.strip()
+        for entry in formats or []
+        for part in str(entry).split(",")
+        if part.strip()
+    }
+    return "File" in names and not (names & PHYSICAL_CARRIERS)
+
+
+# -- verdict for one search result (contract §3) -----------------------------
+
+
+@dataclass(frozen=True)
+class Verdict:
+    verdict: VerdictKind
+    points: int = 0
+    #: which values decided it: barcode | title | artist | tracks
+    basis: tuple[str, ...] = ()
+    #: for a contradiction: title | artist | partial_catno
+    reason: str | None = None
+
+    @property
+    def contradicted(self) -> bool:
+        return self.verdict == "contradicts"
+
+
+def judge(
+    evidence: ScanEvidence,
+    result: dict,
+    *,
+    rung_kind: RungKind,
+    exact_catno: bool = False,
+) -> Verdict:
+    """Does this raw search result fit what was read?
+
+    The label never decides. An artist that names nobody ("Various") or
+    that is really one of the result's labels (a known misreading) is not
+    compared."""
+    if rung_kind == "barcode":
+        return Verdict("agrees", POINTS_BARCODE, ("barcode",))
+
+    result_artist, result_title = split_result_title(result.get("title"))
+    title = compare(evidence.title, result_title) if evidence.title else "unclear"
+
+    artist: Comparison = "unclear"
+    if (
+        evidence.artist
+        and result_artist
+        and not is_neutral_artist(evidence.artist)
+        and not is_neutral_artist(result_artist)
+        and not _is_one_of_the_labels(evidence.artist, result.get("label"))
+    ):
+        artist = compare(evidence.artist, result_artist)
+
+    if title == "contradicts" and artist != "agrees":
+        return Verdict("contradicts", reason="title")
+    if title != "agrees" and artist == "contradicts":
+        return Verdict("contradicts", reason="artist")
+
+    points = 0
+    basis: list[str] = []
+    if title == "agrees":
+        points += POINTS_TITLE
+        basis.append("title")
+    if artist == "agrees":
+        points += POINTS_ARTIST
+        basis.append("artist")
+    if rung_kind == "catalog" and not exact_catno and points == 0:
+        # a catalog number that merely contains the one read, with nothing
+        # else agreeing, is noise from Discogs' substring search
+        return Verdict("contradicts", reason="partial_catno")
+    return Verdict("agrees" if points else "unverified", points, tuple(basis))
+
+
+def tracklist_agrees(evidence: ScanEvidence, track_titles: list[str]) -> bool:
+    """On a 12" the text read as the title is often a track. True when the
+    title or any track read from the photo agrees with a track of the
+    release."""
+    wanted = [v for v in [evidence.title, *evidence.tracks] if v]
+    return any(
+        compare(read, track) == "agrees"
+        for read in wanted
+        for track in track_titles
+        if track
+    )
+
+
+RESCUED_BY_TRACKS = Verdict("agrees", POINTS_TITLE, ("tracks",))
+
+
+def _is_one_of_the_labels(read_artist: str, labels: object) -> bool:
+    if not labels:
+        return False
+    names = labels if isinstance(labels, list) else [labels]
+    return any(compare(read_artist, str(name)) == "agrees" for name in names)
+
+
+# -- ordering (contract §4, §7) ----------------------------------------------
+
+
+def order_key(
+    verdict: Verdict, *, exact_catno: bool, digital_only: bool, index: int
+) -> tuple[int, int, int, int]:
+    """Sort key of a kept result: more agreement first, then an exact
+    catalog match (024), then physical before digital-only, then the
+    search's own order."""
+    return (-verdict.points, 0 if exact_catno else 1, 1 if digital_only else 0, index)
+
+
+def similarity_to_reading(evidence: ScanEvidence, result: dict) -> float:
+    """How close a result of a looser search is to what was read: title
+    weighted twice the artist."""
+    result_artist, result_title = split_result_title(result.get("title"))
+    return 2 * similarity(evidence.title, result_title) + similarity(
+        evidence.artist, result_artist
+    )
