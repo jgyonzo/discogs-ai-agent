@@ -1,6 +1,6 @@
 # Implementation Plan: First external tester round
 
-**Branch**: `031-first-tester-round` (drafted on `claude/collection-agent-roadmap-boujgu`) | **Date**: 2026-12-25 | **Spec**: [spec.md](spec.md)
+**Branch**: `031-first-tester-round` | **Date**: 2026-12-25 | **Spec**: [spec.md](spec.md)
 **Input**: Feature specification from `/specs/031-first-tester-round/spec.md`
 
 ## Summary
@@ -76,7 +76,8 @@ specs/031-first-tester-round/
 │   ├── amendment-chat-api-v1.md                # delta 1
 │   └── amendment-017-discogs-consumption-7.md
 ├── checklists/requirements.md
-└── tasks.md                  # next phase
+├── tasks.md                  # T001–T061
+└── test-changes.md           # written during implementation (T058)
 ```
 
 ### Source Code (repository root)
