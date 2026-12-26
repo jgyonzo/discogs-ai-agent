@@ -37,6 +37,22 @@ is unknown), and the state. It is sent with each request of the turn and
 never stored. It is the same source the header uses; a count stated by the
 chat therefore matches the header's or the answer names the pending records.
 
+Two sentences of the line are load-bearing (live check 2026-12-26, each
+added after the model was seen doing the opposite):
+
+- *It is not a listing.* The line says that it lists nothing, that records
+  are shown only when a tool listed them in this turn, and that the model
+  must never say it listed records without calling the tool. Without it the
+  model answered "here is your list" from the total alone and nothing was
+  shown (0 of 3).
+- *Up to date overrides the conversation.* When nothing is waiting, the line
+  says that whatever earlier turns said about records waiting, or about not
+  being able to list them, no longer holds. Without it, after a sync the
+  model kept answering that the records could not be listed (2 of 5).
+
+The line names no tool, attribute or folder, and uses none of the internal
+words (snapshot, stale, partial).
+
 **System prompt, rule 3.** "Never call the same tool twice with the same
 arguments" becomes "within one answer". A question asked again later is
 looked up again.

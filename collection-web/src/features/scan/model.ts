@@ -10,6 +10,8 @@ export interface MatchData {
   scanId: string;
   candidates: Candidate[];
   evidence: Evidence;
+  /** The scan came from a photo (not from a typed search). */
+  fromPhoto: boolean;
   moreMatches: boolean;
   state: MatchState;
   /** Ownership the server reported when it refused a first add. */
@@ -70,6 +72,13 @@ export const LIVE = ['photo', 'scanProgress', 'match', 'howToFind', 'scanError']
 
 export type MatchItem = ThreadItem<'match', MatchData>;
 export type SessionItem = ThreadItem<'session', SessionData>;
+
+/** The server could not compare this result with what it read from the
+ *  photo: the person should look before adding. A typed search has no
+ *  photo to compare with, so it never says this. */
+export function needsALook(match: Pick<MatchData, 'fromPhoto'>, candidate: Candidate): boolean {
+  return match.fromPhoto && candidate.agreement === 'unverified';
+}
 
 export function candidateMeta(candidate: Candidate): string {
   return [candidate.year, candidate.country].filter(Boolean).join(' · ');

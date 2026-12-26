@@ -45,8 +45,17 @@ asserts is the same. (025 T016 precedent.)
 `Candidate` (`agreement`, `digital_only`), two on `ScanResponse`
 (`possibilities`, `possibilities_kind`), one on the session entry (`search`).
 
+## App (`collection-web`)
+
+| File | Change |
+|---|---|
+| `tests/msw/fixtures.ts` | `candidate()` and `scanResult()` carry the new response fields with their neutral values (`agreement: 'agrees'`, `digital_only: false`, `possibilities: []`, `possibilities_kind: null`); the generated types require them |
+| `tests/features/howtofind.test.tsx` · "typing artist and title searches" | the search result is marked `unverified`, as the server now sends it, and two assertions were added: a typed search never shows the "check it" notice |
+| `src/platform/api/schema.d.ts` | regenerated |
+
 ## This feature's own characterization, updated by its fixes
 
 | File | First pinned | Now |
 |---|---|---|
 | `tests/integration/test_tester_round_matching.py` | the tester's 15 readings: 3 right, 7 wrong, 5 nothing (commit `86fe9a7`) | 9 right, 5 right record first among the possibilities, 1 not offered, 0 wrong |
+| `tests/unit/test_chat_listing_everything.py` | no criteria ⇒ count 0, "no criteria given"; folder "all"/"todas"/"*" ⇒ 0; empty stale copy ⇒ `empty_collection` (commit `86fe9a7`) | no criteria ⇒ the whole collection; those words ⇒ no folder filter; empty stale copy ⇒ `pending_only` |

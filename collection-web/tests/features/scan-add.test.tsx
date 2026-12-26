@@ -44,6 +44,28 @@ describe('scan and add', () => {
     expect(screen.queryByText('Creo que es esta edición:')).not.toBeInTheDocument();
   });
 
+  it('asks for a look when the server could not check the result against the photo', async () => {
+    scanAnswers(scanResult('s-1', [candidate(101, { agreement: 'unverified' })]));
+    const user = await renderApp();
+    await takePhoto(user);
+
+    expect(await screen.findByText('Puede ser esta edición:')).toBeInTheDocument();
+    expect(screen.getByTestId('unverified')).toHaveTextContent(
+      'No pude comprobarlo con tu foto. Miralo antes de agregarlo.',
+    );
+    expect(screen.queryByText('Creo que es esta edición:')).not.toBeInTheDocument();
+    // it is still one tap away: the notice informs, it does not block
+    expect(screen.getByRole('button', { name: 'Agregar a mi colección' })).toBeEnabled();
+  });
+
+  it('says nothing of the sort when the result agrees with the photo', async () => {
+    scanAnswers(scanResult('s-1', [candidate(101, { agreement: 'agrees' })]));
+    const user = await renderApp();
+    await takePhoto(user);
+    expect(await screen.findByText('Creo que es esta edición:')).toBeInTheDocument();
+    expect(screen.queryByTestId('unverified')).not.toBeInTheDocument();
+  });
+
   it('says it is already owned BEFORE the tap and adds another copy with one tap', async () => {
     scanAnswers(scanResult('s-1', [candidate(101, { duplicate: OWNED })]));
     const adds = capture<Record<string, unknown>>('/api/scan/v1/add', () => ({ status: 'added' }));

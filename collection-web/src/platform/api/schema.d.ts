@@ -325,10 +325,21 @@ export interface components {
          *     a Discogs search-result item; absent source keys stay None/[].
          */
         Candidate: {
+            /**
+             * Agreement
+             * @default unverified
+             * @enum {string}
+             */
+            agreement: "agrees" | "unverified";
             /** Catno */
             catno?: string | null;
             /** Country */
             country?: string | null;
+            /**
+             * Digital Only
+             * @default false
+             */
+            digital_only: boolean;
             /** Discogs Uri */
             discogs_uri?: string | null;
             duplicate: components["schemas"]["DuplicateStatus"];
@@ -676,6 +687,10 @@ export interface components {
             release_title?: string | null;
             /** Scan Id */
             scan_id: string;
+            /** Search */
+            search?: {
+                [key: string]: unknown;
+            } | null;
             /** Seq */
             seq: number;
             /**
@@ -698,6 +713,10 @@ export interface components {
              * @default false
              */
             more_matches: boolean;
+            /** Possibilities */
+            possibilities?: components["schemas"]["Candidate"][];
+            /** Possibilities Kind */
+            possibilities_kind?: ("looser_search" | "label_only") | null;
             /** Scan Id */
             scan_id: string;
             /**

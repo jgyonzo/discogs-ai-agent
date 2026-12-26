@@ -5,7 +5,7 @@ import { plural, t } from '../../platform/i18n/es';
 import type { ItemProps } from '../../platform/model';
 import { Button, Card, LinkButton, Thumb } from '../../platform/ui';
 import { addCandidate, notThis, openEditions } from './actions';
-import type { MatchData } from './model';
+import { needsALook, type MatchData } from './model';
 import { openSession } from './reducer';
 import { whySuggested } from './why';
 
@@ -35,6 +35,7 @@ export function MatchCard({ item }: ItemProps<MatchData>) {
   const duplicate = item.data.duplicate ?? candidate.duplicate;
   const owned = duplicate.state === 'in_collection' || state === 'needsDuplicateConfirm';
   const why = whySuggested(evidence, candidate);
+  const unverified = needsALook(item.data, candidate);
   const ownership = ownershipText(duplicate);
   const hasOthers = candidates.length > 1 || candidate.master_id != null;
   const busy = state === 'adding';
@@ -49,7 +50,7 @@ export function MatchCard({ item }: ItemProps<MatchData>) {
 
   return (
     <Card>
-      <p className="text-sm text-muted">{t('scan.match.lead')}</p>
+      <p className="text-sm text-muted">{t(unverified ? 'scan.match.leadUnverified' : 'scan.match.lead')}</p>
       <div className="mt-2 flex gap-3">
         <Thumb url={candidate.thumb_url} alt={t('scan.match.coverAlt')} size={compact ? 'md' : 'lg'} />
         <div className="min-w-0 flex-1">
@@ -60,6 +61,11 @@ export function MatchCard({ item }: ItemProps<MatchData>) {
             </p>
           ))}
           {why ? <p className="mt-1 text-sm text-ok">{t(why)}</p> : null}
+          {unverified ? (
+            <p data-testid="unverified" className="mt-1 text-sm text-accent">
+              {t('scan.match.unverified')}
+            </p>
+          ) : null}
         </div>
       </div>
       {ownership ? (

@@ -44,6 +44,8 @@ export function candidate(releaseId: number, over: Partial<Candidate> = {}): Can
     release_page_url: `https://www.discogs.com/release/${releaseId}`,
     master_page_url: 'https://www.discogs.com/master/5001',
     duplicate: { state: 'not_in_collection', copies: 0, added_this_session: false, reason: null },
+    agreement: 'agrees',
+    digital_only: false,
     ...over,
   };
 }
@@ -56,6 +58,8 @@ export function scanResult(scanId: string, candidates: Candidate[], over: Partia
     candidates,
     more_matches: false,
     message: null,
+    possibilities: [],
+    possibilities_kind: null,
     ...over,
   };
 }

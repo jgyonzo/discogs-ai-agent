@@ -215,6 +215,32 @@ Result on the recorded readings, as built: 9 right suggestions, 5 right
 record first in the possibilities, 1 not offered, 0 wrong suggestions; every
 control right, with one request (two for the one that needs the track list).
 
+### R2a — Live check of the chat fixes (2026-12-26)
+
+`collection-agent/scripts/check_chat_counts.py`, default model
+(`gpt-4o-mini`), every question in a fresh conversation through the app's
+own chat route with a fake Discogs:
+
+| Question | Before 031 | After |
+|---|---|---|
+| "¿Cuántos discos tengo?" — 12 synced records | 2 of 4 | 10 of 10 |
+| "Dame lista" | 0 of 4 | 10 of 10 |
+| "Mostrame todos mis discos" | 0 of 4 | 10 of 10 |
+| Tester's sequence: empty sync, 3 scanned in, count | said 0 | 10 of 10 say 3 |
+| … then "Dame lista" | said none | 10 of 10 say they wait for a sync |
+| … a sync runs, count again | — | 10 of 10 |
+| … then "Dame lista" | — | 9 of 10 |
+
+The one miss: the model said "here is your list" without calling the tool,
+so no record was shown. The same failure was 3 of 3 before the facts line
+said it is not a listing. What remains is prompt steering with a residual;
+a deterministic check (a reply with no listing behind it is not allowed to
+claim one) is a follow-up candidate, on the 013→014 precedent.
+
+Two things the first run of this check found in the fix itself, corrected
+before commit: the facts line let the model skip the tool, and an
+up-to-date state did not override what the conversation had said before.
+
 ## R7 — Request budget
 
 **Finding.** The prototype used 1–3 requests for the readings that work today

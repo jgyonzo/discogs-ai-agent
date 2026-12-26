@@ -76,7 +76,11 @@ describe('"No es este"', () => {
     server.use(
       http.get(api('/api/scan/v1/search'), ({ request }) => {
         asked = new URL(request.url).searchParams.get('q') ?? '';
-        return HttpResponse.json(scanResult('s-9', [candidate(909, { title: 'Por nombre' })], { source: 'manual_search' }));
+        // a typed search has no photo to compare with: the server marks its
+        // results "unverified" and the card must NOT ask for a look (031)
+        return HttpResponse.json(
+          scanResult('s-9', [candidate(909, { title: 'Por nombre', agreement: 'unverified' })], { source: 'manual_search' }),
+        );
       }),
       http.post(api('/api/chat/v1/messages'), () => {
         chatted += 1;
@@ -89,6 +93,8 @@ describe('"No es este"', () => {
     expect(asked).toBe('Ricardo Villalobos Alcachofa');
     expect(chatted).toBe(0);
     expect(screen.getByRole('button', { name: 'Agregar a mi colección' })).toBeInTheDocument();
+    expect(screen.queryByTestId('unverified')).not.toBeInTheDocument();
+    expect(screen.getByText('Creo que es esta edición:')).toBeInTheDocument();
   });
 
   it('the card’s own field searches too', async () => {

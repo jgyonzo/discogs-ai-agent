@@ -29,6 +29,8 @@ export const es = {
   'scan.reading': 'Leyendo la foto y buscando en Discogs…',
   'scan.searching': 'Buscando en Discogs…',
   'scan.match.lead': 'Creo que es esta edición:',
+  'scan.match.leadUnverified': 'Puede ser esta edición:',
+  'scan.match.unverified': 'No pude comprobarlo con tu foto. Miralo antes de agregarlo.',
   'scan.match.coverAlt': 'Tapa de la edición',
   'scan.match.add': 'Agregar a mi colección',
   'scan.match.addCopy': 'Agregar otra copia',

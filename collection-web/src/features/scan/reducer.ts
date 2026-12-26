@@ -128,6 +128,7 @@ function reduce(state: ThreadState, event: ThreadEvent): ThreadState {
           scanId,
           candidates,
           evidence: event.evidence as Evidence,
+          fromPhoto: event.source === 'photo',
           moreMatches: Boolean(event.moreMatches),
           state: 'open',
           duplicate: null,
