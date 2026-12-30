@@ -42,7 +42,8 @@ escaneo o sincronización hecha en la laptop; la copia no se actualiza sola.
 
 ## Cómo bajarla
 
-Ninguna de estas vías se ha probado todavía desde una sesión en la nube.
+La opción B se probó el 30 de diciembre de 2026 desde una sesión en la nube
+y alcanzó para los tres paquetes; las otras dos no se han probado.
 
 **Opción A: `gdown` (recomendada para los paquetes 02 y 03).** Requiere
 poner la carpeta en "cualquiera con el enlace" mientras dura la descarga, y
@@ -56,10 +57,13 @@ gdown --folder "<enlace de la carpeta>" -O /tmp/collection-data
 Al terminar, volver a dejar la carpeta como restringida: contiene la
 colección personal y fotos propias.
 
-**Opción B: el conector de Google Drive de la sesión.** No requiere cambiar
-permisos, pero la herramienta de descarga devuelve el contenido en base64
-dentro de la conversación. Es razonable para el paquete 01 (177 KB); para
-las 26 partes de 4.5 MB probablemente no lo sea.
+**Opción B: el conector de Google Drive de la sesión (probada).** No
+requiere cambiar permisos. La herramienta de descarga no vuelca el contenido
+en la conversación: guarda cada archivo binario en el disco de la sesión y
+devuelve solo su ruta. Las 27 descargas (una por archivo) tardan unos
+segundos cada una. Después hay que unir las partes en orden, por el nombre
+que devuelve cada descarga, porque los archivos guardados no conservan el
+nombre original.
 
 **Opción C: subirlos a mano.** Descargar la carpeta desde el navegador y
 adjuntar los archivos a la sesión.

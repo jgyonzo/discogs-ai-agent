@@ -195,6 +195,27 @@ def test_the_label_read_as_the_artist_is_not_held_against_the_record():
     assert judge(ev, hit, rung_kind="catalog", exact_catno=True).verdict == "unverified"
 
 
+def test_artist_and_title_read_the_other_way_round_are_the_same_record():
+    """Eval image 17859_secondary2: the label prints "Clear" and "Cybotron"
+    and the reading took the first for the artist."""
+    ev = ScanEvidence(artist="Clear", title="Cybotron", catno="D-216")
+    v = judge(ev, result("Cybotron - Clear"), rung_kind="catalog", exact_catno=True)
+    assert (v.verdict, v.points, v.basis) == ("agrees", 3, ("title", "artist"))
+    # a different record with that catalog number stays ruled out
+    assert judge(ev, result("Jerry Hanlon - Genie In The Jukebox"), rung_kind="catalog").contradicted
+
+
+def test_the_artists_name_read_as_the_title_keeps_the_record():
+    """Only one name was read where the title goes, and it is the artist's."""
+    ev = ScanEvidence(artist="Fantasy", title="Cybotron", catno="D-216")
+    v = judge(ev, result("Cybotron - Clear"), rung_kind="catalog", exact_catno=True)
+    assert (v.verdict, v.points, v.basis) == ("agrees", 1, ("artist",))
+    alone = judge(ScanEvidence(title="Cybotron"), result("Cybotron - Clear"), rung_kind="words")
+    assert (alone.verdict, alone.points) == ("agrees", 1)
+    # an artist that names nobody is no one's name read the other way round
+    assert judge(ScanEvidence(title="Various"), result("Various - Something"), rung_kind="words").contradicted
+
+
 def test_the_label_never_decides():
     ev = ScanEvidence(title=T, label="UAR", catno="020")
     hit = result("Jerry Hanlon - Genie In The Jukebox", label=["UAR Productions, Ltd"])

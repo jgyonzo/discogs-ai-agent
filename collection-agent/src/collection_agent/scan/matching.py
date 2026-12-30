@@ -172,7 +172,8 @@ def judge(
     puts the label, or one track's artist, in that field often enough).
     An agreeing artist does keep a result whose title differs — on a 12"
     the "title" read is often a track. An artist that names nobody
-    ("Various") is not compared."""
+    ("Various") is not compared. Artist and title read the other way round
+    are the same record."""
     if rung_kind == "barcode":
         return Verdict("agrees", POINTS_BARCODE, ("barcode",))
 
@@ -189,6 +190,19 @@ def judge(
         artist = compare(evidence.artist, result_artist)
 
     if title == "contradicts" and artist != "agrees":
+        # A label prints two names and does not say which is the artist.
+        # A "title" that is this release's artist is the same record read
+        # the other way round, not a different record.
+        if (
+            result_artist
+            and not is_neutral_artist(result_artist)
+            and compare(evidence.title, result_artist) == "agrees"
+        ):
+            if evidence.artist and compare(evidence.artist, result_title) == "agrees":
+                return Verdict(
+                    "agrees", POINTS_TITLE + POINTS_ARTIST, ("title", "artist")
+                )
+            return Verdict("agrees", POINTS_ARTIST, ("artist",))
         return Verdict("contradicts", reason="title")
 
     points = 0

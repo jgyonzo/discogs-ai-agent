@@ -57,6 +57,12 @@ asserts is the same. (025 T016 precedent.)
 | `tests/guards/errors.test.ts` · `CONTRACT_CODES` | + `vision_timeout`, `vision_unreadable` (each has its own wording) |
 | `tests/features/errors.test.tsx` · "a photo that could not be read offers retry and the name search" | not edited, and it passes — but what it sees changed: the failure is one card instead of an error line plus a card, and "Reintentar" sends the same photo instead of opening the camera. New tests next to it pin both. |
 
+## Test helpers changed
+
+| File | Change | Why |
+|---|---|---|
+| `collection-agent/tests/fixtures/sectioned.py` · `mask` | also masks `at` | A chat entry's wall-clock second. 030's `test_adding_scan_v2_changes_no_v1_answer` compares two cycles run one after the other and failed when a second ticked between them (seen 1 run in 4 on 2026-12-30). Not caused by this feature; no assertion is weakened beyond that field. |
+
 ## This feature's own characterization, updated by its fixes
 
 | File | First pinned | Now |

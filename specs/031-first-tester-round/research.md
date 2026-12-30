@@ -267,6 +267,65 @@ Seen on the screen and changed before commit: a row repeated every company
 Discogs lists for the release, and "cannot tell whether you own it" on every
 row.
 
+### R6c — The owner's eval, before and after (2026-12-30)
+
+Run from a cloud session on the owner's eval data, restored from the copy
+described in `docs/collection_agent_cloud_data.md`. Discogs calls were
+read-only, with the test account's credential. "Before" is `main` at
+`0b4ae9b`, run the same day against the same live Discogs, so the five
+months since the source run are not counted as a change.
+
+**94 recorded readings** (`eval-run --replay 20260711-222805Z-discogs`;
+84 carry something to search with):
+
+| | before | after |
+|---|---|---|
+| The right release offered (strict rate) | 51 (54.3%) | 54 (57.4%) |
+| The right release first (top-1) | 35 (37.2%) | 40 (42.6%): 39 as the suggestion, 1 at the top of a list of possibilities |
+| First suggestion is another pressing of the right album | 17 | 16 |
+| First suggestion is a different record | 22 | 10, of which 6 carry "check it" |
+| A list of possibilities instead of a suggestion | — | 18 (the right release in 2) |
+| Nothing offered | 10 | 1 |
+| Discogs requests per reading | 1–4 | mean 1.7, max 7 |
+
+Outcome changes: 3 miss → hit, 0 hit → miss. Two passes of the changed code
+gave the same list for all 94.
+
+**One regression found by the first pass, fixed before the second.** The
+reading for image `17859_secondary2` has artist and title the other way
+round ("Clear" by "Cybotron"). The title rule ruled the right record out and
+an unrelated one with a similar catalog number was offered. Fix: §3 of the
+matching contract, "Names read the other way round". It changed the list of
+that one reading and no other.
+
+**One order change, kept.** `17859_secondary1`: the title read is the
+B-side's ("Industrial Lies"), and a sibling release of that title now comes
+before the exact catalog match (the right one, second). Same album; the
+order rule (§4: agreement before exact catalog number) is not changed for
+one reading.
+
+**The ten "different record" suggestions that remain:** six had no title
+read (a catalog number or an artist alone — nothing to contradict; shown as
+"check it"); two are compilations that contain the track that was read as the
+title (kept by the track-list check); one is the label's name read as the
+title; one is a second Discogs entry of the same album name.
+
+**16 retained phone photos** (`eval-run --source retained`, 16 real
+readings; then the same readings replayed with both codes): 12 of 16 offered
+before and after, no outcome change, one right release one place higher. Too
+few to say more than "no regression".
+
+Run ids, in the session's data directory (not kept after the session; a
+copy was handed to the owner): `20261230-230950Z-replay` (before),
+`20261230-231655Z-replay` (after), `20261230-231120Z-replay` (after, before
+the fix), `20261230-232424Z-retained`, `20261230-232525Z-replay` (before, on
+the retained readings), `20261230-232530Z-replay` (after, same).
+
+**A test that failed now and then, found on the way.** 030's
+two-route-families comparison compared chat entries including their
+wall-clock second (`at`); two cycles run across a second boundary differed.
+The shared helper now masks that field.
+
 ## R7 — Request budget
 
 **Finding.** The prototype used 1–3 requests for the readings that work today

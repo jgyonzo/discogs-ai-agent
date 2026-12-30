@@ -171,7 +171,9 @@ def post_photo(client, path, content=b"fake-jpeg-bytes", mime="image/jpeg"):
 def mask(body):
     if isinstance(body, dict):
         return {
-            k: ("<masked>" if k in ("plan_id", "finished_at") and v else mask(v))
+            # "at" is a chat entry's wall-clock second: two cycles compared
+            # across a second boundary differed on it alone (seen 2026-12-30)
+            k: ("<masked>" if k in ("plan_id", "finished_at", "at") and v else mask(v))
             for k, v in body.items()
         }
     if isinstance(body, list):

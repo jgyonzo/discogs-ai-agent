@@ -63,6 +63,7 @@ Examples that the implementation MUST satisfy (each is a test row):
 | Condition, in this order | Verdict | Points |
 |---|---|---|
 | The result came from the barcode search | agrees | 9 |
+| The title contradicts, the artist does not agree, and the title read agrees with the result's artist | agrees | 3 if the artist read also agrees with the result's title, else 1 |
 | The title contradicts and the artist does not agree | contradicts | — |
 | Otherwise | agrees if points > 0, else unverified | title agrees 2 + artist agrees 1 |
 
@@ -71,6 +72,14 @@ of the verdict, and an artist alone never rules a result out: the reading
 puts the label, or one track's artist, in that field often enough. An
 agreeing artist keeps a result whose title differs — on a 12" the "title"
 read is often a track.
+
+**Names read the other way round.** A label prints two names and does not
+say which is the artist. A title read that agrees (§2) with the result's
+artist is that record read the other way round, not a different record: the
+result agrees — on both names when the artist read agrees with the result's
+title, otherwise on the artist alone. A result whose artist names nobody
+("Various") is not compared this way. (Found by the eval replay of
+2026-12-30: the reading "Clear" by "Cybotron" for Cybotron's "Clear".)
 
 **Partial catalog hit.** On a catalog search, a result whose catalog number
 is not an exact match (024's normalized equality) and whose points are 0 is

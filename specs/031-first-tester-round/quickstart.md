@@ -59,11 +59,17 @@ numbers here.
 
 On the owner's machine, with the real collection.
 
-- [ ] **SC-005 — no regression on the eval.** Replay the most recent eval run
+- [x] **SC-005 — no regression on the eval.** Replay the most recent eval run
       before and after this feature (`python -m collection_agent eval-run
       --replay <run_id>`), compare `results.jsonl`: zero hit→miss changes; the
       number of misses whose first candidate was a wrong record does not
       rise. Record both run ids.
+      *Run 2026-12-30 from a cloud session on the owner's eval data (not on
+      the owner's machine), source run `20260711-222805Z-discogs`: before
+      `20261230-230950Z-replay`, after `20261230-231655Z-replay`. 0 hit→miss,
+      3 miss→hit; misses with a wrong record suggested first 23 → 13; a
+      different record suggested first, over all readings, 22 → 10. One
+      regression found and fixed on the way. Details: research.md R6c.*
 - [ ] **One record that used to work** (catalog number on the label): one
       photo, one tap, added — as before.
 - [ ] **One white label or a record with only track names on the label**:
